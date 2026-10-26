@@ -12,9 +12,30 @@ pages:
       format: 1
       content: |-
         <div class="systemguide">
-          <h1>Guide du système "Clé en Main" pour Foundry VTT"</h1>
+          <h1>Guide du système "Clé en Main" pour Foundry VTT</h1>
           <h2>Introduction</h2>
           <p>Bienvenue dans le système "Clé en main" pour Foundry.<br />Ce petit guide vous en présentera les fonctionnalités et particularités.</p>
+          <p>Il ne remplace pas le livre de règles : il explique comment Foundry vous aide à les appliquer. Le système nécessite <strong>Foundry VTT V14</strong>.</p>
+
+          <h3>Sommaire</h3>
+          <ul>
+            <li>@UUID[Compendium.cleenmain.systemuserguidefr.JournalEntry.E6rMq7vL2Z1BeF0H.JournalEntryPage.hZoRi0FzIfa1zLwv]{Options} : les réglages du monde.</li>
+            <li>@UUID[Compendium.cleenmain.systemuserguidefr.JournalEntry.E6rMq7vL2Z1BeF0H.JournalEntryPage.vmPMrFvS4R8xd9nx]{Feuilles de personnage} : la feuille de PJ, onglet par onglet, l'héroïsme, l'état mal en point.</li>
+            <li>@UUID[Compendium.cleenmain.systemuserguidefr.JournalEntry.E6rMq7vL2Z1BeF0H.JournalEntryPage.FNn9FiXyA5XtnWHz]{Objets} : armes, armures, équipement et atouts.</li>
+            <li>@UUID[Compendium.cleenmain.systemuserguidefr.JournalEntry.E6rMq7vL2Z1BeF0H.JournalEntryPage.BusevY3WxjButL2T]{PNJ} : figurants, seconds couteaux et boss, règles avancées des PNJ élites.</li>
+            <li>@UUID[Compendium.cleenmain.systemuserguidefr.JournalEntry.E6rMq7vL2Z1BeF0H.JournalEntryPage.RwCjrQF54jZKrPye]{Véhicules} : la feuille de véhicule.</li>
+            <li>@UUID[Compendium.cleenmain.systemuserguidefr.JournalEntry.E6rMq7vL2Z1BeF0H.JournalEntryPage.567E8xDvm7djJnKj]{Jets de dés} : la fenêtre de jet, les primes et pénalités, la carte de résultat, les relances et les dégâts.</li>
+            <li>@UUID[Compendium.cleenmain.systemuserguidefr.JournalEntry.E6rMq7vL2Z1BeF0H.JournalEntryPage.HFO1nPZkcjyHylA1]{Combat} : le suivi de combat et les macros d'armes.</li>
+          </ul>
+
+          <h3>Où retrouver ce guide</h3>
+          <div class="guide-row">
+            <div class="guide-image guide-image-narrow"><img src="systems/cleenmain/assets/guide/barre-laterale.webp" alt="Compendium du guide dans l'onglet Compendiums" /></div>
+            <div>
+              <p>Le guide est importé dans les journaux du monde à la première connexion du MJ, puis remplacé à chaque nouvelle version du système. Il reste aussi disponible dans le compendium <em>Guide utilisateur du système</em>, dans l'onglet Compendiums de la barre latérale.</p>
+              <p>Pour le montrer aux joueuses et joueurs, faites un clic droit sur le journal, puis <em>Configurer les droits</em>, et donnez-leur le niveau <em>Observateur</em>.</p>
+            </div>
+          </div>
         </div>
     video:
       controls: true
@@ -38,12 +59,27 @@ pages:
       content: |-
         <div class="systemguide">
           <h2>Options</h2>
+          <div class="guide-image"><img src="systems/cleenmain/assets/guide/options.webp" alt="Réglages du système Clé en main" /></div>
           <p>les options du système sont les suivantes:</p>
           <ul>
             <li>Nombre de joueurs : cette valeur modifie les points d'endurance des PNJs et le maximum de points d'héroïsme des PJs.</li>
             <li>Règles avancées : cette option active l'utilisation des règles avancées de clé en main : PNJs "élite", nouvelle prime/pénalités... Ces règles sont expliquées dans les chapitres correspondants.</li>
+            <li>Points d'expérience : cette option remplace la progression à chaque scénario par le système de points d'expérience des règles avancées. Voir @UUID[Compendium.cleenmain.systemuserguidefr.JournalEntry.E6rMq7vL2Z1BeF0H.JournalEntryPage.vmPMrFvS4R8xd9nx]{Feuilles de personnage}.</li>
             <li>Visibilité des jets des PNJs : cette option indique si les jets de dés des PNJs contrôlés par le MJ sont visibles par les joueurs et joueuses: invisibles, visibles, ou selon le paramétrage du chat du MJ au moment du jet.</li>
           </ul>
+          <p>Les options <em>Règles avancées</em> et <em>Points d'expérience</em> rechargent la page quand vous les modifiez. Changer le nombre de joueurs remet la vitalité des PNJs à son maximum.</p>
+
+          <h3>Le nombre de joueurs</h3>
+          <table class="guide-table">
+            <tr><th>Joueurs</th><th>Héroïsme maximum des PJs</th><th>Vitalité des PNJs</th></tr>
+            <tr><td>2</td><td>10</td><td rowspan="4">La valeur saisie pour ce nombre de joueurs sur la feuille du PNJ (voir @UUID[Compendium.cleenmain.systemuserguidefr.JournalEntry.E6rMq7vL2Z1BeF0H.JournalEntryPage.BusevY3WxjButL2T]{PNJ})</td></tr>
+            <tr><td>3</td><td>8</td></tr>
+            <tr><td>4</td><td>6</td></tr>
+            <tr><td>5</td><td>4</td></tr>
+          </table>
+
+          <h3>Le marqueur de tour</h3>
+          <p>Le marqueur de tour de Foundry, qui entoure le jeton dont c'est le tour, n'a pas de sens sans initiative. Le système le désactive une seule fois, au premier chargement du monde par le MJ. Si vous le réactivez dans les réglages du suivi de combat, votre choix est conservé.</p>
         </div>
     video:
       controls: true
@@ -64,7 +100,64 @@ pages:
     image: {}
     text:
       format: 1
-      content: "<div class=\"systemguide\">\n  <h2>Feuilles de Personnage</h2>\n  <p>Il y a deux types de personnages: les PJs et les PNJs. Lorsque vous créez un nouveau personnage, vous devez choisir son type.</p>\n  <p>Une fois créé, pour modifier le personnage vous devez d'abord déverrouiller sa feuille en cliquant sur l'icône <em class=\"fas fa-lock\">\_</em> . Elle passe alors en mode édition.<br />Recliquez sur l'icône pour la verrouiller. Les seules modifications qui peuvent être faites sur une feuille verrouillée sont les points d'endurance courants, les points d'héroîsme courants et les blessures.</p>\n  <h3>Compétences</h3>\n  <p>Les feuilles sont automatiquement créés avec une liste de compétences \"par défaut\". Certains jeux de la gamme clé en main peuvent parfois indiquer d'autres compétence, ou en enlever certaines. Vous pouvez supprimer ou ajouter librement des compétences lorsque la feuille est en mode édition. Vous pouvez aussi ajouter des spécialités en modifiant le nom de la compétence (par exemple \"Connaissance: stratégie militaire\".</p>\n  <p>En mode édition, deux cases à cocher permettent de préciser:</p>\n  <ul>\n    <li>s'il s'agit d'une compétence physique (auquel cas, le malus d'armure s'appliquera aux jets),</li>\n    <li>si la compétence à été augmentée lors d'une <em>évolution</em> (auquel cas un +2 sera automatiquement appliqué à la valeur lorsque la feuille est verrouillée)</li>\n  </ul>\n</div>"
+      content: |-
+        <div class="systemguide">
+          <h2>Feuilles de Personnage</h2>
+          <p>Il y a trois types d'acteurs : les PJs, les PNJs et les véhicules. Lorsque vous créez un nouvel acteur, vous devez choisir son type. Un PJ est créé avec un jeton lié à l'acteur, la vision activée et une disposition neutre.</p>
+          <div class="guide-image"><img src="systems/cleenmain/assets/guide/pj-verrouillee.webp" alt="Feuille de PJ verrouillée, onglet Combat" /></div>
+          <p>Une fois créé, pour modifier le personnage vous devez d'abord déverrouiller sa feuille en cliquant sur l'icône <i class="fas fa-lock"></i>. Elle passe alors en mode édition.<br />Recliquez sur l'icône pour la verrouiller. Les seules modifications qui peuvent être faites sur une feuille verrouillée sont les points d'endurance courants, les points d'héroïsme courants et les blessures.</p>
+          <div class="guide-image"><img src="systems/cleenmain/assets/guide/pj-deverrouillee.webp" alt="Feuille de PJ déverrouillée" /></div>
+
+          <h3>Compétences</h3>
+          <p>Les feuilles sont automatiquement créées avec une liste de compétences "par défaut" : les 23 compétences du livre de base. Certains jeux de la gamme clé en main peuvent parfois indiquer d'autres compétences, ou en enlever certaines. Vous pouvez supprimer ou ajouter librement des compétences lorsque la feuille est en mode édition. Vous pouvez aussi ajouter des spécialités en modifiant le nom de la compétence (par exemple "Connaissance: stratégie militaire").</p>
+          <p>En mode édition, deux cases à cocher permettent de préciser:</p>
+          <ul>
+            <li>si la compétence a été augmentée lors d'une <em>évolution</em> (auquel cas un +2 sera automatiquement appliqué à la valeur lorsque la feuille est verrouillée),</li>
+            <li>s'il s'agit d'une compétence physique (auquel cas, le malus d'armure s'appliquera aux jets).</li>
+          </ul>
+          <p>Feuille verrouillée, l'icône <i class="fas fa-dice"></i> à droite d'une compétence lance un test (voir @UUID[Compendium.cleenmain.systemuserguidefr.JournalEntry.E6rMq7vL2Z1BeF0H.JournalEntryPage.567E8xDvm7djJnKj]{Jets de dés}). Le survol du nom de la compétence affiche sa description.</p>
+
+          <h3>Vitalité, blessures et héroïsme</h3>
+          <p>La vitalité maximale peut être augmentée par un atout : la feuille verrouillée affiche le total. Les blessures se notent à côté.</p>
+          <p>Le maximum d'héroïsme dépend du nombre de joueurs (voir @UUID[Compendium.cleenmain.systemuserguidefr.JournalEntry.E6rMq7vL2Z1BeF0H.JournalEntryPage.hZoRi0FzIfa1zLwv]{Options}). La case à cocher à côté du maximum indique que l'héroïsme a été augmenté lors d'une évolution : le maximum gagne alors 1 point. Feuille verrouillée, la flèche <i class="fas fa-arrow-down"></i> dépense un point d'héroïsme en dehors d'un jet, par exemple pour annuler des dégâts.</p>
+          <div class="guide-row">
+            <div class="guide-image guide-image-half"><img src="systems/cleenmain/assets/guide/aide-heroisme.webp" alt="Fenêtre d'aide sur l'héroïsme" /></div>
+            <div>
+              <p>Cliquez sur le libellé <em>Héroïsme</em> pour afficher un résumé des règles : les cinq usages des points d'héroïsme et leur récupération. Le libellé <em>Mal en point</em> ouvre de la même façon le résumé des règles de cet état.</p>
+              <p>Avec le module <em>World War Korea</em>, les points d'héroïsme sont remplacés par des points Biotech : l'icône <i class="fas fa-dice"></i> à la place de l'héroïsme lance le dé de l'atout Biotech.</p>
+            </div>
+          </div>
+
+          <h3>Mal en point</h3>
+          <div class="guide-image"><img src="systems/cleenmain/assets/guide/pj-mal-en-point.webp" alt="En-tête d'un PJ mal en point" /></div>
+          <p>Quand sa vitalité tombe à 0, le personnage est <strong>mal en point</strong> : la feuille l'indique à côté de la vitalité, et tous ses jets subissent automatiquement un malus de 2 (un atout peut le remplacer par un bonus). Deux icônes lancent les tests imposés par les règles :</p>
+          <ul>
+            <li><i class="fas fa-dizzy"></i> : le test de <strong>Volonté</strong>, pour savoir si le personnage reste conscient,</li>
+            <li><i class="fas fa-skull"></i> : le test de <strong>Résistance</strong>, pour savoir s'il est en danger de mort.</li>
+          </ul>
+          <p>Ces deux tests subissent un malus de 5 par blessure notée sur la feuille, mais pas le malus de 2 : notez dans <em>Blessures</em> celles subies au-delà de celle qui a mis le personnage mal en point. Comparez le résultat à 5 + les dégâts subis.</p>
+
+          <h3>Les onglets</h3>
+          <ul>
+            <li><strong>Combat</strong> : les protections, les armes et les formations (voir ci-dessous).</li>
+            <li><strong>Atouts</strong> : les atouts du personnage, avec leurs cases d'usage (voir @UUID[Compendium.cleenmain.systemuserguidefr.JournalEntry.E6rMq7vL2Z1BeF0H.JournalEntryPage.FNn9FiXyA5XtnWHz]{Objets}).</li>
+            <li><strong>Équipement</strong> : tous les objets portés, y compris les armes et les armures.</li>
+            <li><strong>Biographie</strong> : la description du personnage.</li>
+            <li><strong>Notes</strong> : un carnet libre.</li>
+          </ul>
+
+          <h3>L'onglet Combat</h3>
+          <p>Les cases <em>Formé(e) aux</em> indiquent les formations du personnage :</p>
+          <ul>
+            <li>pour les armures : armures de guerre, armures lourdes et boucliers. La colonne <em>Malus</em> du tableau des armures est calculée à partir de la catégorie de l'armure et des formations (voir @UUID[Compendium.cleenmain.systemuserguidefr.JournalEntry.E6rMq7vL2Z1BeF0H.JournalEntryPage.FNn9FiXyA5XtnWHz]{Objets}) ;</li>
+            <li>pour les armes : armes de guerre et armes lourdes. Attaquer avec une arme sans la formation ajoute automatiquement des pénalités au jet (voir @UUID[Compendium.cleenmain.systemuserguidefr.JournalEntry.E6rMq7vL2Z1BeF0H.JournalEntryPage.567E8xDvm7djJnKj]{Jets de dés}).</li>
+          </ul>
+          <p>Le total entre parenthèses à côté de <em>Protections</em> est la protection du personnage. Un bouclier ne compte que si le personnage est formé aux boucliers, ou s'il ne porte pas d'autre protection. Un nombre affiché à sa droite est le bonus ou malus de Prudence ou de Danger en attente pour le prochain test de Défense.</p>
+          <p>Les <em>Bonus aux dégâts</em> au corps-à-corps et à distance s'ajoutent aux dégâts des armes du type correspondant. Un atout peut les augmenter : la feuille verrouillée affiche le total.</p>
+
+          <h3>Points d'expérience</h3>
+          <p>Avec l'option <em>Points d'expérience</em>, la feuille affiche l'expérience disponible et le total d'expérience gagnée. Les cases d'évolution des compétences et de l'héroïsme disparaissent, et le maximum d'héroïsme se saisit librement.</p>
+        </div>
     video:
       controls: true
       volume: 0.5
@@ -84,7 +177,78 @@ pages:
     image: {}
     text:
       format: 1
-      content: "<div class=\"systemguide\">\n  <h2>Objets</h2>\n  <p>Vous pouvez ajouter les atouts, une arme, une armure ou un équipement de deux manières:</p>\n  <ul>\n    <li>Soit en créant un objet du bon type, puis en l'attribuant au personnage en faisant un glisser-déposer vers sa feuille,</li>\n    <li>Soit en les créant directement dans la section correspondante de la feuille d'un personnage en cliquant sur <em class=\"fas fa-plus\">\_</em> .</li>\n  </ul>\n  <p>Les objets apparaissent dans l'onglet \"équipement\". Lorsque la feuille est verrouillée, une icône indique l'état de l'objet:</p>\n  <ul>\n    <li><em class=\"fas fa-hand\">\_</em> : L'objet est en main, l'armure est portée, on considère que l'object est actif.</li>\n    <li><em class=\"fas fa-backpack\">\_</em> : L'objet est dans un sac ou une poche, il est rapidement utilisable.</li>\n    <li><em class=\"fas fa-home\">\_</em> : L'objet est rangé, chez soit ou en tout autre endroit qui n'est pas immédiatement accessbile.</li>\n  </ul>\n  <p>Il suffit de cliquer sur l'icône pour modifier l'état d'un objet.</p>\n  <p>Seules les armes et armures marquées <em class=\"fas fa-hand\">\_</em> apparaîtront dans l'onglet combat.</p>\n  <h3>Atouts</h3>\n  <p>Les atouts sont matérialisés par des items. Vous pouvez créer des atouts dans l'onglet \"objets\" de Foundry, puis les glisser-déposer vers les personnages qui en disposent. Vous pouvez aussi créer directement l'atout dans une feuille de personnage déverrouillée.</p>\n  <p>Lorsque que vous ouvrez un atout, vous pouvez en modifier la description. Si l'atout est à usage limité (par exemple 1 fois par jour), cochez la case correspondante. Lorsque l'atout sera affecté à un personnage, une case apparaîtra à côté de l'atout sur la feuille de personnage qui permet de tracer l'utilisation de l'atout.</p>\n  <p>Les atouts affectés à un personnage apparaissent dans l'onglet \"Atouts\". Lorsque la feuille est déverrouillée, vous avez acces à des icônes pour modifier l'atout ou le supprimer. Vous avez aussi accès à la case \"appris\", qui permet de préciser que l'atout a été débloqué par le personnage lors d'une progression.</p>\n  <h3>Armures</h3>\n  <p>Le champ malus des armures permet d'indiquer le malus qui s'appliquera aux jets de compétence physique. Il doit être indiéque en valeur absolue (ex: indiquez 2 pour une armure qui diminue de deux point la valeur des jets).</p>\n  <h3>Jets d'attaque</h3>\n  <p>PJs: Pour pouvoir attaquer avec une arme, vous devez d'abord indiquer quelle compétence sera utilisée avec elle. Pour cela, en mode édition, cliquez sur la compétence, maintenez appuyé le bouton de souris et faites un glisser-déposer vers la ligne de l'arme.</p>\n  <p>PNJs: La valeur de la compétence doit être rentrée manuellement dans le champ \"compétence\".</p>\n</div>"
+      content: |-
+        <div class="systemguide">
+          <h2>Objets</h2>
+          <p>Vous pouvez ajouter les atouts, une arme, une armure ou un équipement de deux manières:</p>
+          <ul>
+            <li>Soit en créant un objet du bon type, puis en l'attribuant au personnage en faisant un glisser-déposer vers sa feuille,</li>
+            <li>Soit en les créant directement dans la section correspondante de la feuille d'un personnage en cliquant sur <i class="fas fa-plus"></i>.</li>
+          </ul>
+          <div class="guide-row">
+            <div class="guide-image guide-image-half"><img src="systems/cleenmain/assets/guide/pj-equipement.webp" alt="Onglet Équipement de la feuille de PJ" /></div>
+            <div>
+              <p>Les objets apparaissent dans l'onglet "équipement". Lorsque la feuille est verrouillée, une icône indique l'état de l'objet:</p>
+              <ul>
+                <li><i class="fas fa-hand"></i> : L'objet est en main, l'armure est portée, on considère que l'objet est actif.</li>
+                <li><i class="fas fa-backpack"></i> : L'objet est dans un sac ou une poche, il est rapidement utilisable.</li>
+                <li><i class="fas fa-house"></i> : L'objet est rangé, chez soi ou en tout autre endroit qui n'est pas immédiatement accessible.</li>
+              </ul>
+              <p>Il suffit de cliquer sur l'icône pour modifier l'état d'un objet. Cliquer sur le nom d'un objet déplie sa description.</p>
+              <p>Seules les armes et armures marquées <i class="fas fa-hand"></i> apparaîtront dans l'onglet combat.</p>
+            </div>
+          </div>
+
+          <h3>Atouts</h3>
+          <p>Les atouts sont matérialisés par des items. Vous pouvez créer des atouts dans l'onglet "objets" de Foundry, puis les glisser-déposer vers les personnages qui en disposent. Vous pouvez aussi créer directement l'atout dans une feuille de personnage déverrouillée.</p>
+          <div class="guide-row">
+            <div class="guide-image guide-image-half"><img src="systems/cleenmain/assets/guide/atout.webp" alt="Feuille d'atout" /></div>
+            <div>
+              <p>Lorsque que vous ouvrez un atout, vous pouvez en modifier la description. Si l'atout est à usage limité (par exemple 1 fois par jour), cochez la case correspondante. Lorsque l'atout sera affecté à un personnage, une case apparaîtra à côté de l'atout sur la feuille de personnage qui permet de tracer l'utilisation de l'atout. Certains atouts fournis par les aventures ont deux ou trois cases d'usage.</p>
+            </div>
+          </div>
+          <div class="guide-image"><img src="systems/cleenmain/assets/guide/pj-atouts.webp" alt="Onglet Atouts de la feuille de PJ" /></div>
+          <p>Les atouts affectés à un personnage apparaissent dans l'onglet "Atouts". Lorsque la feuille est déverrouillée, vous avez accès à des icônes pour modifier l'atout ou le supprimer. Vous avez aussi accès à la case "appris", qui permet de préciser que l'atout a été débloqué par le personnage lors d'une progression.</p>
+
+          <h3>Atouts automatisés</h3>
+          <p>Les atouts des aventures et des modules de la gamme (Le roi des gobelins, Pax Elfica, World War Korea…) peuvent porter des effets que le système applique lui-même. Sur un PJ, l'effet n'est actif que si l'atout est coché <em>appris</em> ; sur un PNJ, il l'est toujours. Ces effets ne se règlent pas depuis la feuille de l'atout :</p>
+          <ul>
+            <li>bonus à la vitalité maximale, à la protection, aux dégâts au corps-à-corps ou à distance ;</li>
+            <li>bonus fixe à une compétence ou à toutes les compétences, ou 1d6 de plus (le dé vert) aux tests d'une compétence ;</li>
+            <li>2d6 au lieu de 1d6 quand le personnage dépense un point d'héroïsme sur une compétence ;</li>
+            <li>pour un personnage mal en point : bonus au lieu du malus de 2, dégâts supplémentaires, pas de malus de blessures aux tests de Résistance, 2d6 d'héroïsme sur une compétence ;</li>
+            <li>deux ou trois cases d'usage au lieu d'une.</li>
+          </ul>
+
+          <h3>Armures</h3>
+          <div class="guide-row">
+            <div class="guide-image guide-image-half"><img src="systems/cleenmain/assets/guide/armure.webp" alt="Feuille d'armure" /></div>
+            <div>
+              <p>Une armure a une catégorie (normale, de guerre, lourde ou bouclier), une valeur de protection et des champs libres pour ses particularités.</p>
+              <p>Le malus qui s'applique aux jets de compétence physique est calculé à partir de la catégorie et des formations du personnage :</p>
+              <ul>
+                <li>armure de guerre : -2 si le personnage n'est formé ni aux armures de guerre, ni aux armures lourdes ;</li>
+                <li>armure lourde : -2 s'il n'est formé qu'aux armures de guerre, -4 s'il n'est formé à aucune des deux.</li>
+              </ul>
+            </div>
+          </div>
+
+          <h3>Armes</h3>
+          <div class="guide-image"><img src="systems/cleenmain/assets/guide/arme.webp" alt="Feuille d'arme" /></div>
+          <ul>
+            <li><strong>Catégorie</strong> : normale, arme de guerre ou arme lourde. Sans la formation correspondante, l'attaque reçoit des pénalités (voir @UUID[Compendium.cleenmain.systemuserguidefr.JournalEntry.E6rMq7vL2Z1BeF0H.JournalEntryPage.567E8xDvm7djJnKj]{Jets de dés}).</li>
+            <li><strong>Type</strong> : corps-à-corps ou à distance. Il choisit le bonus aux dégâts du PJ qui s'applique. Une arme neuve est de corps-à-corps.</li>
+            <li><strong>Dégâts</strong> : de 1d6 à 3d6 (ou plus), avec un bonus ou un malus fixe éventuel (<em>2d6+2</em>, <em>1d6-1</em>), ou une valeur seule (<em>+2</em>).</li>
+            <li><strong>6+</strong> : l'arme est explosive, chaque 6 obtenu sur un dé de dégâts ajoute un dé (voir @UUID[Compendium.cleenmain.systemuserguidefr.JournalEntry.E6rMq7vL2Z1BeF0H.JournalEntryPage.567E8xDvm7djJnKj]{Jets de dés}).</li>
+            <li><strong>Relances</strong> : le nombre de dés que le personnage pourra relancer après une attaque avec cette arme.</li>
+            <li><strong>Bonus au jet</strong> : un bonus fixe aux jets d'attaque.</li>
+            <li>Portée, cibles, zone et spécial sont des informations affichées, sans effet sur les jets.</li>
+          </ul>
+
+          <h3>Jets d'attaque</h3>
+          <p>PJs: Pour pouvoir attaquer avec une arme, vous devez d'abord indiquer quelle compétence sera utilisée avec elle. Pour cela, en mode édition, cliquez sur la compétence, maintenez appuyé le bouton de souris et faites un glisser-déposer vers la ligne de l'arme. Tant qu'aucune compétence n'est attribuée, une infobulle le rappelle sur la colonne <em>Compétence</em>, et l'attaque affiche un avertissement au lieu de s'ouvrir.</p>
+          <p>PNJs: La valeur de la compétence doit être rentrée manuellement dans le champ "compétence".</p>
+        </div>
     video:
       controls: true
       volume: 0.5
@@ -104,7 +268,46 @@ pages:
     image: {}
     text:
       format: 1
-      content: "<div class=\"systemguide\">\n  <h2>PNJ</h2>\n  <p>Les PNJ sont par défaut créés avec les 4 compétences de base. Vous pouvez en ajouter d'autres avec l'icône <em class=\"fas fa-plus\">\_</em> .</p>\n  <h3>Montrer le portrait</h3>\n  <p>Cliquer sur le portrait d'un PNJ ouvre une fenêtre qui propose de montrer ce portrait à tous les joueurs et joueuses. Si validée, une fenetre s'affichera sur leurs écrans avec le portrait.</p>\n  <h3>Règles avancées</h3>\n  <p>Lorsque l'option <em>Règles avancées</em> est activée, les feuilles de PNJs sont modifiées:</p>\n  <ul>\n    <li>Les compétences, dommages etc ont désormais deux cases valeurs: la première pour la valeur normale, la seconde pour la valeur élite.</li>\n    <li>Une case <em>élite</em> apparaît à côté du type. Si la case est vide, le PNJ n'est pas élite et ce sont les premières valeurs qui seront utilisées et affichées lorsque la feuille est verrouillée. Cocher la case pour modifier le PNJ en élite et utiliser les secondes valeurs.</li>\n  </ul>\n</div>"
+      content: |-
+        <div class="systemguide">
+          <h2>PNJ</h2>
+          <div class="guide-image"><img src="systems/cleenmain/assets/guide/pnj-boss.webp" alt="Feuille de PNJ boss verrouillée" /></div>
+          <p>Les PNJ sont par défaut créés avec les 5 compétences de base : Physique, Habileté, Social, Mental, et la Défense, qui a sa propre ligne avec la protection du PNJ. Vous pouvez en ajouter d'autres avec l'icône <i class="fas fa-plus"></i>.</p>
+          <p>Comme pour les PJs, la feuille se déverrouille avec l'icône <i class="fas fa-lock"></i>. Feuille verrouillée, l'icône <i class="fas fa-dice"></i> lance le test d'une compétence, de la Défense ou l'attaque d'une arme.</p>
+          <div class="guide-image"><img src="systems/cleenmain/assets/guide/pnj-deverrouille.webp" alt="Feuille de PNJ déverrouillée" /></div>
+
+          <h3>Catégorie</h3>
+          <p>La liste sous le nom choisit la catégorie du PNJ :</p>
+          <ul>
+            <li><strong>Figurant</strong> : un groupe d'adversaires. La vitalité devient l'<em>Effectif</em> du groupe.</li>
+            <li><strong>Second couteau</strong> : un adversaire isolé.</li>
+            <li><strong>Boss</strong> : comme un PJ, il note ses blessures et devient mal en point quand sa vitalité tombe à 0. Ses jets subissent alors le malus de 2, et deux icônes lancent ses tests de Mental <i class="fas fa-dizzy"></i> et de Physique <i class="fas fa-skull"></i>, avec un malus de 5 par blessure.</li>
+          </ul>
+          <div class="guide-image"><img src="systems/cleenmain/assets/guide/pnj-soutien.webp" alt="Feuille de figurants" /></div>
+
+          <h3>Vitalité et nombre de joueurs</h3>
+          <p>Feuille déverrouillée, saisissez la vitalité du PNJ pour 2, 3, 4 et 5 PJs, comme dans les aventures. Le maximum affiché est celui du nombre de joueurs choisi dans les @UUID[Compendium.cleenmain.systemuserguidefr.JournalEntry.E6rMq7vL2Z1BeF0H.JournalEntryPage.hZoRi0FzIfa1zLwv]{Options}.</p>
+
+          <h3>Atouts, tactique et traits</h3>
+          <p>Les atouts d'un PNJ s'affichent sous ses caractéristiques ; leurs effets automatisés sont toujours actifs. Feuille verrouillée, la tactique et les traits de personnalité saisis dans la biographie s'affichent en bas de la feuille.</p>
+
+          <h3>Montrer le portrait</h3>
+          <div class="guide-row">
+            <div class="guide-image guide-image-card"><img src="systems/cleenmain/assets/guide/pnj-portrait.webp" alt="Menu de la barre de titre de la feuille" /></div>
+            <div>
+              <p>Pour montrer le portrait d'un PNJ à tous les joueurs et joueuses, ouvrez le menu <i class="fas fa-ellipsis-vertical"></i> de la barre de titre de sa feuille et choisissez <em>Voir l'image du personnage</em>. Dans la fenêtre qui s'ouvre, le bouton <em>Montrer aux joueurs</em> affiche le portrait sur leurs écrans.</p>
+            </div>
+          </div>
+
+          <h3>Règles avancées</h3>
+          <p>Lorsque l'option <em>Règles avancées</em> est activée, les feuilles de PNJs sont modifiées:</p>
+          <div class="guide-image"><img src="systems/cleenmain/assets/guide/pnj-elite.webp" alt="Feuille de PNJ élite avec les règles avancées" /></div>
+          <ul>
+            <li>Les compétences, dommages etc ont désormais deux cases valeurs: la première pour la valeur normale, la seconde pour la valeur élite.</li>
+            <li>Une case <em>élite</em> apparaît à côté du type. Si la case est vide, le PNJ n'est pas élite et ce sont les premières valeurs qui seront utilisées et affichées lorsque la feuille est verrouillée. Cocher la case pour modifier le PNJ en élite et utiliser les secondes valeurs.</li>
+            <li>Un second couteau élite a deux fois plus de vitalité. Un boss est toujours élite.</li>
+          </ul>
+        </div>
     video:
       controls: true
       volume: 0.5
@@ -115,8 +318,8 @@ pages:
       default: -1
     flags: {}
     _key: '!journal.pages!E6rMq7vL2Z1BeF0H.BusevY3WxjButL2T'
-  - _id: 567E8xDvm7djJnKj
-    name: Jets de dés
+  - _id: RwCjrQF54jZKrPye
+    name: Véhicules
     type: text
     title:
       show: false
@@ -124,7 +327,23 @@ pages:
     image: {}
     text:
       format: 1
-      content: "<div class=\"systemguide\">\n  <h2>Jets de dés</h2>\n  <p>Les jets de compétence sont effectués en cliquant sur le symbole <em class=\"fas fa-dice\">\_</em>.</p>\n  <p>Une fenetre apparaît, dans laquelle vous pouvez préciser l'utilisation d'un point d'héroïsme pour rajouter 1d6. Attention: le point sera automatiquement dépensé depuis la réserve du personnage.</p>\n  <h3>Réussite et échec automatiques</h3>\n  <p>Comme le prévoient les règles, l'action est automatiquement réussie si les trois dés du test – le dé rouge et les deux dés blancs – indiquent 6, et automatiquement ratée s'ils indiquent tous 1. La carte du jet l'indique alors, quelle que soit la difficulté. Les dés ajoutés au test (héroïsme, atout, biotech) ne sont pas pris en compte.</p>\n  <h3>Primes et pénalités</h3>\n  <p>Toutes les primes sont gérées.</p>\n  <p>Toutes les pénalités sont gérées sauf Risque qui reste à la discrétion du MJ.</p>\n  <p></p>\n</div>"
+      content: |-
+        <div class="systemguide">
+          <h2>Véhicules</h2>
+          <div class="guide-row">
+            <div class="guide-image guide-image-half"><img src="systems/cleenmain/assets/guide/vehicule.webp" alt="Feuille de véhicule" /></div>
+            <div>
+              <p>Un véhicule est un acteur à part, avec sa propre feuille. Comme les autres, elle se déverrouille avec l'icône <i class="fas fa-lock"></i> pour être modifiée.</p>
+              <ul>
+                <li><strong>Résistance</strong> et <strong>Protection</strong> du véhicule.</li>
+                <li><strong>Vitalité/Structure</strong> : les points de structure restants et le maximum.</li>
+                <li><strong>Attaque</strong>, <strong>Défense</strong> et <strong>Poursuite</strong> : les valeurs utilisées pour les manœuvres et les poursuites.</li>
+                <li><strong>Dégâts (collision)</strong> et <strong>Dégâts (distance)</strong> : une formule de dégâts, par exemple <em>2d6</em>. L'icône <i class="fas fa-dice"></i> lance les dégâts et affiche le résultat dans le tchat.</li>
+              </ul>
+              <p>Dans le suivi de combat, les véhicules sont placés après les PJs et les PNJs (voir @UUID[Compendium.cleenmain.systemuserguidefr.JournalEntry.E6rMq7vL2Z1BeF0H.JournalEntryPage.HFO1nPZkcjyHylA1]{Combat}).</p>
+            </div>
+          </div>
+        </div>
     video:
       controls: true
       volume: 0.5
@@ -134,7 +353,171 @@ pages:
     ownership:
       default: -1
     flags: {}
+    _key: '!journal.pages!E6rMq7vL2Z1BeF0H.RwCjrQF54jZKrPye'
+  - _id: 567E8xDvm7djJnKj
+    name: Jets de dés
+    type: text
+    title:
+      show: false
+      level: 1
+    image: {}
+    text:
+      format: 1
+      content: |-
+        <div class="systemguide">
+          <h2>Jets de dés</h2>
+          <p>Les jets de compétence sont effectués en cliquant sur le symbole <i class="fas fa-dice"></i>.</p>
+          <div class="guide-row">
+            <div class="guide-image guide-image-card"><img src="systems/cleenmain/assets/guide/dialogue-competence.webp" alt="Fenêtre d'un jet de compétence" /></div>
+            <div>
+              <p>Une fenetre apparaît, dans laquelle vous pouvez préciser l'utilisation d'un point d'héroïsme pour rajouter 1d6. Attention: le point sera automatiquement dépensé depuis la réserve du personnage.</p>
+              <p>La formule affichée tient déjà compte de la compétence, des bonus d'atouts, du malus d'armure pour une compétence physique et du malus de l'état mal en point ; son survol en donne le détail. La fenêtre propose aussi :</p>
+              <ul>
+                <li>un <strong>modificateur</strong> libre, ajouté au jet ;</li>
+                <li>le <strong>nombre de relances possibles</strong> que le personnage pourra faire depuis le tchat (voir plus bas).</li>
+              </ul>
+            </div>
+          </div>
+          <p>Les dés du test ont chacun leur couleur : le dé rouge et les deux dés blancs du test, le dé bronze de l'héroïsme et le dé vert d'un atout.</p>
+
+          <h3>Réussite et échec automatiques</h3>
+          <div class="guide-row">
+            <div class="guide-image guide-image-card"><img src="systems/cleenmain/assets/guide/carte-reussite-auto.webp" alt="Carte d'une réussite automatique" /></div>
+            <div>
+              <p>Comme le prévoient les règles, l'action est automatiquement réussie si les trois dés du test – le dé rouge et les deux dés blancs – indiquent 6, et automatiquement ratée s'ils indiquent tous 1. La carte du jet l'indique alors, quelle que soit la difficulté. Les dés ajoutés au test (héroïsme, atout, biotech) ne sont pas pris en compte.</p>
+            </div>
+          </div>
+
+          <h3>Jets d'attaque</h3>
+          <div class="guide-row">
+            <div class="guide-image guide-image-card"><img src="systems/cleenmain/assets/guide/dialogue-attaque.webp" alt="Fenêtre d'une attaque" /></div>
+            <div>
+              <p>L'icône <i class="fas fa-dice"></i> de la colonne <em>Attaque</em> ouvre la fenêtre d'attaque. En plus du modificateur et de l'héroïsme, elle propose :</p>
+              <ul>
+                <li>un <strong>bonus aux dégâts</strong> de 1d6, 2d6 ou 3d6, lancé en plus des dégâts de l'arme ;</li>
+                <li>les <strong>primes</strong> et les <strong>pénalités</strong> de l'action (voir ci-dessous). Le survol de chaque libellé rappelle la règle.</li>
+              </ul>
+              <p>Si le personnage n'est pas formé à la catégorie de l'arme, les pénalités sont pré-remplies : une Difficulté et un Risque pour une arme de guerre, ou pour une arme lourde quand il n'est formé qu'aux armes de guerre ; deux Difficultés et un Risque pour une arme lourde sans aucune des deux formations.</p>
+            </div>
+          </div>
+          <p>Le nombre de relances d'une attaque est celui de l'arme (champ <em>Relances</em>). L'icône <i class="fas fa-dice"></i> de la colonne <em>Dégâts</em> d'un PJ lance les dégâts seuls, par exemple quand l'attaque a été jouée à la main.</p>
+
+          <h3>Primes et pénalités</h3>
+          <p>Toutes les primes sont gérées.</p>
+          <p>Toutes les pénalités sont gérées sauf Risque qui reste à la discrétion du MJ.</p>
+          <table class="guide-table">
+            <tr><th>Prime ou pénalité</th><th>Effet dans Foundry</th></tr>
+            <tr><td>Efficacité</td><td>+2 au jet par Efficacité.</td></tr>
+            <tr><td>Difficulté</td><td>-2 au jet par Difficulté.</td></tr>
+            <tr><td>Attaque meurtrière</td><td>+1d6 aux dégâts par Attaque meurtrière.</td></tr>
+            <tr><td>Attaques multiples</td><td>Les dégâts sont divisés par 2, arrondis au supérieur.</td></tr>
+            <tr><td>Blessure légère</td><td>Les dégâts sont divisés par 2, arrondis au supérieur.</td></tr>
+            <tr><td>Prudence</td><td>+2 au prochain test de Défense par Prudence (voir ci-dessous).</td></tr>
+            <tr><td>Danger</td><td>-2 au prochain test de Défense par Danger (voir ci-dessous).</td></tr>
+            <tr><td>Risque</td><td>Rappelé sur la carte ; l'incident est laissé au MJ.</td></tr>
+            <tr><td>Rapidité, Lenteur</td><td>Avec les règles avancées, rappelées sur la carte.</td></tr>
+          </table>
+
+          <h3>Prudence et Danger</h3>
+          <div class="guide-row">
+            <div class="guide-image guide-image-half"><img src="systems/cleenmain/assets/guide/pj-prudence.webp" alt="Prudence en attente à côté des protections" /></div>
+            <div class="guide-image guide-image-card"><img src="systems/cleenmain/assets/guide/carte-defense-prudence.webp" alt="Test de Défense avec le bonus de Prudence" /></div>
+          </div>
+          <p>Une Prudence ou un Danger choisi lors d'une attaque est mis en attente sur la feuille : le nombre s'affiche à côté du total des <em>Protections</em>, dans l'onglet Combat. Le prochain test de Défense du personnage reçoit +2 par Prudence, ou -2 par Danger, puis la réserve diminue d'un cran à chaque test de Défense.</p>
+
+          <h3>La carte de résultat</h3>
+          <div class="guide-row">
+            <div class="guide-image guide-image-card"><img src="systems/cleenmain/assets/guide/carte-attaque.webp" alt="Carte d'une attaque avec un dé à relancer" /></div>
+            <div>
+              <p>La carte rappelle les modificateurs appliqués (héroïsme, primes, pénalités, état mal en point), la formule et le résultat. Le survol de la formule ou du résultat affiche le détail des dés.</p>
+              <p>Pour une attaque, la carte donne aussi la formule et le résultat des dégâts.</p>
+            </div>
+          </div>
+
+          <h3>Relances</h3>
+          <div class="guide-row">
+            <div class="guide-image guide-image-card"><img src="systems/cleenmain/assets/guide/carte-relance.webp" alt="Carte après la relance d'un dé" /></div>
+            <div>
+              <p>Quand des relances sont possibles, la carte affiche leur nombre et une rangée de dés, chacun de sa couleur. Cliquez sur un dé pour le relancer : la carte est mise à jour avec la nouvelle face, le nouveau total et, pour une attaque, les nouveaux dégâts. Seuls le MJ et le propriétaire du personnage peuvent relancer.</p>
+              <p>Quand toutes les relances sont faites, la rangée de dés disparaît et la carte indique le nombre de relances faites.</p>
+            </div>
+          </div>
+
+          <h3>Le calcul des dégâts</h3>
+          <p>Comme le prévoient les règles, les dégâts d'une attaque sont lus sur les dés du jet d'attaque :</p>
+          <ul>
+            <li>une arme à 1d6 prend le dé rouge, une arme à 2d6 les deux dés blancs, une arme à 3d6 les trois dés ;</li>
+            <li>au-delà de 3d6, les dés supplémentaires sont lancés et ajoutés ;</li>
+            <li>s'y ajoutent le bonus fixe de l'arme et, pour un PJ, son bonus aux dégâts au corps-à-corps ou à distance ;</li>
+            <li>le dé d'héroïsme d'un PJ s'ajoute aussi aux dégâts ;</li>
+            <li>puis viennent le bonus aux dégâts choisi dans la fenêtre, les Attaques meurtrières et le bonus d'un atout pour un personnage mal en point.</li>
+          </ul>
+          <p>Lors d'une relance, les dés déjà lancés pour ces bonus sont conservés : seule la face relancée change.</p>
+
+          <h3>Armes explosives</h3>
+          <div class="guide-row">
+            <div class="guide-image guide-image-half"><img src="systems/cleenmain/assets/guide/infobulle-degats.webp" alt="Détail des dégâts d'une arme explosive" /></div>
+            <div>
+              <p>Avec une arme cochée <em>6+</em>, chaque 6 obtenu sur un dé de dégâts ajoute 1d6, qui est relancé et ajouté tant qu'il fait 6. Les Attaques meurtrières et le bonus de mal en point explosent aussi.</p>
+              <p>Si une relance change le nombre de 6, les dés explosifs sont relancés pour le nouveau nombre ; sinon ils sont conservés.</p>
+            </div>
+          </div>
+
+          <h3>Visibilité des jets</h3>
+          <p>Les jets des PJs suivent le mode de jet choisi dans le tchat (public, privé MJ, aveugle, privé). Les jets des PNJs lancés par le MJ suivent l'option <em>Visibilité des jets des PNJs</em> (voir @UUID[Compendium.cleenmain.systemuserguidefr.JournalEntry.E6rMq7vL2Z1BeF0H.JournalEntryPage.hZoRi0FzIfa1zLwv]{Options}).</p>
+        </div>
+    video:
+      controls: true
+      volume: 0.5
+    src: null
+    system: {}
+    sort: 700000
+    ownership:
+      default: -1
+    flags: {}
     _key: '!journal.pages!E6rMq7vL2Z1BeF0H.567E8xDvm7djJnKj'
+  - _id: HFO1nPZkcjyHylA1
+    name: Combat
+    type: text
+    title:
+      show: false
+      level: 1
+    image: {}
+    text:
+      format: 1
+      content: |-
+        <div class="systemguide">
+          <h2>Combat</h2>
+          <h3>Le suivi de combat</h3>
+          <div class="guide-row">
+            <div class="guide-image guide-image-narrow"><img src="systems/cleenmain/assets/guide/suivi-combat.webp" alt="Suivi de combat" /></div>
+            <div>
+              <p>Clé en main n'utilise pas d'initiative : le suivi de combat range les combattants par type, les PJs d'abord, puis les PNJs, puis les véhicules, et par nom dans chaque type.</p>
+              <p>L'icône <i class="fas fa-fist-raised"></i> d'un combattant indique s'il a agi pendant le round. Le MJ et le propriétaire du personnage peuvent cliquer dessus : elle passe au vert, et le combattant descend en bas de la liste.</p>
+              <p>Au round suivant, toutes les icônes repassent au gris et l'ordre initial revient.</p>
+            </div>
+          </div>
+
+          <h3>Macros d'armes</h3>
+          <div class="guide-image"><img src="systems/cleenmain/assets/guide/macro-arme.webp" alt="Macro d'arme dans la barre de macros" /></div>
+          <p>Faites glisser une arme depuis l'onglet Combat d'une feuille de PJ vers la barre de macros : une macro est créée pour cette arme, même si la feuille est verrouillée.</p>
+          <ul>
+            <li>Clic : jet d'attaque.</li>
+            <li><kbd>Maj</kbd> + clic : jet de dégâts (PJ seulement).</li>
+            <li><kbd>Ctrl</kbd> + clic : ouvre la feuille de l'arme.</li>
+          </ul>
+          <p>Déposer à nouveau la même arme réutilise sa macro. Si l'arme a été supprimée, ou si vous n'êtes plus propriétaire du personnage, la macro affiche un avertissement.</p>
+        </div>
+    video:
+      controls: true
+      volume: 0.5
+    src: null
+    system: {}
+    sort: 800000
+    ownership:
+      default: -1
+    flags: {}
+    _key: '!journal.pages!E6rMq7vL2Z1BeF0H.HFO1nPZkcjyHylA1'
 folder: null
 sort: 0
 ownership:

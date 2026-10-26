@@ -24,7 +24,9 @@ const PAGES = [
   { file: "personnage", id: "vmPMrFvS4R8xd9nx", title: "Feuilles de personnage" },
   { file: "objets", id: "FNn9FiXyA5XtnWHz", title: "Objets" },
   { file: "pnj", id: "BusevY3WxjButL2T", title: "PNJ" },
+  { file: "vehicules", id: "RwCjrQF54jZKrPye", title: "Véhicules" },
   { file: "jets", id: "567E8xDvm7djJnKj", title: "Jets de dés" },
+  { file: "combat", id: "HFO1nPZkcjyHylA1", title: "Combat" },
 ]
 
 let missing = 0

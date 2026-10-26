@@ -1,12 +1,57 @@
 <div class="systemguide">
   <h2>Feuilles de Personnage</h2>
-  <p>Il y a deux types de personnages: les PJs et les PNJs. Lorsque vous créez un nouveau personnage, vous devez choisir son type.</p>
-  <p>Une fois créé, pour modifier le personnage vous devez d'abord déverrouiller sa feuille en cliquant sur l'icône <em class="fas fa-lock"> </em> . Elle passe alors en mode édition.<br />Recliquez sur l'icône pour la verrouiller. Les seules modifications qui peuvent être faites sur une feuille verrouillée sont les points d'endurance courants, les points d'héroîsme courants et les blessures.</p>
+  <p>Il y a trois types d'acteurs : les PJs, les PNJs et les véhicules. Lorsque vous créez un nouvel acteur, vous devez choisir son type. Un PJ est créé avec un jeton lié à l'acteur, la vision activée et une disposition neutre.</p>
+  <div class="guide-image"><img src="@@img:pj-verrouillee@@" alt="Feuille de PJ verrouillée, onglet Combat" /></div>
+  <p>Une fois créé, pour modifier le personnage vous devez d'abord déverrouiller sa feuille en cliquant sur l'icône <i class="fas fa-lock"></i>. Elle passe alors en mode édition.<br />Recliquez sur l'icône pour la verrouiller. Les seules modifications qui peuvent être faites sur une feuille verrouillée sont les points d'endurance courants, les points d'héroïsme courants et les blessures.</p>
+  <div class="guide-image"><img src="@@img:pj-deverrouillee@@" alt="Feuille de PJ déverrouillée" /></div>
+
   <h3>Compétences</h3>
-  <p>Les feuilles sont automatiquement créés avec une liste de compétences "par défaut". Certains jeux de la gamme clé en main peuvent parfois indiquer d'autres compétence, ou en enlever certaines. Vous pouvez supprimer ou ajouter librement des compétences lorsque la feuille est en mode édition. Vous pouvez aussi ajouter des spécialités en modifiant le nom de la compétence (par exemple "Connaissance: stratégie militaire".</p>
+  <p>Les feuilles sont automatiquement créées avec une liste de compétences "par défaut" : les 23 compétences du livre de base. Certains jeux de la gamme clé en main peuvent parfois indiquer d'autres compétences, ou en enlever certaines. Vous pouvez supprimer ou ajouter librement des compétences lorsque la feuille est en mode édition. Vous pouvez aussi ajouter des spécialités en modifiant le nom de la compétence (par exemple "Connaissance: stratégie militaire").</p>
   <p>En mode édition, deux cases à cocher permettent de préciser:</p>
   <ul>
-    <li>s'il s'agit d'une compétence physique (auquel cas, le malus d'armure s'appliquera aux jets),</li>
-    <li>si la compétence à été augmentée lors d'une <em>évolution</em> (auquel cas un +2 sera automatiquement appliqué à la valeur lorsque la feuille est verrouillée)</li>
+    <li>si la compétence a été augmentée lors d'une <em>évolution</em> (auquel cas un +2 sera automatiquement appliqué à la valeur lorsque la feuille est verrouillée),</li>
+    <li>s'il s'agit d'une compétence physique (auquel cas, le malus d'armure s'appliquera aux jets).</li>
   </ul>
+  <p>Feuille verrouillée, l'icône <i class="fas fa-dice"></i> à droite d'une compétence lance un test (voir @@page:jets@@). Le survol du nom de la compétence affiche sa description.</p>
+
+  <h3>Vitalité, blessures et héroïsme</h3>
+  <p>La vitalité maximale peut être augmentée par un atout : la feuille verrouillée affiche le total. Les blessures se notent à côté.</p>
+  <p>Le maximum d'héroïsme dépend du nombre de joueurs (voir @@page:options@@). La case à cocher à côté du maximum indique que l'héroïsme a été augmenté lors d'une évolution : le maximum gagne alors 1 point. Feuille verrouillée, la flèche <i class="fas fa-arrow-down"></i> dépense un point d'héroïsme en dehors d'un jet, par exemple pour annuler des dégâts.</p>
+  <div class="guide-row">
+    <div class="guide-image guide-image-half"><img src="@@img:aide-heroisme@@" alt="Fenêtre d'aide sur l'héroïsme" /></div>
+    <div>
+      <p>Cliquez sur le libellé <em>Héroïsme</em> pour afficher un résumé des règles : les cinq usages des points d'héroïsme et leur récupération. Le libellé <em>Mal en point</em> ouvre de la même façon le résumé des règles de cet état.</p>
+      <p>Avec le module <em>World War Korea</em>, les points d'héroïsme sont remplacés par des points Biotech : l'icône <i class="fas fa-dice"></i> à la place de l'héroïsme lance le dé de l'atout Biotech.</p>
+    </div>
+  </div>
+
+  <h3>Mal en point</h3>
+  <div class="guide-image"><img src="@@img:pj-mal-en-point@@" alt="En-tête d'un PJ mal en point" /></div>
+  <p>Quand sa vitalité tombe à 0, le personnage est <strong>mal en point</strong> : la feuille l'indique à côté de la vitalité, et tous ses jets subissent automatiquement un malus de 2 (un atout peut le remplacer par un bonus). Deux icônes lancent les tests imposés par les règles :</p>
+  <ul>
+    <li><i class="fas fa-dizzy"></i> : le test de <strong>Volonté</strong>, pour savoir si le personnage reste conscient,</li>
+    <li><i class="fas fa-skull"></i> : le test de <strong>Résistance</strong>, pour savoir s'il est en danger de mort.</li>
+  </ul>
+  <p>Ces deux tests subissent un malus de 5 par blessure notée sur la feuille, mais pas le malus de 2 : notez dans <em>Blessures</em> celles subies au-delà de celle qui a mis le personnage mal en point. Comparez le résultat à 5 + les dégâts subis.</p>
+
+  <h3>Les onglets</h3>
+  <ul>
+    <li><strong>Combat</strong> : les protections, les armes et les formations (voir ci-dessous).</li>
+    <li><strong>Atouts</strong> : les atouts du personnage, avec leurs cases d'usage (voir @@page:objets@@).</li>
+    <li><strong>Équipement</strong> : tous les objets portés, y compris les armes et les armures.</li>
+    <li><strong>Biographie</strong> : la description du personnage.</li>
+    <li><strong>Notes</strong> : un carnet libre.</li>
+  </ul>
+
+  <h3>L'onglet Combat</h3>
+  <p>Les cases <em>Formé(e) aux</em> indiquent les formations du personnage :</p>
+  <ul>
+    <li>pour les armures : armures de guerre, armures lourdes et boucliers. La colonne <em>Malus</em> du tableau des armures est calculée à partir de la catégorie de l'armure et des formations (voir @@page:objets@@) ;</li>
+    <li>pour les armes : armes de guerre et armes lourdes. Attaquer avec une arme sans la formation ajoute automatiquement des pénalités au jet (voir @@page:jets@@).</li>
+  </ul>
+  <p>Le total entre parenthèses à côté de <em>Protections</em> est la protection du personnage. Un bouclier ne compte que si le personnage est formé aux boucliers, ou s'il ne porte pas d'autre protection. Un nombre affiché à sa droite est le bonus ou malus de Prudence ou de Danger en attente pour le prochain test de Défense.</p>
+  <p>Les <em>Bonus aux dégâts</em> au corps-à-corps et à distance s'ajoutent aux dégâts des armes du type correspondant. Un atout peut les augmenter : la feuille verrouillée affiche le total.</p>
+
+  <h3>Points d'expérience</h3>
+  <p>Avec l'option <em>Points d'expérience</em>, la feuille affiche l'expérience disponible et le total d'expérience gagnée. Les cases d'évolution des compétences et de l'héroïsme disparaissent, et le maximum d'héroïsme se saisit librement.</p>
 </div>

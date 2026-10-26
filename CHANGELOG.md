@@ -2,6 +2,7 @@
 ## Fonctionnalités
 - Réussite et échec automatiques : la carte du jet signale quand les trois dés du test (rouge et blancs) indiquent 6 ou 1, sans compter les dés d'héroïsme, d'atout ou de biotech
 - Guide du système : paragraphe sur la réussite et l'échec automatiques
+- Guide du système complété et illustré de copies d'écran : véhicules, suivi de combat, macros d'armes, héroïsme, mal en point, formations, atouts automatisés, primes et pénalités, relances, calcul des dégâts et armes explosives
 - Macros d'attaque : glisser une arme dans la barre rapide crée de nouveau une macro (clic : attaque, Maj + clic : dégâts, Ctrl + clic : fiche de l'arme), y compris depuis une fiche de PJ verrouillée
 
 ## Corrections
