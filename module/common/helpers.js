@@ -23,9 +23,10 @@ export default function registerHandlebarsHelpers() {
     }
   })
 
+  // Read mode checkbox : same Font Awesome square and size as the core checkboxes of the edit mode (cleenmain.css, .cem-checkbox)
   Handlebars.registerHelper("getCheckboxIcon", function (value) {
-    if (value) return "fas fa-square"
-    return "far fa-square"
+    if (value) return "fas fa-square cem-checkbox"
+    return "far fa-square cem-checkbox"
   })
 
   Handlebars.registerHelper("getWeaponSkillName", function (actor, item) {

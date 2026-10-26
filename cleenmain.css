@@ -1080,3 +1080,11 @@
 .cleenmain .window-header .mode-slider:focus-visible {
   outline: 2px solid var(--color-border-highlight, #ff6400);
 }
+.cleenmain i.cem-checkbox {
+  flex: none;
+  width: var(--font-size-20);
+  height: var(--font-size-20);
+  font-size: var(--font-size-20);
+  line-height: var(--font-size-20);
+  text-align: center;
+}
