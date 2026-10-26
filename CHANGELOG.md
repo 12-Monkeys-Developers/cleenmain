@@ -23,6 +23,7 @@
 - Fiches verrouillées : la tactique et les traits des PNJ et la description des atouts affichent les liens, jets intégrés et secrets
 - Cartes de dégâts et de biotech : l'infobulle des dés s'affiche et le caractère « > » parasite disparaît
 - Visibilité des jets : le mode choisi dans le chat de Foundry V14 (public, MJ, aveugle, privé) est appliqué aux cartes de jet
+- Points biotech : le dé biotech s'affiche en jaune, la formule du jet est juste, et une relance garde le même dé biotech au lieu d'en ajouter un ; la relance d'une attaque avec bonus de dégâts ne plante plus
 
 # Version 3.2.0
 - Compatibilité Foundry V14
