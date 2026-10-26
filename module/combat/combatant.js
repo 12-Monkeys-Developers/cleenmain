@@ -1,8 +1,2 @@
-export default class CemCombatant extends Combatant {
-
-    _onCreate(data, options, userID) {
-        super._onCreate(data, options, userID);
-        if(game.user.isGM) this.setFlag("world", "hasActed", false);        
-    }
-   
-}
+/** A combatant without the hasActed flag has not acted : no flag is written at creation */
+export default class CemCombatant extends Combatant {}
