@@ -1,4 +1,3 @@
-import { Skills } from "../../common/skills.js";
 import CemActorSheet from "./actor.mjs";
 const { ux } = foundry.applications;
 

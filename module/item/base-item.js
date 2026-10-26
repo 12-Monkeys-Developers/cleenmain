@@ -1,25 +1,6 @@
-import { Skills } from "../common/skills.js";
 import { Rolls } from "../common/rolls.js";
 import { DAMAGE_TOOLTIP_SOURCE } from "../common/constants.js";
 export default class CemBaseItem extends Item {
-  /** @override */
-  prepareData() {
-    super.prepareData();
-  }
-
-  /** @override */
-  prepareDerivedData() {
-    super.prepareDerivedData();
-
-    // Get the Item's data
-    const system = this.system;
-    /*
-        // Skill item        
-        if ( this.type === "skill" ) {
-          data.value = Skills.getSkillValue(data.base, data.bonus, data.developed);
-        }*/
-  }
-
   getSystemData(field) {
     return foundry.utils.getProperty(this.system, field);
   }
