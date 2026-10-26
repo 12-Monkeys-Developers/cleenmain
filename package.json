@@ -9,6 +9,7 @@
   },
   "scripts": {
     "LDBtoYML": "node ./tools/LDBtoYML.mjs",
-    "YMLtoLDB": "node ./tools/YMLtoLDB.mjs"
+    "YMLtoLDB": "node ./tools/YMLtoLDB.mjs",
+    "guide": "node ./guide/build-guide.mjs"
   }
 }
