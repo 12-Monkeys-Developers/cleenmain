@@ -21,7 +21,7 @@ export default class CemBaseItem extends Item {
   }
 
   getSystemData(field) {
-    return eval(`this.system.${field}`);
+    return foundry.utils.getProperty(this.system, field);
   }
 
   get isUnlocked() {
