@@ -978,7 +978,7 @@ export class Rolls {
         let attackDamage = await item.calculateRerolleWeaponDamage(
           actor,
           chatData.result.dices,
-          null,
+          roll.terms[0].rolls,
           chatData.useHeroism,
           chatData.lethalattack,
           chatData.minorinjury,
@@ -986,10 +986,15 @@ export class Rolls {
           chatData.badShapeDamageBonus,
           chatData.damageBonus,
           chatData.result.rollbiotech
-        ); /*
-      attackDamage.otherRolls.forEach((r) => {
-        chatData.rolls.push(r);
-      });*/
+        );
+
+        // New explosive dices : the message now has several rolls
+        if (attackDamage?.rolls.length > 0) {
+          const mainRoll = roll.terms[0].rolls[0];
+          mainRoll._total = mainRoll._evaluateTotal();
+          chatData.rolls = [mainRoll, ...attackDamage.rolls];
+          roll = Roll.fromTerms([foundry.dice.terms.PoolTerm.fromRolls(chatData.rolls)]);
+        }
 
         chatData.damage = attackDamage?.damage;
         chatData.damageFormula = attackDamage?.damageFormula;
@@ -1014,6 +1019,9 @@ export class Rolls {
         mainRoll.dice[2].results[0].result = newDice.total;
       }
 
+      // The attack total follows the rerolled dice
+      mainRoll._total = mainRoll._evaluateTotal();
+
       let newRolls = [mainRoll];
 
       // On transforme les rolls de type Object restants en Roll
@@ -1021,8 +1029,6 @@ export class Rolls {
         const element = Roll.fromData(chatData.rolls[index]);
         newRolls[index] = element;
       }
-      const pool = PoolTerm.fromRolls(newRolls);
-      roll = Roll.fromTerms([pool]);
 
       // Generate the new result
       chatData.result = await this.getResult(actor, mainRoll, null);
@@ -1044,15 +1050,19 @@ export class Rolls {
           chatData.minorinjury,
           chatData.multipleattacks,
           chatData.badShapeDamageBonus,
-          chatData.damageBonus
+          chatData.damageBonus,
+          chatData.result.rollbiotech
         );
+
+        // Kept additional rolls, with the explosive dices rolled again if the number of 6 has changed
+        if (attackDamage) newRolls = [mainRoll, ...attackDamage.rolls];
 
         chatData.damage = attackDamage?.damage;
         chatData.damageFormula = attackDamage?.damageFormula;
         chatData.damageToolTip = attackDamage !== null ? await Rolls.getDamageTooltip(attackDamage.damageToolTipInfos) : null;
-
-        // Ajouter les damage damageFormula et damageToolTip des autres
       }
+      chatData.rolls = newRolls;
+      roll = Roll.fromTerms([foundry.dice.terms.PoolTerm.fromRolls(newRolls)]);
     }
 
     // If Reroll available, put the roll in actor's flags

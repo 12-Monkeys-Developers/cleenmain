@@ -113,20 +113,94 @@ export default class CemBaseItem extends Item {
    * @param {*} badShapeDamageBonus
    * @param {String} damageBonus 0, +1 , +2, +3 D6 added to damage
    * @param {*} rollbiotech 2nd bonus dice for biotech
-   * @returns
+   * @returns {damage, damageFormula, damageToolTipInfos, rolls} rolls : the additional damage rolls
    */
   async calculateWeaponDamage(actor, dices, useHeroism, lethalattack, minorinjury, multipleattacks, badShapeDamageBonus, damageBonus, rollbiotech) {
     if (this.type !== "weapon") return;
+    return this._weaponDamage(actor, dices, { useHeroism, lethalattack, minorinjury, multipleattacks, badShapeDamageBonus, damageBonus, rollbiotech }, {});
+  }
 
+  /**
+   * @name calculateRerolleWeaponDamage
+   * @description For weapon Item, calculates the value of the damage WHEN there is a reroll of the attack dices
+   * The additional damage rolls of the first attack are kept, except the explosive dices which are rolled again if the number of 6 has changed
+   * @param {*} actor
+   * @param {*} dices The dices results of the attack roll, after the reroll
+   * @param {Roll[]} rolls The rolls of the message : the attack roll, then the additional damage rolls
+   * @param {boolean} useHeroism
+   * @param {int} lethalattack Number of Letah Attack boon
+   * @param {int} minorinjury  Number of Minor Injury penalty
+   * @param {int} multipleattacks Number of Multiple Attacks boon
+   * @param {*} badShapeDamageBonus
+   * @param {String} damageBonus 0, +1 , +2, +3 D6 added to damage
+   * @param {*} rollbiotech 2nd bonus dice for biotech
+   * @returns {damage, damageFormula, damageToolTipInfos, rolls} rolls : the additional damage rolls, kept or new
+   */
+  async calculateRerolleWeaponDamage(actor, dices, rolls, useHeroism, lethalattack, minorinjury, multipleattacks, badShapeDamageBonus, damageBonus, rollbiotech) {
+    if (this.type !== "weapon") return;
+    const options = { useHeroism, lethalattack, minorinjury, multipleattacks, badShapeDamageBonus, damageBonus, rollbiotech };
+    const previousRolls = CemBaseItem._identifyDamageRolls(rolls?.slice(1) ?? [], options);
+    return this._weaponDamage(actor, dices, options, previousRolls);
+  }
+
+  /**
+   * @description Finds the source of each additional damage roll of a message
+   * The rolls are tagged with their source (options.source) ; older messages are read in the order of their creation :
+   * damage bonus, explosive, lethal attack, bad shape
+   * @param {Roll[]} rolls The additional damage rolls
+   * @param {*} options The options of the attack
+   * @returns {Object} Roll by DAMAGE_TOOLTIP_SOURCE
+   * @private
+   */
+  static _identifyDamageRolls(rolls, { lethalattack, badShapeDamageBonus, damageBonus }) {
+    const previousRolls = {};
+    if (rolls.every((r) => r.options?.source)) {
+      for (const r of rolls) previousRolls[r.options.source] = r;
+      return previousRolls;
+    }
+    const queue = [...rolls];
+    if (damageBonus > 0) previousRolls[DAMAGE_TOOLTIP_SOURCE.DAMAGE_BONUS] = queue.shift();
+    if (queue[0]?.dice[0]?.flavor === "inspired") previousRolls[DAMAGE_TOOLTIP_SOURCE.EXPLOSIVE] = queue.shift();
+    if (lethalattack > 0) previousRolls[DAMAGE_TOOLTIP_SOURCE.LETHAL_ATTACK] = queue.shift();
+    if (badShapeDamageBonus) previousRolls[DAMAGE_TOOLTIP_SOURCE.BAD_SHAPE] = queue.shift();
+    return previousRolls;
+  }
+
+  /**
+   * @description Common damage calculation of the first attack and of the reroll
+   *  For a player : damage = damageBase + melee/range bonus
+   *  For a npc : damage = damageBase
+   * @param {*} actor
+   * @param {*} dices The dices results of the attack roll
+   * @param {*} options useHeroism, lethalattack, minorinjury, multipleattacks, badShapeDamageBonus, damageBonus, rollbiotech
+   * @param {Object} previousRolls Additional damage rolls to keep, by DAMAGE_TOOLTIP_SOURCE
+   * @returns {damage, damageFormula, damageToolTipInfos, rolls}
+   * @private
+   */
+  async _weaponDamage(actor, dices, { useHeroism, lethalattack, minorinjury, multipleattacks, badShapeDamageBonus, damageBonus, rollbiotech }, previousRolls) {
     const nbDamageDices = this.getSystemData("damageBase").match(/([0-9])d6/) ? parseInt(this.getSystemData("damageBase").match(/([0-9])d6/)[1]) : 0;
     const baseBonusDamage = this.getSystemData("damageBase").match(/d6[ ]?\+[ ]?([0-9])/) ? parseInt(this.getSystemData("damageBase").match(/d6[ ]?\+[ ]?([0-9])/)[1]) : 0;
+    const sixPlus = this.getSystemData("sixPlus");
     let damageFormula = null;
     let damage = 0;
     let nbSix = 0;
     let rolls = [];
 
+    // Kept roll of the first attack, or a new one tagged with its source
+    const getRoll = async (source, formula) => {
+      const roll = previousRolls[source] ?? (await new Roll(formula, {}, { source }).roll());
+      rolls.push(roll);
+      return roll;
+    };
+    // Adds an additional damage roll to the damage and the tooltip
+    const addRoll = (source, roll) => {
+      const rollDices = roll.dice.flatMap((d) => d.results);
+      damageToolTipInfos.push(...Rolls.createDamageToolTip(source, roll.dice[0]?.results.length ?? 0, rollDices));
+      damage += roll.total;
+    };
+
     // Damage ToolTip creation
-    let damageToolTipInfos = Rolls.createDamageToolTip("weapon", nbDamageDices, dices);
+    let damageToolTipInfos = Rolls.createDamageToolTip(DAMAGE_TOOLTIP_SOURCE.WEAPON, nbDamageDices, dices);
 
     switch (nbDamageDices) {
       case 1:
@@ -185,84 +259,47 @@ export default class CemBaseItem extends Item {
         damage += dices[3].result;
         if (rollbiotech) {
           damageFormula += " (+1d6 bonus)";
-          damage += rollbiotech._total;
+          damage += rollbiotech.total;
         }
         damageToolTipInfos.push(...Rolls.createDamageToolTip(DAMAGE_TOOLTIP_SOURCE.HEROISM, 1, dices.slice(3)));
       }
     }
+
     // Damage bonus 1, 2 or 3 d6
     if (damageBonus > 0) {
-      let damageBonusFormula = damageBonus + "d6" + "[black]";
-      const damageBonusRoll = await new Roll(damageBonusFormula, {}).roll();
-      let damageBonusDices = [];
-      for (let index = 0; index < damageBonusRoll.dice.length; index++) {
-        const dice = damageBonusRoll.dice[index];
-        damageBonusDices.push(...dice.results);
-      }
-
       damageFormula += " + " + damageBonus + "d6";
-      damageToolTipInfos.push(...Rolls.createDamageToolTip(DAMAGE_TOOLTIP_SOURCE.DAMAGE_BONUS, damageBonusRoll.dice[0].results.length, damageBonusDices));
-      damage += damageBonusRoll._total;
-      rolls.push(damageBonusRoll);
+      addRoll(DAMAGE_TOOLTIP_SOURCE.DAMAGE_BONUS, await getRoll(DAMAGE_TOOLTIP_SOURCE.DAMAGE_BONUS, damageBonus + "d6[black]"));
     }
 
-    // Explosive weapon (6+)
-    if (this.getSystemData("sixPlus")) {
-      if (nbSix > 0) {
-        const explosiveFormula = nbSix + "d6x[inspired]";
-        const explosiveRoll = await new Roll(explosiveFormula, {}).roll();
-        let explosiveDices = [];
-        for (let index = 0; index < explosiveRoll.dice.length; index++) {
-          const dice = explosiveRoll.dice[index];
-          explosiveDices.push(...dice.results);
-        }
-        damageToolTipInfos.push(...Rolls.createDamageToolTip(DAMAGE_TOOLTIP_SOURCE.EXPLOSIVE, explosiveRoll.dice[0].results.length, explosiveDices));
-        damage += explosiveRoll._total;
-        rolls.push(explosiveRoll);
-      }
+    // Explosive weapon (6+) : the kept explosive dices are valid only for the same number of 6
+    if (sixPlus && nbSix > 0) {
+      const previousExplosive = previousRolls[DAMAGE_TOOLTIP_SOURCE.EXPLOSIVE];
+      if (previousExplosive && previousExplosive.dice[0]?.number !== nbSix) delete previousRolls[DAMAGE_TOOLTIP_SOURCE.EXPLOSIVE];
+      addRoll(DAMAGE_TOOLTIP_SOURCE.EXPLOSIVE, await getRoll(DAMAGE_TOOLTIP_SOURCE.EXPLOSIVE, nbSix + "d6x[inspired]"));
     }
 
     // Lethal attack boon
     if (lethalattack > 0) {
       let lethalFormula = lethalattack + "d6[black]";
-      if (this.getSystemData("sixPlus")) {
+      if (sixPlus) {
         damageFormula += " + " + lethalattack + "d6x";
         lethalFormula = lethalattack + "d6x[black]";
       } else {
         damageFormula += " + " + lethalattack + "d6";
       }
-      const lethalRoll = await new Roll(lethalFormula, {}).roll();
-      let lethalDices = [];
-      for (let index = 0; index < lethalRoll.dice.length; index++) {
-        const dice = lethalRoll.dice[index];
-        lethalDices.push(...dice.results);
-      }
-      damageToolTipInfos.push(...Rolls.createDamageToolTip(DAMAGE_TOOLTIP_SOURCE.LETHAL_ATTACK, lethalRoll.dice[0].results.length, lethalDices));
-      damage += lethalRoll._total;
-      rolls.push(lethalRoll);
+      addRoll(DAMAGE_TOOLTIP_SOURCE.LETHAL_ATTACK, await getRoll(DAMAGE_TOOLTIP_SOURCE.LETHAL_ATTACK, lethalFormula));
     }
 
     // Bad shape damage bonus from boon
     if (badShapeDamageBonus) {
       let badShapeFormula = badShapeDamageBonus + "[black]";
-
-      if (this.getSystemData("sixPlus")) {
+      if (sixPlus) {
         damageFormula += " + " + badShapeDamageBonus + "x";
         badShapeFormula = badShapeDamageBonus + "x[black]";
       } else {
         damageFormula += " + " + badShapeDamageBonus;
       }
-
-      const badShapeRoll = await new Roll(badShapeFormula, {}).roll();
-      let badShapeDices = [];
-      for (let index = 0; index < badShapeRoll.dice.length; index++) {
-        const dice = badShapeRoll.dice[index];
-        badShapeDices.push(...dice.results);
-      }
-
-      damageToolTipInfos.push(...Rolls.createDamageToolTip(DAMAGE_TOOLTIP_SOURCE.BAD_SHAPE, badShapeRoll.dice[0].results.length, badShapeDices));
-      damage += badShapeRoll._total;
-      rolls.push(badShapeRoll);
+      addRoll(DAMAGE_TOOLTIP_SOURCE.BAD_SHAPE, await getRoll(DAMAGE_TOOLTIP_SOURCE.BAD_SHAPE, badShapeFormula));
     }
 
     // Minor injury penalty
@@ -275,152 +312,6 @@ export default class CemBaseItem extends Item {
       damage = Math.ceil(damage / 2);
     }
 
-    return {
-      damage: damage,
-      damageFormula: damageFormula,
-      damageToolTipInfos: damageToolTipInfos,
-      rolls: rolls,
-    };
-  }
-
-  /**
-   * @name calculateRerolleWeaponDamage
-   * @description For weapon Item, calculates the value of the damage depending of the damageBase and the results of the dices WHEN there is a reroll
-   * The first Roll is standard damage with eventually heroism, others Rolls depend on option
-   *  For a player : damage = damageBase + melee/range bonus
-   *  For a npc : damage = damageBase
-   * @param {*} actor
-   * @param {*} dices The dices results of a roll
-   * @param {boolean} useHeroism
-   * @param {int} lethalattack Number of Letah Attack boon
-   * @param {int} minorinjury  Number of Minor Injury penalty
-   * @param {int} multipleattacks Number of Multiple Attacks boon
-   * @param {*} badShapeDamageBonus
-   * @param {String} damageBonus 0, +1 , +2, +3 D6 added to damage
-   * @returns
-   */
-  calculateRerolleWeaponDamage(actor, dices, rolls, useHeroism, lethalattack, minorinjury, multipleattacks, badShapeDamageBonus, damageBonus) {
-    if (this.type !== "weapon") return;
-
-    const nbDamageDices = this.getSystemData("damageBase").match(/([0-9])d6/) ? parseInt(this.getSystemData("damageBase").match(/([0-9])d6/)[1]) : 0;
-    const baseBonusDamage = this.getSystemData("damageBase").match(/d6[ ]?\+[ ]?([0-9])/) ? parseInt(this.getSystemData("damageBase").match(/d6[ ]?\+[ ]?([0-9])/)[1]) : 0;
-    let damageFormula = null;
-    let damage = 0;
-    //let nbSix = 0;
-
-    // Damage ToolTip creation
-    let damageToolTipInfos = Rolls.createDamageToolTip(DAMAGE_TOOLTIP_SOURCE.WEAPON, nbDamageDices, dices);
-
-    switch (nbDamageDices) {
-      case 1:
-        damage += dices[0].result;
-        // if (dices[0].result == 6) nbSix++;
-        break;
-
-      case 2:
-        damage += dices[1].result + dices[2].result;
-        // if (dices[1].result == 6) nbSix++;
-        // if (dices[2].result == 6) nbSix++;
-        break;
-      case 3:
-        damage += dices[0].result + dices[1].result + dices[2].result;
-        // if (dices[0].result == 6) nbSix++;
-        // if (dices[1].result == 6) nbSix++;
-        // if (dices[2].result == 6) nbSix++;
-        break;
-      default:
-        break;
-    }
-
-    // Damage formula for npc
-    if (actor.type === "npc") {
-      damageFormula = this.getSystemData("damageBase");
-
-      // xd6 + value : 2d6 + 2
-      if (damageFormula.includes("+")) {
-        let damageFormulaWithoutSpace = damageFormula.replace(/\s+/g, "");
-        let bonus = damageFormulaWithoutSpace.substring(damageFormulaWithoutSpace.indexOf("+"));
-        damage += parseInt(bonus);
-      }
-
-      // single value : +2
-      if (!damageFormula.includes("d") && !damageFormula.includes("D")) {
-        damage += parseInt(damageFormula);
-      }
-    }
-
-    // Damage formulafor player : base + baseBonus
-    if (actor.type === "player") {
-      damageFormula = this.getSystemData("damageBase");
-      damage += baseBonusDamage;
-      if (this.getSystemData("type") === "ranged") {
-        damageFormula += " + " + actor.rangedBonus().toString();
-        damage += actor.rangedBonus();
-      } else {
-        damageFormula += " + " + actor.meleeBonus().toString();
-        damage += actor.meleeBonus();
-      }
-
-      if (useHeroism) {
-        damageFormula += " + 1d6";
-        damage += dices[3].result;
-        damageToolTipInfos.push(...Rolls.createDamageToolTip(DAMAGE_TOOLTIP_SOURCE.HEROISM, 1, dices.slice(3)));
-      }
-
-      // If there is a damageBonus it's the second roll
-      // Not reroll
-      if (damageBonus > 0) {
-        const damageBonusRoll = rolls[1];
-        let damageBonusDices = [];
-        for (let index = 0; index < damageBonusRoll.dice.length; index++) {
-          const dice = damageBonusRoll.dice[index];
-          damageBonusDices.push(...dice.results);
-        }
-        damageFormula += " + " + damageBonus + "d6";
-        damageToolTipInfos.push(...Rolls.createDamageToolTip(DAMAGE_TOOLTIP_SOURCE.DAMAGE_BONUS, damageBonus, damageBonusDices));
-        damage += damageBonusRoll._total;
-      }
-
-      // Lethal attack boon
-      if (lethalattack > 0) {
-        // If there is also a damageBonus, it's the third roll, elsewhere it's the second one
-        const lethalRoll = damageBonus > 0 ? rolls[2] : rolls[1];
-        let lethalDices = [];
-        for (let index = 0; index < lethalRoll.dice.length; index++) {
-          const dice = lethalRoll.dice[index];
-          lethalDices.push(...dice.results);
-        }
-        damageToolTipInfos.push(...Rolls.createDamageToolTip(DAMAGE_TOOLTIP_SOURCE.LETHAL_ATTACK, lethalRoll.dice[0].results.length, lethalDices));
-        damage += lethalRoll._total;
-      }
-    }
-
-    // Explosive weapon (6+)
-    /*
-        if (this.getSystemData('sixPlus')) {
-            if (nbSix > 0) {
-                const explosiveFormula = nbSix + 'd6x[inspired]';
-                const explosiveRoll = new Roll(explosiveFormula, {}).roll({ async: false })
-                let explosiveDices = [];
-                for (let index = 0; index < explosiveRoll.dice.length; index++) {
-                    const dice = explosiveRoll.dice[index];
-                    explosiveDices.push(...dice.results);
-                }
-                damageToolTipInfos.push(...Rolls.createDamageToolTip("explosive", explosiveRoll.dice[0].results.length, explosiveDices));
-                damage += explosiveRoll._total;
-                rolls.push(explosiveRoll);
-            }
-        }*/
-
-    // Minor injury penalty
-    if (minorinjury > 0) {
-      damage = Math.ceil(damage / 2);
-    }
-
-    // Multiple attacks
-    if (multipleattacks > 0) {
-      damage = Math.ceil(damage / 2);
-    }
     return {
       damage: damage,
       damageFormula: damageFormula,
