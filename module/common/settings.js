@@ -39,8 +39,8 @@ export default function registerSystemSettings() {
   });
 
   game.settings.register("cleenmain", "pointsbiotech", {
-    name: "Points Biotech",
-    hint: "Pour utiliser les points Biotech plutot que l'héroïsme",
+    name: "CLEENMAIN.options.pointsbiotech.name",
+    hint: "CLEENMAIN.options.pointsbiotech.hint",
     scope: "world",
     config: false,
     type: Boolean,
@@ -75,15 +75,15 @@ export default function registerSystemSettings() {
   });
 
   game.settings.register("cleenmain", "visibiliteJetsPNJ", {
-    name: "Visibilité des jets de dés des PNJs",
-    hint: "Détermine si les jets de dés des PNJs contrôlés par le MJ sont visibles par les joueurs et joueuses: invisibles, visibles, ou selon le paramétrage du chat du MJ au moment du jet.",
+    name: "CLEENMAIN.options.npcrollvisibility.name",
+    hint: "CLEENMAIN.options.npcrollvisibility.hint",
     scope: "world",
     config: true,
     type: String,
     choices: {
-      private: "Privés : seul le MJ les voit (par défaut)",
-      public: "Publics : tout le monde les voit",
-      depends: "Selon le réglage dans le chat",
+      private: "CLEENMAIN.options.npcrollvisibility.private",
+      public: "CLEENMAIN.options.npcrollvisibility.public",
+      depends: "CLEENMAIN.options.npcrollvisibility.depends",
     },
     default: "private",
   });

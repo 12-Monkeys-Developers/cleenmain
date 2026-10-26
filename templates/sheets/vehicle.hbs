@@ -3,12 +3,12 @@
       <div class="vehiclestat-block-left">
         <div class="name-line">
           {{#if unlocked}}
-          <input class="input-long" name="name" type="text" value="{{actor.name}}" placeholder="Name" />
+          <input class="input-long" name="name" type="text" value="{{actor.name}}" placeholder="{{localize 'CLEENMAIN.label.name'}}" />
           {{else}}
           <div class="name-text">{{actor.name}}</div>
           {{/if}}
           <div class="right-icon" data-action="toggleLockMode">
-            <a class="sheet-change-lock" title="{{localize 'CLEENMAIN.label.unlock_sheet'}}">
+            <a class="sheet-change-lock" title="{{localize 'CLEENMAIN.label.unlockSheet'}}">
               {{#if unlocked}}
               <i class="fas fa-lock-open"></i>
               {{else}}

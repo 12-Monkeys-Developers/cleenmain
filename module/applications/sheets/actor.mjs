@@ -197,7 +197,7 @@ export default class CemActorSheet extends api.HandlebarsApplicationMixin(sheets
     foundry.applications.api.DialogV2.prompt({
       window: { title: game.i18n.localize("CLEENMAIN.dialog.display_help_title"), classes: ["cleenmain", "dialog"] },
       cssClasses: ["cleenmain", "dialog"],
-      content: infoTemplate,
+      content: game.i18n.localize(infoTemplate),
       rejectClose: false,
       ok: {
         label: game.i18n.localize("CLEENMAIN.dialog.button.close"),

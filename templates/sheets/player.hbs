@@ -49,12 +49,12 @@
                 <div class="central-line">
                     <div class="name-text">{{localize "CLEENMAIN.label.character"}} :</div>
                     {{#if unlocked}}
-                    <input name="name" type="text" value="{{actor.name}}" placeholder="Name" />
+                    <input name="name" type="text" value="{{actor.name}}" placeholder="{{localize 'CLEENMAIN.label.name'}}" />
                     {{else}}
                     <div class="pcname">{{actor.name}}</div>
                     {{/if}}
                     <div class="right-icon" data-action="toggleLockMode">
-                        <a class="sheet-change-lock" title="{{localize 'CLEENMAIN.label.unlock_sheet'}}">
+                        <a class="sheet-change-lock" title="{{localize 'CLEENMAIN.label.unlockSheet'}}">
                             {{#if unlocked}}
                             <i class="fas fa-lock-open"></i>
                             {{else}}

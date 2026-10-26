@@ -117,7 +117,7 @@ export class Rolls {
       content: html,
       buttons: [
         { action: "apply", icon: 'fas fa-check', label: game.i18n.localize("CLEENMAIN.dialog.button.roll"), type: "submit", default: true },
-        { action: "cancel", icon: '<i class="fas fa-times"></i>', label: game.i18n.localize("Abandonner"), type: "cancel" },
+        { action: "cancel", icon: "fas fa-times", label: game.i18n.localize("CLEENMAIN.dialog.button.cancel"), type: "cancel" },
       ],
       submit: async (result, dialog) => {
         if (result !== "apply") return;
