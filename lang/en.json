@@ -179,6 +179,7 @@
         },
         "notification":{
             "heroismNoMorePoints": "You have no more heroism points !", 
+            "weaponNoSkill": "This weapon has no linked skill: unlock the sheet, then drag and drop the skill onto the weapon's line.",
             "heroismNotEnoughPoints": "You haven't enough heroisme points !"
         },
         "elite":{

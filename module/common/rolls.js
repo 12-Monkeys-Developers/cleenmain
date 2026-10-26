@@ -65,6 +65,8 @@ export class Rolls {
 
     // Attack roll
     if (rollType === ROLL_TYPE.ATTACK) {
+      // A player's weapon needs a linked skill
+      if (actor.isPlayer() && !item.weaponSkill(actor)) return ui.notifications.warn("CLEENMAIN.notification.weaponNoSkill", { localize: true });
       attackRoll = true;
       const roll = this._attackRoll(actor, item, data);
       titleDialog = roll.titleDialog;
