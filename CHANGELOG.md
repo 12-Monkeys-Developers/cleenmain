@@ -20,6 +20,9 @@
 - Fenêtre de jet : l'icône du bouton Annuler s'affiche
 - Infobulles du cadenas de verrouillage des fiches et de la valeur d'une compétence affichées correctement
 - Langue : le système n'est fourni qu'en français, y compris lorsque Foundry est en anglais
+- Fiches verrouillées : la tactique et les traits des PNJ et la description des atouts affichent les liens, jets intégrés et secrets
+- Cartes de dégâts et de biotech : l'infobulle des dés s'affiche et le caractère « > » parasite disparaît
+- Visibilité des jets : le mode choisi dans le chat de Foundry V14 (public, MJ, aveugle, privé) est appliqué aux cartes de jet
 
 # Version 3.2.0
 - Compatibilité Foundry V14
