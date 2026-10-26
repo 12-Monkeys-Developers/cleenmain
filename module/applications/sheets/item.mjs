@@ -19,7 +19,6 @@ export default class CemItemSheet extends api.HandlebarsApplicationMixin(sheets.
     tag: "form",
     window: {
       resizable: true,
-      icon: "fas fa-gear",
     },
   }
 

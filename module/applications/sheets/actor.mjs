@@ -26,7 +26,6 @@ export default class CemActorSheet extends api.HandlebarsApplicationMixin(sheets
     tag: "form",
     window: {
       resizable: true,
-      icon: "fas fa-gear",
     },
   }
 

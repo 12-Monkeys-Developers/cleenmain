@@ -26,6 +26,7 @@
 - Cartes de dégâts et de biotech : l'infobulle des dés s'affiche et le caractère « > » parasite disparaît
 - Visibilité des jets : le mode choisi dans le chat de Foundry V14 (public, MJ, aveugle, privé) est appliqué aux cartes de jet
 - Points biotech : le dé biotech s'affiche en jaune, la formule du jet est juste, et une relance garde le même dé biotech au lieu d'en ajouter un ; la relance d'une attaque avec bonus de dégâts ne plante plus
+- Fiches d'acteur et d'objet : plus de roue crantée inutile dans la barre de titre
 - Nettoyage : suppression du code mort (fiche inutilisée, ancienne fenêtre de jet, champ malus des armures, helpers inutilisés…)
 
 # Version 3.2.0
