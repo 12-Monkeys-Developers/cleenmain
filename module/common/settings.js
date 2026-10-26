@@ -65,6 +65,15 @@ export default function registerSystemSettings() {
     default: "",
   });
 
+  // The token turn marker is disabled once in each world : without initiative, there is no combatant whose turn it is
+  game.settings.register("cleenmain", "turnMarkerDisabled", {
+    name: "Turn marker disabled in this world",
+    scope: "world",
+    config: false,
+    type: Boolean,
+    default: false,
+  });
+
   game.settings.register("cleenmain", "visibiliteJetsPNJ", {
     name: "Visibilité des jets de dés des PNJs",
     hint: "Détermine si les jets de dés des PNJs contrôlés par le MJ sont visibles par les joueurs et joueuses: invisibles, visibles, ou selon le paramétrage du chat du MJ au moment du jet.",

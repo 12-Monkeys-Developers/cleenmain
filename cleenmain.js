@@ -107,13 +107,13 @@ Hooks.once("ready", async function () {
     registerWorldCount("cleenmain");
   }
 
-  // remove the token tracker turn marker
-  let combatTrackerConf = game.settings.get("core", "combatTrackerConfig");
-  foundry.utils.mergeObject(combatTrackerConf, {
-    "turnMarker.enabled": false,
-  });
-  combatTrackerConf.turnMarker.enabled = false;
-  game.settings.set("core", "combatTrackerConfig", combatTrackerConf);
+  // Remove the token turn marker, once in the world : the GM can enable it again
+  if (game.user.isGM && !game.settings.get("cleenmain", "turnMarkerDisabled")) {
+    const combatTrackerConf = game.settings.get("core", "combatTrackerConfig");
+    combatTrackerConf.turnMarker.enabled = false;
+    await game.settings.set("core", "combatTrackerConfig", combatTrackerConf);
+    await game.settings.set("cleenmain", "turnMarkerDisabled", true);
+  }
 
   console.log(LOG_HEAD + "System ready");
 });
