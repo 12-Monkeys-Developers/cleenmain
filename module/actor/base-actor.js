@@ -188,7 +188,7 @@ export default class CemBaseActor extends Actor {
       modifiers = foundry.utils.deepClone(this.getModifiers());
       modifiers.find((mod) => mod.type === "behaviour").value = newValue;
     }
-    this.update({ "system.modifiers": modifiers });
+    return this.update({ "system.modifiers": modifiers });
   }
 
   /**

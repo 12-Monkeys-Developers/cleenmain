@@ -119,7 +119,7 @@ export class Rolls {
         { action: "apply", icon: 'fas fa-check', label: game.i18n.localize("CLEENMAIN.dialog.button.roll"), type: "submit", default: true },
         { action: "cancel", icon: '<i class="fas fa-times"></i>', label: game.i18n.localize("Abandonner"), type: "cancel" },
       ],
-      submit: async (result) => {
+      submit: async (result, dialog) => {
         if (result !== "apply") return;
 
         data.skillRoll = skillRoll;
@@ -131,7 +131,7 @@ export class Rolls {
         data.applyModifiers = [];
 
         // The optional modifier
-        const modifierInput = document.querySelectorAll(".modifierChange");
+        const modifierInput = dialog.element.querySelectorAll(".modifierChange");
         for (const input of modifierInput) {
           const newValue = input.valueAsNumber;
           if (newValue) {
@@ -140,7 +140,7 @@ export class Rolls {
         }
         // The optional damage bonus
         if (!skillRoll) {
-          const damageBonusSelect = document.querySelectorAll('select[class="damageBonus"]');
+          const damageBonusSelect = dialog.element.querySelectorAll('select[class="damageBonus"]');
           for (const select of damageBonusSelect) {
             data.damageBonus = parseInt(select.value);
           }
@@ -158,7 +158,7 @@ export class Rolls {
         // The optional heroism use
         data.useHeroism = false;
 
-        const heroismInput = document.querySelectorAll(".heroism");
+        const heroismInput = dialog.element.querySelectorAll(".heroism");
         for (const input of heroismInput) {
           const newValue = input.checked;
           if (newValue) {
@@ -167,23 +167,23 @@ export class Rolls {
             data.formula += " + " + dice + "d6";
             data.formulaColor += " + " + dice + "d6[bronze]";
             data.applyModifiers.push(game.i18n.format("CLEENMAIN.chatmessage.heroismmodifier", { dice: dice }));
-            actor.useHeroism(1);
+            await actor.useHeroism(1);
           }
         }
         if (attackRoll) {
           let behaviourModifier = 0;
           // Boons
-          const lethalattackInput = document.querySelectorAll(".lethalattack");
+          const lethalattackInput = dialog.element.querySelectorAll(".lethalattack");
           for (const input of lethalattackInput) {
             data.lethalattack = input.valueAsNumber ?? 0;
             if (data.lethalattack > 0) data.applyModifiers.push(game.i18n.format("CLEENMAIN.bonus.lethalattack.chatmessage", data));
           }
-          const multipleattacksInput = document.querySelectorAll(".multipleattacks");
+          const multipleattacksInput = dialog.element.querySelectorAll(".multipleattacks");
           for (const input of multipleattacksInput) {
             data.multipleattacks = input.valueAsNumber ?? 0;
             if (data.multipleattacks > 0) data.applyModifiers.push(game.i18n.localize("CLEENMAIN.bonus.multipleattacks.chatmessage"));
           }
-          const efficiencyInput = document.querySelectorAll(".efficiency");
+          const efficiencyInput = dialog.element.querySelectorAll(".efficiency");
           for (const input of efficiencyInput) {
             data.efficiency = input.valueAsNumber ?? 0;
             if (data.efficiency > 0) {
@@ -192,7 +192,7 @@ export class Rolls {
               data.applyModifiers.push(game.i18n.format("CLEENMAIN.bonus.efficiency.chatmessage", data));
             }
           }
-          const cautionInput = document.querySelectorAll(".caution");
+          const cautionInput = dialog.element.querySelectorAll(".caution");
           for (const input of cautionInput) {
             data.caution = input.valueAsNumber ?? 0;
             if (data.caution > 0) {
@@ -201,19 +201,19 @@ export class Rolls {
             }
           }
           if (game.settings.get("cleenmain", "advancedRules")) {
-            const quickInput = document.querySelectorAll(".quick");
+            const quickInput = dialog.element.querySelectorAll(".quick");
             for (const input of quickInput) {
               data.quick = input.valueAsNumber ?? 0;
               if (data.quick > 0) data.applyModifiers.push(game.i18n.format("CLEENMAIN.bonus.quick.chatmessage"));
             }
           }
           // Penalties
-          const minorinjuryInput = document.querySelectorAll(".minorinjury");
+          const minorinjuryInput = dialog.element.querySelectorAll(".minorinjury");
           for (const input of minorinjuryInput) {
             data.minorinjury = input.valueAsNumber ?? 0;
             if (data.minorinjury > 0) data.applyModifiers.push(game.i18n.format("CLEENMAIN.penalty.minorinjury.chatmessage"));
           }
-          const dangerInput = document.querySelectorAll(".danger");
+          const dangerInput = dialog.element.querySelectorAll(".danger");
           for (const input of dangerInput) {
             data.danger = input.valueAsNumber ?? 0;
             if (data.danger > 0) {
@@ -221,7 +221,7 @@ export class Rolls {
               behaviourModifier -= data.danger;
             }
           }
-          const difficultyInput = document.querySelectorAll(".difficulty");
+          const difficultyInput = dialog.element.querySelectorAll(".difficulty");
           for (const input of difficultyInput) {
             data.difficulty = input.valueAsNumber ?? 0;
             if (data.difficulty > 0) {
@@ -230,26 +230,26 @@ export class Rolls {
               data.applyModifiers.push(game.i18n.format("CLEENMAIN.penalty.difficulty.chatmessage", data));
             }
           }
-          const riskInput = document.querySelectorAll(".risk");
+          const riskInput = dialog.element.querySelectorAll(".risk");
           for (const input of riskInput) {
             data.risk = input.valueAsNumber ?? 0;
             if (data.risk > 0) data.applyModifiers.push(game.i18n.format("CLEENMAIN.penalty.risk.chatmessage", data));
           }
           if (game.settings.get("cleenmain", "advancedRules")) {
-            const slownessInput = document.querySelectorAll(".slowness");
+            const slownessInput = dialog.element.querySelectorAll(".slowness");
             for (const input of slownessInput) {
               data.slowness = input.valueAsNumber ?? 0;
               if (data.slowness > 0) data.applyModifiers.push(game.i18n.localize("CLEENMAIN.penalty.slowness.chatmessage"));
             }
           }
           if (behaviourModifier != 0) {
-            actor.addBehaviourModifier(behaviourModifier);
+            await actor.addBehaviourModifier(behaviourModifier);
           }
         }
 
         // Reroll if it's not an attack
         if (!attackRoll) {
-          const nbRerollInput = document.querySelectorAll(".nbReroll");
+          const nbRerollInput = dialog.element.querySelectorAll(".nbReroll");
           for (const input of nbRerollInput) {
             data.nbReroll = input.valueAsNumber ?? 0;
           }
@@ -257,7 +257,7 @@ export class Rolls {
         // Remove one bonus or malus for a defence roll
         if (skillRoll) {
           if (item.system.reference === "defence") {
-            actor.useBehaviourModifier();
+            await actor.useBehaviourModifier();
           }
         }
 
