@@ -1,4 +1,4 @@
-import { ROLL_TYPE } from "./constants.js";
+import { ROLL_TYPE } from "./constants.js"
 
 /**
  * @description Hook hotbarDrop : dropping a weapon of an actor on the hotbar creates a macro to use it
@@ -10,12 +10,12 @@ import { ROLL_TYPE } from "./constants.js";
  * @returns {false|undefined} false when the system handles the drop
  */
 export default function onHotbarDrop(bar, data, slot) {
-  if (data.type !== "Item") return;
+  if (data.type !== "Item") return
   // A weapon of a compendium actor is not loaded : left to the core
-  const item = fromUuidSync(data.uuid, { strict: false });
-  if (item?.type !== "weapon" || !item.actor) return;
-  createWeaponMacro(item, slot);
-  return false;
+  const item = fromUuidSync(data.uuid, { strict: false })
+  if (item?.type !== "weapon" || !item.actor) return
+  createWeaponMacro(item, slot)
+  return false
 }
 
 /**
@@ -23,11 +23,11 @@ export default function onHotbarDrop(bar, data, slot) {
  * @param {string} uuid The weapon uuid
  */
 export async function useWeapon(uuid) {
-  const item = await fromUuid(uuid);
-  if (!item?.actor?.isOwner) return ui.notifications.warn("CLEENMAIN.notification.macroWeaponUnavailable", { localize: true });
-  if (game.keyboard.isModifierActive("CONTROL")) return item.sheet.render(true);
-  if (game.keyboard.isModifierActive("SHIFT") && item.actor.isPlayer()) return item.actor.check(item.id, ROLL_TYPE.DAMAGE);
-  return item.actor.check(item.id, ROLL_TYPE.ATTACK);
+  const item = await fromUuid(uuid)
+  if (!item?.actor?.isOwner) return ui.notifications.warn("CLEENMAIN.notification.macroWeaponUnavailable", { localize: true })
+  if (game.keyboard.isModifierActive("CONTROL")) return item.sheet.render(true)
+  if (game.keyboard.isModifierActive("SHIFT") && item.actor.isPlayer()) return item.actor.check(item.id, ROLL_TYPE.DAMAGE)
+  return item.actor.check(item.id, ROLL_TYPE.ATTACK)
 }
 
 /**
@@ -37,8 +37,8 @@ export async function useWeapon(uuid) {
  * @param {number} slot
  */
 async function createWeaponMacro(item, slot) {
-  const command = `await game.cleenmain.macros.useWeapon("${item.uuid}");`;
-  let macro = game.macros.find((m) => m.command === command);
+  const command = `await game.cleenmain.macros.useWeapon("${item.uuid}");`
+  let macro = game.macros.find((m) => m.command === command)
   macro ??= await Macro.implementation.create(
     {
       name: `${item.name} (${item.actor.name})`,
@@ -47,7 +47,7 @@ async function createWeaponMacro(item, slot) {
       command,
       flags: { cleenmain: { macro: true } },
     },
-    { renderSheet: false }
-  );
-  return game.user.assignHotbarMacro(macro, slot);
+    { renderSheet: false },
+  )
+  return game.user.assignHotbarMacro(macro, slot)
 }

@@ -5,7 +5,6 @@
  */
 export default async function preloadTemplates() {
   return foundry.applications.handlebars.loadTemplates([
-
     "systems/cleenmain/templates/chat/roll-dialog.hbs",
     "systems/cleenmain/templates/chat/roll-result.hbs",
 
@@ -24,5 +23,5 @@ export default async function preloadTemplates() {
     `systems/cleenmain/templates/sheets/partials/item-header.hbs`,
     `systems/cleenmain/templates/sheets/boon.hbs`,
     `systems/cleenmain/templates/sheets/weapon.hbs`,
-  ]);
+  ])
 }

@@ -1,13 +1,13 @@
 export default function registerSystemSettings() {
-  const debouncedReload = foundry.utils.debounce(() => window.location.reload(), 100);
+  const debouncedReload = foundry.utils.debounce(() => window.location.reload(), 100)
 
   async function setAllActorsHealthToMax() {
     for (let actor of game.actors) {
       if (actor.type === "npc") {
-        actor._initializeNpcHealth();
-        actor.setHealthToMax();
+        actor._initializeNpcHealth()
+        actor.setHealthToMax()
       } else {
-        actor._prepareBaseDataPlayer();
+        actor._prepareBaseDataPlayer()
       }
     }
   }
@@ -26,7 +26,7 @@ export default function registerSystemSettings() {
       five: "CLEENMAIN.options.numberofplayers.five",
     },
     onChange: () => setAllActorsHealthToMax(),
-  });
+  })
 
   game.settings.register("cleenmain", "advancedRules", {
     name: "CLEENMAIN.options.advancedrules.name",
@@ -36,7 +36,7 @@ export default function registerSystemSettings() {
     type: Boolean,
     default: false,
     onChange: () => debouncedReload(),
-  });
+  })
 
   game.settings.register("cleenmain", "pointsbiotech", {
     name: "CLEENMAIN.options.pointsbiotech.name",
@@ -45,7 +45,7 @@ export default function registerSystemSettings() {
     config: false,
     type: Boolean,
     default: false,
-  });
+  })
 
   game.settings.register("cleenmain", "experiencePoints", {
     name: "CLEENMAIN.options.experiencepoints.name",
@@ -55,7 +55,7 @@ export default function registerSystemSettings() {
     type: Boolean,
     default: false,
     onChange: () => debouncedReload(),
-  });
+  })
 
   game.settings.register("cleenmain", "worldKey", {
     name: "Unique world key",
@@ -63,7 +63,7 @@ export default function registerSystemSettings() {
     config: false,
     type: String,
     default: "",
-  });
+  })
 
   // The token turn marker is disabled once in each world : without initiative, there is no combatant whose turn it is
   game.settings.register("cleenmain", "turnMarkerDisabled", {
@@ -72,7 +72,7 @@ export default function registerSystemSettings() {
     config: false,
     type: Boolean,
     default: false,
-  });
+  })
 
   game.settings.register("cleenmain", "visibiliteJetsPNJ", {
     name: "CLEENMAIN.options.npcrollvisibility.name",
@@ -86,5 +86,5 @@ export default function registerSystemSettings() {
       depends: "CLEENMAIN.options.npcrollvisibility.depends",
     },
     default: "private",
-  });
+  })
 }

@@ -1,5 +1,5 @@
-import CemActorSheet from "./actor.mjs";
-const { ux } = foundry.applications;
+import CemActorSheet from "./actor.mjs"
+const { ux } = foundry.applications
 
 export default class CemPlayerSheet extends CemActorSheet {
   static DEFAULT_OPTIONS = {
@@ -15,35 +15,35 @@ export default class CemPlayerSheet extends CemActorSheet {
     },
     // Custom property that's merged into `this.options`
     dragDrop: [{ dragSelector: ".draggable", dropSelector: ".droppable" }],
-  };
+  }
 
   /**
    * the type of the item
    * @type {string}
    */
-  static actorType = "player";
+  static actorType = "player"
 
   static PARTS = {
     body: {
       template: `systems/cleenmain/templates/sheets/player.hbs`,
     },
-  };
+  }
 
   async _prepareContext(options) {
-    const context = await super._prepareContext(options);
-    context.xprules = game.settings.get("cleenmain", "experiencePoints");
-    context.protection = this.actor.getArmorProtection();
-    let defenceModifier = this.actor.getModifiers().find((modifier) => modifier.type === "behaviour");
-    context.defenceModifier = defenceModifier ? defenceModifier.value : 0;
-    context.notebookhtml = await this._enrich(this.actor.system.notebook);
-    context.healthMax = this.actor.healthMax();
-    context.rangedBonus = this.actor.rangedBonus();
-    context.meleeBonus = this.actor.meleeBonus();
-    context.tabs = this._getTabs(["combat", "boons", "equipment", "bio", "notes"]);
+    const context = await super._prepareContext(options)
+    context.xprules = game.settings.get("cleenmain", "experiencePoints")
+    context.protection = this.actor.getArmorProtection()
+    let defenceModifier = this.actor.getModifiers().find((modifier) => modifier.type === "behaviour")
+    context.defenceModifier = defenceModifier ? defenceModifier.value : 0
+    context.notebookhtml = await this._enrich(this.actor.system.notebook)
+    context.healthMax = this.actor.healthMax()
+    context.rangedBonus = this.actor.rangedBonus()
+    context.meleeBonus = this.actor.meleeBonus()
+    context.tabs = this._getTabs(["combat", "boons", "equipment", "bio", "notes"])
     //biotech for wwk module
-    context.useBiotech = game.settings.get("cleenmain", "pointsbiotech");
+    context.useBiotech = game.settings.get("cleenmain", "pointsbiotech")
 
-    return context;
+    return context
   }
 
   /**
@@ -54,9 +54,9 @@ export default class CemPlayerSheet extends CemActorSheet {
    */
   _getTabs(parts) {
     // If you have sub-tabs this is necessary to change
-    const tabGroup = "primary";
+    const tabGroup = "primary"
     // Default tab for first time it's rendered this session
-    if (!this.tabGroups[tabGroup]) this.tabGroups[tabGroup] = "boons";
+    if (!this.tabGroups[tabGroup]) this.tabGroups[tabGroup] = "boons"
     return parts.reduce((tabs, partId) => {
       const tab = {
         cssClass: "",
@@ -68,69 +68,68 @@ export default class CemPlayerSheet extends CemActorSheet {
         // Run through localization
         label: "CLEENMAIN.sheet.tab.",
         active: false,
-      };
+      }
       switch (partId) {
         case "body":
         case "tabs":
-          return tabs;
+          return tabs
         case "combat":
-          tab.id = "combat";
-          tab.label += "combat";
-          tab.file = "systems/cleenmain/templates/sheets/partials/combat.hbs";
-          break;
+          tab.id = "combat"
+          tab.label += "combat"
+          tab.file = "systems/cleenmain/templates/sheets/partials/combat.hbs"
+          break
         case "boons":
-          tab.id = "boons";
-          tab.label += "boons";
-          tab.file = "systems/cleenmain/templates/sheets/partials/boons.hbs";
-          break;
+          tab.id = "boons"
+          tab.label += "boons"
+          tab.file = "systems/cleenmain/templates/sheets/partials/boons.hbs"
+          break
         case "equipment":
-          tab.id = "equipment";
-          tab.label += "equipment";
-          tab.file = "systems/cleenmain/templates/sheets/partials/equipment.hbs";
-          break;
+          tab.id = "equipment"
+          tab.label += "equipment"
+          tab.file = "systems/cleenmain/templates/sheets/partials/equipment.hbs"
+          break
         case "bio":
-          tab.id = "bio";
-          tab.label += "bio";
-          tab.file = "systems/cleenmain/templates/sheets/partials/bio.hbs";
-          break;
+          tab.id = "bio"
+          tab.label += "bio"
+          tab.file = "systems/cleenmain/templates/sheets/partials/bio.hbs"
+          break
         case "notes":
-          tab.id = "notes";
-          tab.label += "notes";
-          tab.file = "systems/cleenmain/templates/sheets/partials/notes.hbs";
-          break;
+          tab.id = "notes"
+          tab.label += "notes"
+          tab.file = "systems/cleenmain/templates/sheets/partials/notes.hbs"
+          break
       }
       if (this.tabGroups[tabGroup] === tab.id) {
-        tab.cssClass = "active";
-        tab.active = true;
+        tab.cssClass = "active"
+        tab.active = true
       }
-      tabs[partId] = tab;
-      return tabs;
-    }, {});
+      tabs[partId] = tab
+      return tabs
+    }, {})
   }
 
   /** @override */
   async _preparePartContext(partId, context, options) {
-    await super._preparePartContext(partId, context, options);
+    await super._preparePartContext(partId, context, options)
     switch (partId) {
       case "combat":
-        context.tab = context.tabs[partId];
-        break;
+        context.tab = context.tabs[partId]
+        break
       case "boons":
-        context.tab = context.tabs[partId];
-        break;
+        context.tab = context.tabs[partId]
+        break
       case "equipment":
-        context.tab = context.tabs[partId];
-        break;
+        context.tab = context.tabs[partId]
+        break
       case "bio":
-        context.tab = context.tabs[partId];
-        break;
+        context.tab = context.tabs[partId]
+        break
       case "notes":
-        context.tab = context.tabs[partId];
-        break;
+        context.tab = context.tabs[partId]
+        break
     }
-    return context;
+    return context
   }
-
 
   /* -------------------------------------------------- */
   /*   DragDrop                                         */
@@ -143,7 +142,7 @@ export default class CemPlayerSheet extends CemActorSheet {
    * @protected
    */
   _canDragStart(selector) {
-    return true;
+    return true
   }
 
   /**
@@ -152,10 +151,10 @@ export default class CemPlayerSheet extends CemActorSheet {
    */
   _onDragStart(event) {
     if (!this.actor.isUnlocked && this.actor.items.get(event.currentTarget.dataset.itemId)?.type !== "weapon") {
-      event.preventDefault();
-      return;
+      event.preventDefault()
+      return
     }
-    return super._onDragStart(event);
+    return super._onDragStart(event)
   }
 
   /* -------------------------------------------------- */
@@ -167,19 +166,19 @@ export default class CemPlayerSheet extends CemActorSheet {
    * @protected
    */
   _canDragDrop(selector) {
-    return this.actor.isUnlocked;
+    return this.actor.isUnlocked
   }
 
   /* -------------------------------------------------- */
 
   async _onDropItem(event, item) {
-      switch (item.type) {
-        case "skill":
-          return this._onDropSkillItem(event, item);
-        default:
-          return super._onDropItem(event, item);
-      }
-   // });
+    switch (item.type) {
+      case "skill":
+        return this._onDropSkillItem(event, item)
+      default:
+        return super._onDropItem(event, item)
+    }
+    // });
   }
 
   /**
@@ -190,60 +189,58 @@ export default class CemPlayerSheet extends CemActorSheet {
    * @returns
    */
   _onDropSkillItem(event, item) {
-    event.preventDefault();
+    event.preventDefault()
 
     // Get the target
-    const id = event.target.parentElement.dataset["itemId"];
-    const target = this.actor.items.get(id);
-    if (!target || target.type !== "weapon") return super._onDropItem(event, item);
-    let targetData = foundry.utils.duplicate(target);
-    targetData.system.skillName = item.name;
-    targetData.system.skillValue = this.actor.getSkillValue(item);
+    const id = event.target.parentElement.dataset["itemId"]
+    const target = this.actor.items.get(id)
+    if (!target || target.type !== "weapon") return super._onDropItem(event, item)
+    let targetData = foundry.utils.duplicate(target)
+    targetData.system.skillName = item.name
+    targetData.system.skillValue = this.actor.getSkillValue(item)
 
-    targetData.system.skillId = item._id;
+    targetData.system.skillId = item._id
 
-    this.actor.updateEmbeddedDocuments("Item", [targetData]);
+    this.actor.updateEmbeddedDocuments("Item", [targetData])
   }
 
-
   /* -------------------------------------------------- */
-
 
   /**
    *
    * @param {*} event
    */
   static async _onSpendHeroismOnePoint(event, target) {
-    event.preventDefault();
-    this.actor.useHeroism(1);
+    event.preventDefault()
+    this.actor.useHeroism(1)
   }
 
   static async _onSpendBiotechBoon(event, target) {
-    event.preventDefault();
-    this.actor.useBiotech();
+    event.preventDefault()
+    this.actor.useBiotech()
   }
 
   static async _onItemStateUpdate(event, target) {
-    event.preventDefault();
-    const itemId = target.dataset.itemId;
-    const item = this.actor.items.get(itemId);
+    event.preventDefault()
+    const itemId = target.dataset.itemId
+    const item = this.actor.items.get(itemId)
 
     if (item === null || item === undefined) {
-      return;
+      return
     }
-    let data;
+    let data
     switch (item.system.state) {
       case "active":
-        data = { _id: item.id, id: item.id, "system.state": "equipped" };
-        break;
+        data = { _id: item.id, id: item.id, "system.state": "equipped" }
+        break
       case "equipped":
-        data = { _id: item.id, id: item.id, "system.state": "other" };
-        break;
+        data = { _id: item.id, id: item.id, "system.state": "other" }
+        break
       default:
-        data = { _id: item.id, id: item.id, "system.state": "active" };
-        break;
+        data = { _id: item.id, id: item.id, "system.state": "active" }
+        break
     }
 
-    this.actor.updateEmbeddedDocuments("Item", [data]);
+    this.actor.updateEmbeddedDocuments("Item", [data])
   }
 }

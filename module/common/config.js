@@ -94,11 +94,11 @@ export const CLEENMAIN = {
     active: "active",
     other: "other",
   },
-};
+}
 
 export const HEALTH_STATUS = {
   normal: "CLEENMAIN.health.status.normal",
   badShape: "CLEENMAIN.health.status.badshape",
   unconscious: "CLEENMAIN.health.status.unconscious",
   riskOfDeath: "CLEENMAIN.health.status.riskofdeath",
-};
+}

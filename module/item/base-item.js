@@ -1,13 +1,13 @@
-import { Rolls } from "../common/rolls.js";
-import { DAMAGE_TOOLTIP_SOURCE } from "../common/constants.js";
+import { Rolls } from "../common/rolls.js"
+import { DAMAGE_TOOLTIP_SOURCE } from "../common/constants.js"
 export default class CemBaseItem extends Item {
   getSystemData(field) {
-    return foundry.utils.getProperty(this.system, field);
+    return foundry.utils.getProperty(this.system, field)
   }
 
   get isUnlocked() {
-    if (this.getFlag(game.system.id, "SheetUnlocked")) return true;
-    return false;
+    if (this.getFlag(game.system.id, "SheetUnlocked")) return true
+    return false
   }
 
   /**
@@ -17,21 +17,21 @@ export default class CemBaseItem extends Item {
    * @returns The name of the skill used
    */
   weaponSkillName(actor) {
-    if (this.type !== "weapon") return;
+    if (this.type !== "weapon") return
 
-    const skillId = this.getSystemData("skillId");
-    if (!skillId) return;
-    const skill = actor.items.get(skillId);
-    if (skill === undefined || skill.type !== "skill") return;
-    const skillName = skill.name;
-    return skillName;
+    const skillId = this.getSystemData("skillId")
+    if (!skillId) return
+    const skill = actor.items.get(skillId)
+    if (skill === undefined || skill.type !== "skill") return
+    const skillName = skill.name
+    return skillName
   }
 
   checkNoWeaponSkill(actor) {
-    if (this.type !== "weapon") return;
+    if (this.type !== "weapon") return
 
-    const skillId = this.getSystemData("skillId");
-    return skillId ? false : true;
+    const skillId = this.getSystemData("skillId")
+    return skillId ? false : true
   }
 
   /**
@@ -41,26 +41,27 @@ export default class CemBaseItem extends Item {
    * @returns The value of the skill
    */
   weaponSkillValue(actor) {
-    if (this.type !== "weapon") return;
+    if (this.type !== "weapon") return
 
     if (actor.type === "player") {
-      const skill = this.weaponSkill(actor);
-      if (skill === undefined || skill.type !== "skill") return;
-      const skillValue = actor.getSkillValue(skill);
-      return skillValue;
+      const skill = this.weaponSkill(actor)
+      if (skill === undefined || skill.type !== "skill") return
+      const skillValue = actor.getSkillValue(skill)
+      return skillValue
     }
     if (actor.type === "npc") {
-      if (game.settings.get("cleenmain", "advancedRules") && actor.system.elite) return this.getSystemData("skillValueNpcElite");
-      return this.getSystemData("skillValue");
+      if (game.settings.get("cleenmain", "advancedRules") && actor.system.elite) return this.getSystemData("skillValueNpcElite")
+      return this.getSystemData("skillValue")
     }
   }
 
   weaponSkill(actor) {
-    const skillId = this.getSystemData("skillId");
-    if (!skillId) return;
-    const skill = actor.items.get(skillId);
-    return skill;
+    const skillId = this.getSystemData("skillId")
+    if (!skillId) return
+    const skill = actor.items.get(skillId)
+    return skill
   }
+
   /**
    * @name weaponDamage
    * @description For weapon Item, calculates the value of the damage
@@ -68,16 +69,16 @@ export default class CemBaseItem extends Item {
    * @param {*} actor
    */
   weaponDamage(actor) {
-    if (this.type !== "weapon") return;
+    if (this.type !== "weapon") return
 
-    let damage = this.getSystemData("damageBase");
+    let damage = this.getSystemData("damageBase")
 
     if (this.getSystemData("type") === "ranged") {
-      damage += " + " + actor.rangedBonus().toString();
+      damage += " + " + actor.rangedBonus().toString()
     } else if (this.getSystemData("type") === "melee") {
-      damage += " + " + actor.meleeBonus().toString();
+      damage += " + " + actor.meleeBonus().toString()
     }
-    return damage;
+    return damage
   }
 
   /**
@@ -97,8 +98,8 @@ export default class CemBaseItem extends Item {
    * @returns {damage, damageFormula, damageToolTipInfos, rolls} rolls : the additional damage rolls
    */
   async calculateWeaponDamage(actor, dices, useHeroism, lethalattack, minorinjury, multipleattacks, badShapeDamageBonus, damageBonus, rollbiotech) {
-    if (this.type !== "weapon") return;
-    return this._weaponDamage(actor, dices, { useHeroism, lethalattack, minorinjury, multipleattacks, badShapeDamageBonus, damageBonus, rollbiotech }, {});
+    if (this.type !== "weapon") return
+    return this._weaponDamage(actor, dices, { useHeroism, lethalattack, minorinjury, multipleattacks, badShapeDamageBonus, damageBonus, rollbiotech }, {})
   }
 
   /**
@@ -107,11 +108,11 @@ export default class CemBaseItem extends Item {
    * @returns {{nbDices: int, bonus: int}}
    */
   static parseDamage(formula) {
-    const f = (formula ?? "").replace(/\s+/g, "");
-    const dices = f.match(/^(\d+)d6([+-]\d+)?$/i);
-    if (dices) return { nbDices: parseInt(dices[1]), bonus: dices[2] ? parseInt(dices[2]) : 0 };
-    const value = Number(f);
-    return { nbDices: 0, bonus: f !== "" && Number.isFinite(value) ? value : 0 };
+    const f = (formula ?? "").replace(/\s+/g, "")
+    const dices = f.match(/^(\d+)d6([+-]\d+)?$/i)
+    if (dices) return { nbDices: parseInt(dices[1]), bonus: dices[2] ? parseInt(dices[2]) : 0 }
+    const value = Number(f)
+    return { nbDices: 0, bonus: f !== "" && Number.isFinite(value) ? value : 0 }
   }
 
   /**
@@ -131,10 +132,10 @@ export default class CemBaseItem extends Item {
    * @returns {damage, damageFormula, damageToolTipInfos, rolls} rolls : the additional damage rolls, kept or new
    */
   async calculateRerolleWeaponDamage(actor, dices, rolls, useHeroism, lethalattack, minorinjury, multipleattacks, badShapeDamageBonus, damageBonus, rollbiotech) {
-    if (this.type !== "weapon") return;
-    const options = { useHeroism, lethalattack, minorinjury, multipleattacks, badShapeDamageBonus, damageBonus, rollbiotech };
-    const previousRolls = CemBaseItem._identifyDamageRolls(rolls?.slice(1) ?? [], options);
-    return this._weaponDamage(actor, dices, options, previousRolls);
+    if (this.type !== "weapon") return
+    const options = { useHeroism, lethalattack, minorinjury, multipleattacks, badShapeDamageBonus, damageBonus, rollbiotech }
+    const previousRolls = CemBaseItem._identifyDamageRolls(rolls?.slice(1) ?? [], options)
+    return this._weaponDamage(actor, dices, options, previousRolls)
   }
 
   /**
@@ -147,17 +148,17 @@ export default class CemBaseItem extends Item {
    * @private
    */
   static _identifyDamageRolls(rolls, { lethalattack, badShapeDamageBonus, damageBonus }) {
-    const previousRolls = {};
+    const previousRolls = {}
     if (rolls.every((r) => r.options?.source)) {
-      for (const r of rolls) previousRolls[r.options.source] = r;
-      return previousRolls;
+      for (const r of rolls) previousRolls[r.options.source] = r
+      return previousRolls
     }
-    const queue = [...rolls];
-    if (damageBonus > 0) previousRolls[DAMAGE_TOOLTIP_SOURCE.DAMAGE_BONUS] = queue.shift();
-    if (queue[0]?.dice[0]?.flavor === "inspired") previousRolls[DAMAGE_TOOLTIP_SOURCE.EXPLOSIVE] = queue.shift();
-    if (lethalattack > 0) previousRolls[DAMAGE_TOOLTIP_SOURCE.LETHAL_ATTACK] = queue.shift();
-    if (badShapeDamageBonus) previousRolls[DAMAGE_TOOLTIP_SOURCE.BAD_SHAPE] = queue.shift();
-    return previousRolls;
+    const queue = [...rolls]
+    if (damageBonus > 0) previousRolls[DAMAGE_TOOLTIP_SOURCE.DAMAGE_BONUS] = queue.shift()
+    if (queue[0]?.dice[0]?.flavor === "inspired") previousRolls[DAMAGE_TOOLTIP_SOURCE.EXPLOSIVE] = queue.shift()
+    if (lethalattack > 0) previousRolls[DAMAGE_TOOLTIP_SOURCE.LETHAL_ATTACK] = queue.shift()
+    if (badShapeDamageBonus) previousRolls[DAMAGE_TOOLTIP_SOURCE.BAD_SHAPE] = queue.shift()
+    return previousRolls
   }
 
   /**
@@ -172,129 +173,129 @@ export default class CemBaseItem extends Item {
    * @private
    */
   async _weaponDamage(actor, dices, { useHeroism, lethalattack, minorinjury, multipleattacks, badShapeDamageBonus, damageBonus, rollbiotech }, previousRolls) {
-    const { nbDices, bonus: baseBonusDamage } = CemBaseItem.parseDamage(this.getSystemData("damageBase"));
+    const { nbDices, bonus: baseBonusDamage } = CemBaseItem.parseDamage(this.getSystemData("damageBase"))
     // The attack dices give at most 3 damage dices (rules, sheet 3)
-    const nbDamageDices = Math.min(nbDices, 3);
-    const sixPlus = this.getSystemData("sixPlus");
-    let damageFormula = null;
-    let damage = 0;
-    let nbSix = 0;
-    let rolls = [];
+    const nbDamageDices = Math.min(nbDices, 3)
+    const sixPlus = this.getSystemData("sixPlus")
+    let damageFormula = null
+    let damage = 0
+    let nbSix = 0
+    let rolls = []
 
     // Kept roll of the first attack, or a new one tagged with its source
     const getRoll = async (source, formula) => {
-      const roll = previousRolls[source] ?? (await new Roll(formula, {}, { source }).roll());
-      rolls.push(roll);
-      return roll;
-    };
+      const roll = previousRolls[source] ?? (await new Roll(formula, {}, { source }).roll())
+      rolls.push(roll)
+      return roll
+    }
     // Adds an additional damage roll to the damage and the tooltip
     const addRoll = (source, roll) => {
-      const rollDices = roll.dice.flatMap((d) => d.results);
-      damageToolTipInfos.push(...Rolls.createDamageToolTip(source, roll.dice[0]?.results.length ?? 0, rollDices));
-      damage += roll.total;
-    };
+      const rollDices = roll.dice.flatMap((d) => d.results)
+      damageToolTipInfos.push(...Rolls.createDamageToolTip(source, roll.dice[0]?.results.length ?? 0, rollDices))
+      damage += roll.total
+    }
 
     // Damage ToolTip creation
-    let damageToolTipInfos = Rolls.createDamageToolTip(DAMAGE_TOOLTIP_SOURCE.WEAPON, nbDamageDices, dices);
+    let damageToolTipInfos = Rolls.createDamageToolTip(DAMAGE_TOOLTIP_SOURCE.WEAPON, nbDamageDices, dices)
 
     switch (nbDamageDices) {
       case 1:
-        damage += dices[0].result;
-        if (dices[0].result == 6) nbSix++;
-        break;
+        damage += dices[0].result
+        if (dices[0].result == 6) nbSix++
+        break
 
       case 2:
-        damage += dices[1].result + dices[2].result;
-        if (dices[1].result == 6) nbSix++;
-        if (dices[2].result == 6) nbSix++;
-        break;
+        damage += dices[1].result + dices[2].result
+        if (dices[1].result == 6) nbSix++
+        if (dices[2].result == 6) nbSix++
+        break
       case 3:
-        damage += dices[0].result + dices[1].result + dices[2].result;
-        if (dices[0].result == 6) nbSix++;
-        if (dices[1].result == 6) nbSix++;
-        if (dices[2].result == 6) nbSix++;
-        break;
+        damage += dices[0].result + dices[1].result + dices[2].result
+        if (dices[0].result == 6) nbSix++
+        if (dices[1].result == 6) nbSix++
+        if (dices[2].result == 6) nbSix++
+        break
       default:
-        break;
+        break
     }
 
     // Fixed bonus or malus of the weapon : 2d6 + 2, 1d6 - 1, or a single value
-    damageFormula = this.getSystemData("damageBase");
-    damage += baseBonusDamage;
+    damageFormula = this.getSystemData("damageBase")
+    damage += baseBonusDamage
 
     // Damage bonus for player
     if (actor.type === "player") {
       if (this.getSystemData("type") === "ranged") {
-        damageFormula += " + " + actor.rangedBonus().toString();
-        damage += actor.rangedBonus();
+        damageFormula += " + " + actor.rangedBonus().toString()
+        damage += actor.rangedBonus()
       } else {
-        damageFormula += " + " + actor.meleeBonus().toString();
-        damage += actor.meleeBonus();
+        damageFormula += " + " + actor.meleeBonus().toString()
+        damage += actor.meleeBonus()
       }
 
       // Heroism is the 4th dice
       if (useHeroism) {
-        damageFormula += " + 1d6";
-        damage += dices[3].result;
+        damageFormula += " + 1d6"
+        damage += dices[3].result
         if (rollbiotech) {
-          damageFormula += " (+1d6 bonus)";
-          damage += rollbiotech.total;
+          damageFormula += " (+1d6 bonus)"
+          damage += rollbiotech.total
         }
-        damageToolTipInfos.push(...Rolls.createDamageToolTip(DAMAGE_TOOLTIP_SOURCE.HEROISM, 1, dices.slice(3)));
+        damageToolTipInfos.push(...Rolls.createDamageToolTip(DAMAGE_TOOLTIP_SOURCE.HEROISM, 1, dices.slice(3)))
       }
     }
 
     // More than 3 damage dices : the extra dices are rolled and added (rules, sheet 3)
     if (nbDices > 3) {
-      const nbExtra = nbDices - 3;
-      addRoll(DAMAGE_TOOLTIP_SOURCE.EXTRA_DICES, await getRoll(DAMAGE_TOOLTIP_SOURCE.EXTRA_DICES, nbExtra + (sixPlus ? "d6x" : "d6") + "[black]"));
+      const nbExtra = nbDices - 3
+      addRoll(DAMAGE_TOOLTIP_SOURCE.EXTRA_DICES, await getRoll(DAMAGE_TOOLTIP_SOURCE.EXTRA_DICES, nbExtra + (sixPlus ? "d6x" : "d6") + "[black]"))
     }
 
     // Damage bonus 1, 2 or 3 d6
     if (damageBonus > 0) {
-      damageFormula += " + " + damageBonus + "d6";
-      addRoll(DAMAGE_TOOLTIP_SOURCE.DAMAGE_BONUS, await getRoll(DAMAGE_TOOLTIP_SOURCE.DAMAGE_BONUS, damageBonus + "d6[black]"));
+      damageFormula += " + " + damageBonus + "d6"
+      addRoll(DAMAGE_TOOLTIP_SOURCE.DAMAGE_BONUS, await getRoll(DAMAGE_TOOLTIP_SOURCE.DAMAGE_BONUS, damageBonus + "d6[black]"))
     }
 
     // Explosive weapon (6+) : the kept explosive dices are valid only for the same number of 6
     if (sixPlus && nbSix > 0) {
-      const previousExplosive = previousRolls[DAMAGE_TOOLTIP_SOURCE.EXPLOSIVE];
-      if (previousExplosive && previousExplosive.dice[0]?.number !== nbSix) delete previousRolls[DAMAGE_TOOLTIP_SOURCE.EXPLOSIVE];
-      addRoll(DAMAGE_TOOLTIP_SOURCE.EXPLOSIVE, await getRoll(DAMAGE_TOOLTIP_SOURCE.EXPLOSIVE, nbSix + "d6x[inspired]"));
+      const previousExplosive = previousRolls[DAMAGE_TOOLTIP_SOURCE.EXPLOSIVE]
+      if (previousExplosive && previousExplosive.dice[0]?.number !== nbSix) delete previousRolls[DAMAGE_TOOLTIP_SOURCE.EXPLOSIVE]
+      addRoll(DAMAGE_TOOLTIP_SOURCE.EXPLOSIVE, await getRoll(DAMAGE_TOOLTIP_SOURCE.EXPLOSIVE, nbSix + "d6x[inspired]"))
     }
 
     // Lethal attack boon
     if (lethalattack > 0) {
-      let lethalFormula = lethalattack + "d6[black]";
+      let lethalFormula = lethalattack + "d6[black]"
       if (sixPlus) {
-        damageFormula += " + " + lethalattack + "d6x";
-        lethalFormula = lethalattack + "d6x[black]";
+        damageFormula += " + " + lethalattack + "d6x"
+        lethalFormula = lethalattack + "d6x[black]"
       } else {
-        damageFormula += " + " + lethalattack + "d6";
+        damageFormula += " + " + lethalattack + "d6"
       }
-      addRoll(DAMAGE_TOOLTIP_SOURCE.LETHAL_ATTACK, await getRoll(DAMAGE_TOOLTIP_SOURCE.LETHAL_ATTACK, lethalFormula));
+      addRoll(DAMAGE_TOOLTIP_SOURCE.LETHAL_ATTACK, await getRoll(DAMAGE_TOOLTIP_SOURCE.LETHAL_ATTACK, lethalFormula))
     }
 
     // Bad shape damage bonus from boon
     if (badShapeDamageBonus) {
-      let badShapeFormula = badShapeDamageBonus + "[black]";
+      let badShapeFormula = badShapeDamageBonus + "[black]"
       if (sixPlus) {
-        damageFormula += " + " + badShapeDamageBonus + "x";
-        badShapeFormula = badShapeDamageBonus + "x[black]";
+        damageFormula += " + " + badShapeDamageBonus + "x"
+        badShapeFormula = badShapeDamageBonus + "x[black]"
       } else {
-        damageFormula += " + " + badShapeDamageBonus;
+        damageFormula += " + " + badShapeDamageBonus
       }
-      addRoll(DAMAGE_TOOLTIP_SOURCE.BAD_SHAPE, await getRoll(DAMAGE_TOOLTIP_SOURCE.BAD_SHAPE, badShapeFormula));
+      addRoll(DAMAGE_TOOLTIP_SOURCE.BAD_SHAPE, await getRoll(DAMAGE_TOOLTIP_SOURCE.BAD_SHAPE, badShapeFormula))
     }
 
     // Minor injury penalty
     if (minorinjury > 0) {
-      damage = Math.ceil(damage / 2);
+      damage = Math.ceil(damage / 2)
     }
 
     // Multiple attacks
     if (multipleattacks > 0) {
-      damage = Math.ceil(damage / 2);
+      damage = Math.ceil(damage / 2)
     }
 
     return {
@@ -302,21 +303,21 @@ export default class CemBaseItem extends Item {
       damageFormula: damageFormula,
       damageToolTipInfos: damageToolTipInfos,
       rolls: rolls,
-    };
+    }
   }
 
   getArmorMalus(actor) {
-    if (this.type != "armor") return null;
-    let malus = 0;
+    if (this.type != "armor") return null
+    let malus = 0
     if (this.system.category === "war") {
-      if (!actor.isTrainedWithWarArmor() && !actor.isTrainedWithHeavyArmor()) malus += 2;
+      if (!actor.isTrainedWithWarArmor() && !actor.isTrainedWithHeavyArmor()) malus += 2
     } else if (this.system.category === "heavy") {
       if (!actor.isTrainedWithHeavyArmor()) {
         if (actor.isTrainedWithWarArmor()) {
-          malus += 2;
-        } else malus += 4;
+          malus += 2
+        } else malus += 4
       }
     }
-    return malus;
+    return malus
   }
 }

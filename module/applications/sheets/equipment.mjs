@@ -1,23 +1,22 @@
-import CemItemSheet from "./item.mjs";
+import CemItemSheet from "./item.mjs"
 
 export default class CemEquipmentSheet extends CemItemSheet {
-    static DEFAULT_OPTIONS = {
-  };
+  static DEFAULT_OPTIONS = {}
 
-//TODO DRagDRop
+  //TODO DRagDRop
 
   /**
    * the type of the item
    * @type {string}
    */
-  static itemType = "equipment";
-  
-    static PARTS = {
-      header: {
-        template: `systems/cleenmain/templates/sheets/partials/item-header.hbs`,
-      },
-      description: {
-        template: `systems/cleenmain/templates/sheets/partials/item-description.hbs`,
-      },
-    };
+  static itemType = "equipment"
+
+  static PARTS = {
+    header: {
+      template: `systems/cleenmain/templates/sheets/partials/item-header.hbs`,
+    },
+    description: {
+      template: `systems/cleenmain/templates/sheets/partials/item-description.hbs`,
+    },
+  }
 }
