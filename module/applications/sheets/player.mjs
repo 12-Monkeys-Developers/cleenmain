@@ -143,7 +143,19 @@ export default class CemPlayerSheet extends CemActorSheet {
    * @protected
    */
   _canDragStart(selector) {
-    return this.actor.isUnlocked;
+    return true;
+  }
+
+  /**
+   * A locked sheet only lets its weapons be dragged, to create a macro on the hotbar
+   * @override
+   */
+  _onDragStart(event) {
+    if (!this.actor.isUnlocked && this.actor.items.get(event.currentTarget.dataset.itemId)?.type !== "weapon") {
+      event.preventDefault();
+      return;
+    }
+    return super._onDragStart(event);
   }
 
   /* -------------------------------------------------- */
