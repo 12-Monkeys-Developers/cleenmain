@@ -298,20 +298,8 @@ export default class CemBaseActor extends Actor {
    * @returns the malus or 0
    */
   getArmorMalus() {
-    let malus = 0;
-    const armors = this.items.filter((i) => i.type == "armor" && i.system.state == "active");
-    armors.forEach((armor) => {
-      if (armor.system.category === "war") {
-        if (!this.isTrainedWithWarArmor() && !this.isTrainedWithHeavyArmor()) malus += 2;
-      } else if (armor.system.category === "heavy") {
-        if (!this.isTrainedWithHeavyArmor()) {
-          if (this.isTrainedWithWarArmor()) {
-            malus += 2;
-          } else malus += 4;
-        }
-      }
-    });
-    return malus;
+    // The malus of each armor is calculated by the armor itself, from its category and the trainings of the actor
+    return this.items.filter((i) => i.type == "armor" && i.system.state == "active").reduce((malus, armor) => malus + armor.getArmorMalus(this), 0);
   }
 
   /**
