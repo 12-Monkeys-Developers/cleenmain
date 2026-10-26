@@ -2,6 +2,36 @@ import { Rolls } from "../common/rolls.js";
 import { Utils } from "../common/utils.js";
 import { CemChat } from "../common/chat.js";
 export default class CemBaseActor extends Actor {
+  /** @inheritDoc */
+  async _preCreate(data, options, user) {
+    if ((await super._preCreate(data, options, user)) === false) return false;
+
+    // Default prototype token, without overriding the one provided (import, duplicate)
+    const prototypeToken = { disposition: CONST.TOKEN_DISPOSITIONS.NEUTRAL };
+    if (this.isPlayer()) Object.assign(prototypeToken, { actorLink: true, sight: { enabled: true } });
+    const updates = { prototypeToken: foundry.utils.mergeObject(prototypeToken, data.prototypeToken ?? {}, { inplace: false }) };
+
+    // Base skills, created with the actor in a single request
+    const baseSkills = this.isPlayer() ? game.cleenmain.config.skills : this.isNpc() && !options.fromImport ? game.cleenmain.config.npcSkills : [];
+    const existing = new Set((data.items ?? []).filter((i) => i.type === "skill").map((i) => i.system?.reference));
+    const skills = baseSkills
+      .filter((skill) => !existing.has(skill.name))
+      .map((skill) => ({
+        _id: foundry.utils.randomID(),
+        name: game.i18n.localize("CLEENMAIN.skill." + skill.name + ".name"),
+        type: "skill",
+        system: {
+          description: game.i18n.localize("CLEENMAIN.skill." + skill.name + ".description"),
+          reference: skill.name,
+          physical: skill.physical,
+          ...(skill.skills ? { skills: skill.skills } : {}),
+        },
+      }));
+    if (skills.length) updates.items = [...this._source.items, ...skills];
+
+    this.updateSource(updates);
+  }
+
   /** @override */
   prepareBaseData() {
     super.prepareBaseData();
