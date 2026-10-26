@@ -15,7 +15,6 @@ export default class CemActorSheet extends api.HandlebarsApplicationMixin(sheets
       weaponDamageRoll: this._onWeaponDamageRoll,
       badShapeRoll: this._onBadShapeRoll,
       infoWindow: this._onInfoClick,
-      editHTML: this._editHTML,
     },
     form: {
       submitOnChange: true,

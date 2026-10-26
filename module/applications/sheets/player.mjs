@@ -9,7 +9,6 @@ export default class CemPlayerSheet extends CemActorSheet {
       spendHeroism: this._onSpendHeroismOnePoint,
       spendBiotechboon: this._onSpendBiotechBoon,
       itemState: this._onItemStateUpdate,
-      editHTML: this._editHTML,
     },
     position: {
       height: 750,

@@ -8,7 +8,6 @@ export default class CemItemSheet extends api.HandlebarsApplicationMixin(sheets.
     classes: ["cleenmain", "cleenmain-scrollable", "item", "sheet", "app", "window-app"],
     actions: {
       toggleLockMode: this._toggleLockMode,
-      editHTML: this._editHTML,
     },
     form: {
       submitOnChange: true,
