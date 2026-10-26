@@ -925,6 +925,7 @@ export class Rolls {
     // The rerolled dice, found by its position among the dices of the first roll
     const rerolled = Rolls._rerolledResult(roll.terms[0].rolls?.[0] ?? roll, dice);
     if (!rerolled) return;
+    const oldValue = rerolled.result.result;
 
     // Roll 1d6 of the same color
     const newDice = await new Roll("1d6[" + (rerolled.term.flavor ?? "white") + "]", {}).roll();
@@ -941,7 +942,7 @@ export class Rolls {
       let newTotal = roll._total;
 
       // Attack, skill or damage Roll
-      newTotal = newTotal - rerolled.result.result + newDice.total;
+      newTotal = newTotal - oldValue + newDice.total;
       rerolled.result.result = newDice.total;
 
       roll._total = newTotal;
@@ -974,7 +975,7 @@ export class Rolls {
         // New explosive dices : the message now has several rolls
         if (attackDamage?.rolls.length > 0) {
           const mainRoll = roll.terms[0].rolls[0];
-          mainRoll._total = mainRoll._evaluateTotal();
+          mainRoll._total = mainRoll._total - oldValue + newDice.total;
           chatData.rolls = [mainRoll, ...attackDamage.rolls];
           roll = Roll.fromTerms([foundry.dice.terms.PoolTerm.fromRolls(chatData.rolls)]);
         }
@@ -990,8 +991,8 @@ export class Rolls {
       let mainRoll = roll.terms[0].rolls[0]; // roll =  newMessage.rolls[0]; et mainRoll =  newMessage.rolls[0].terms[0].rolls[0]
       rerolled.result.result = newDice.total;
 
-      // The attack total follows the rerolled dice
-      mainRoll._total = mainRoll._evaluateTotal();
+      // The attack total follows the rerolled dice. Not recomputed from the terms : a biotech dice is appended without operator
+      mainRoll._total = mainRoll._total - oldValue + newDice.total;
 
       let newRolls = [mainRoll];
 
