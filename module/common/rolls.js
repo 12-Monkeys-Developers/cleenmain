@@ -532,40 +532,7 @@ export class Rolls {
       flagCanReRoll = true;
       flagReRoll = chatData;
 
-      let i = 1;
-      let color = "#ff0000";
-      let spelledNb;
-      // Get the dices
-      for (let dice of result.dices) {
-        if (i > 1) {
-          color = "#ffffff";
-        }
-        if (i > 3) {
-          color = "#cd7f32";
-        }
-        switch (dice.result) {
-          case 1:
-            spelledNb = "one";
-            break;
-          case 2:
-            spelledNb = "two";
-            break;
-          case 3:
-            spelledNb = "three";
-            break;
-          case 4:
-            spelledNb = "four";
-            break;
-          case 5:
-            spelledNb = "five";
-            break;
-          case 6:
-            spelledNb = "six";
-            break;
-        }
-        chatData.reRollDices.push({ nb: spelledNb, color: color });
-        i++;
-      }
+      chatData.reRollDices = Rolls._reRollDices(result.roll);
     }
 
     let chat = await new CemChat(actor)
@@ -714,6 +681,23 @@ export class Rolls {
     return damageToolTipInfos;
   }
 
+  /** Colors of the reroll buttons, by color of the dice */
+  static REROLL_COLORS = { red: "#ff0000", white: "#ffffff", green: "#2e8b57", bronze: "#cd7f32", yellow: "#ffd700" };
+
+  /**
+   * @description The reroll buttons of a roll : one by dice, in the order of the dices of the roll (that of _rerolledResult)
+   * The color is that of the dice ; a dice without color (damage roll) is red, then white, then bronze by position
+   * @param {Roll} roll
+   * @returns {{nb: string, color: string}[]} nb : face of the dice, for the fa-dice-<nb> icon
+   */
+  static _reRollDices(roll) {
+    const faces = ["one", "two", "three", "four", "five", "six"];
+    const byPosition = (index) => (index === 0 ? "#ff0000" : index < 3 ? "#ffffff" : "#cd7f32");
+    return roll.dice
+      .flatMap((term) => term.results.map((result) => ({ term, result })))
+      .map(({ term, result }, index) => ({ nb: faces[result.result - 1], color: Rolls.REROLL_COLORS[term.flavor] ?? byPosition(index) }));
+  }
+
   /**
    * @description The dice result at a position, in the order of the dices of the roll (that of the reroll buttons)
    * @param {Roll} roll
@@ -856,41 +840,7 @@ export class Rolls {
       await newMessage.setFlag("world", "canReRoll", true);
 
       // Get the dices
-      chatData.reRollDices = [];
-      let i = 1;
-      let color = "#ff0000";
-      let spelledNb;
-      // Get the dices
-      for (let dice of chatData.result.dices) {
-        if (i > 1) {
-          color = "#ffffff";
-        }
-        if (i > 3) {
-          color = "#cd7f32";
-        }
-        switch (dice.result) {
-          case 1:
-            spelledNb = "one";
-            break;
-          case 2:
-            spelledNb = "two";
-            break;
-          case 3:
-            spelledNb = "three";
-            break;
-          case 4:
-            spelledNb = "four";
-            break;
-          case 5:
-            spelledNb = "five";
-            break;
-          case 6:
-            spelledNb = "six";
-            break;
-        }
-        chatData.reRollDices.push({ nb: spelledNb, color: color });
-        i++;
-      }
+      chatData.reRollDices = Rolls._reRollDices(chatData.result.roll);
 
       await newMessage.setFlag("world", "reRoll", chatData);
     } else {
