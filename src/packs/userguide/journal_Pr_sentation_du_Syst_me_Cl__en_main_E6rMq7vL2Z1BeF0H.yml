@@ -105,7 +105,7 @@ pages:
           <h2>Feuilles de Personnage</h2>
           <p>Il y a trois types d'acteurs : les PJs, les PNJs et les véhicules. Lorsque vous créez un nouvel acteur, vous devez choisir son type. Un PJ est créé avec un jeton lié à l'acteur, la vision activée et une disposition neutre.</p>
           <div class="guide-image"><img src="systems/cleenmain/assets/guide/pj-verrouillee.webp" alt="Feuille de PJ verrouillée, onglet Combat" /></div>
-          <p>Une fois créé, pour modifier le personnage vous devez d'abord déverrouiller sa feuille en cliquant sur l'icône <i class="fas fa-lock"></i>. Elle passe alors en mode édition.<br />Recliquez sur l'icône pour la verrouiller. Les seules modifications qui peuvent être faites sur une feuille verrouillée sont les points d'endurance courants, les points d'héroïsme courants et les blessures.</p>
+          <p>Une fois créé, pour modifier le personnage vous devez d'abord déverrouiller sa feuille avec l'interrupteur placé à gauche de la barre de titre. Il passe au vert et la feuille passe en mode édition.<br />Rebasculez l'interrupteur pour la verrouiller. Les seules modifications qui peuvent être faites sur une feuille verrouillée sont les points d'endurance courants, les points d'héroïsme courants et les blessures.</p>
           <div class="guide-image"><img src="systems/cleenmain/assets/guide/pj-deverrouillee.webp" alt="Feuille de PJ déverrouillée" /></div>
 
           <h3>Compétences</h3>
@@ -273,7 +273,7 @@ pages:
           <h2>PNJ</h2>
           <div class="guide-image"><img src="systems/cleenmain/assets/guide/pnj-boss.webp" alt="Feuille de PNJ boss verrouillée" /></div>
           <p>Les PNJ sont par défaut créés avec les 5 compétences de base : Physique, Habileté, Social, Mental, et la Défense, qui a sa propre ligne avec la protection du PNJ. Vous pouvez en ajouter d'autres avec l'icône <i class="fas fa-plus"></i>.</p>
-          <p>Comme pour les PJs, la feuille se déverrouille avec l'icône <i class="fas fa-lock"></i>. Feuille verrouillée, l'icône <i class="fas fa-dice"></i> lance le test d'une compétence, de la Défense ou l'attaque d'une arme.</p>
+          <p>Comme pour les PJs, la feuille se déverrouille avec l'interrupteur de la barre de titre. Feuille verrouillée, l'icône <i class="fas fa-dice"></i> lance le test d'une compétence, de la Défense ou l'attaque d'une arme.</p>
           <div class="guide-image"><img src="systems/cleenmain/assets/guide/pnj-deverrouille.webp" alt="Feuille de PNJ déverrouillée" /></div>
 
           <h3>Catégorie</h3>
@@ -333,7 +333,7 @@ pages:
           <div class="guide-row">
             <div class="guide-image guide-image-half"><img src="systems/cleenmain/assets/guide/vehicule.webp" alt="Feuille de véhicule" /></div>
             <div>
-              <p>Un véhicule est un acteur à part, avec sa propre feuille. Comme les autres, elle se déverrouille avec l'icône <i class="fas fa-lock"></i> pour être modifiée.</p>
+              <p>Un véhicule est un acteur à part, avec sa propre feuille. Comme les autres, elle se déverrouille avec l'interrupteur de la barre de titre pour être modifiée.</p>
               <ul>
                 <li><strong>Résistance</strong> et <strong>Protection</strong> du véhicule.</li>
                 <li><strong>Vitalité/Structure</strong> : les points de structure restants et le maximum.</li>
