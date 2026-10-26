@@ -85,14 +85,15 @@ Description initiale des points :
 
 ## P4 — Nettoyage et outillage
 
-21. **Code mort à supprimer** :
-    - `macros.js` : `onHotbarDrop` n'est jamais branché.
-    - La fiche enregistrée pour le type `biodata`, qui n'existe pas.
-    - Les actions `_editHTML`, jamais définies.
-    - Le bloc de Dialog V1 commenté.
-    - Le champ `armor.malus`, jamais lu.
+21. **Code mort à supprimer** — traité le 2026-10-26, un commit par cas (changelog `381a4b8`) :
+    - ⏳ `macros.js` : `onHotbarDrop` n'est jamais branché. **Pas du code mort mais une fonctionnalité perdue** : le hook `hotbarDrop` a été retiré par erreur en novembre 2022 (`719cc15`). Décision en attente : restaurer (en modernisant) ou supprimer.
+    - ✅ La fiche enregistrée pour le type `biodata`, qui n'existe pas (`2809724`).
+    - ✅ Les actions `_editHTML`, jamais définies (`e72ae3e`).
+    - ✅ Le bloc de Dialog V1 commenté (`ac8d35f`).
+    - ✅ Le champ `armor.malus`, jamais lu (`a782b3e`).
     - ✅ `templates/user_guide_fr.html`, inutilisé : supprimé le 2026-10-26 (`e4311eb`), son contenu est dans le compendium.
-    - Le code dupliqué : `getArmorMalus` et les nombres écrits en toutes lettres.
+    - ✅ Le code dupliqué : `getArmorMalus` (`7cc4f3d`) et les nombres écrits en toutes lettres, avec la couleur des boutons de relance tirée du dé (`d516a01`).
+    - ✅ Trouvés en vérifiant : la classe `Skills` et les surcharges vides de `CemBaseItem` (`65350ed`), 16 helpers Handlebars inutilisés (`c9e0b55`).
 22. **Outillage** :
     - Ajouter un lint.
     - Rendre relatifs à la configuration les chemins surveillés par gulp.
