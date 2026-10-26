@@ -9,7 +9,7 @@ export default class CemWeapon extends foundry.abstract.TypeDataModel {
     schema.description = new fields.HTMLField({ textSearch: true });
     schema.state = new fields.StringField({ required: true, blank: false, choices: CLEENMAIN.state, initial: "active" });
     schema.category = new fields.StringField({ required: true, blank: false, choices: CLEENMAIN.weapon.category, initial: "standard" });
-    schema.type = new fields.StringField({ initial: "1d6" });
+    schema.type = new fields.StringField({ required: true, blank: false, choices: CLEENMAIN.weapon.type, initial: "melee" });
     schema.damageBase = new fields.StringField({ initial: "" });
     schema.quality = new fields.StringField({ initial: "" });
     schema.skillName = new fields.StringField({ initial: "" });
@@ -26,5 +26,12 @@ export default class CemWeapon extends foundry.abstract.TypeDataModel {
     schema.skillId = new fields.StringField({ initial: "" });
 
     return schema;
+  }
+
+  /** @override */
+  static migrateData(source) {
+    // Ancienne valeur initiale "1d6" et type vide des armes des aventures : traitées comme mêlée par le calcul des dégâts
+    if ("type" in source && !(source.type in CLEENMAIN.weapon.type)) source.type = "melee";
+    return super.migrateData(source);
   }
 }
