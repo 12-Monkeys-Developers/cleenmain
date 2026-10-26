@@ -446,12 +446,8 @@ export default class CemBaseActor extends Actor {
     if (!options) return;
     const boon = this.items.get(boonId);
     if (!boon) return;
-    const updates = { _id: boonId, system: {} };
-
-    for (let element in options) {
-      updates.system.limitedUse2 = options.limitedUse2;
-      updates.system.limitedUse3 = options.limitedUse3;
-    }
-    this.updateEmbeddedDocuments("Item", [updates]);
+    // In memory like the other effects: no database write while preparing data
+    boon.system.limitedUse2 = options.limitedUse2;
+    boon.system.limitedUse3 = options.limitedUse3;
   }
 }
