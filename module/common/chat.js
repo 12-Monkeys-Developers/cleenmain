@@ -95,7 +95,6 @@ export class CemChat {
 
         // Set the roll parameter if necessary
         if (this.rolls) {
-            messageData.rollMode = this.data.rollMode;
             messageData.style = CONST.CHAT_MESSAGE_STYLES.OTHER;;
             const pool = foundry.dice.terms.PoolTerm.fromRolls(this.rolls);
             messageData.rolls.push(Roll.defaultImplementation.fromTerms([pool]));
@@ -105,21 +104,6 @@ export class CemChat {
             messageData.flags = this.flags;
         }
 
-        // Set the whisper and blind parameters according to the player roll mode settings
-        //switch (game.settings.get('core', 'rollMode')) {
-        switch (this.data.rollMode) {
-            case 'gmroll':
-                messageData.whisper = ChatMessage.getWhisperRecipients('GM').map((u) => u.id);
-                break;
-            case 'blindroll':
-                messageData.whisper = ChatMessage.getWhisperRecipients('GM').map((u) => u.id);
-                messageData.blind = true;
-                break;
-            case 'selfroll':
-                messageData.whisper = [game.user.id];
-                break;
-        }
-       
         this.chatData = messageData;
 
         return this;
@@ -147,8 +131,9 @@ export class CemChat {
     * @returns this instance
     */
     async display() {
-        // Create the chat
-        this.chat = await ChatMessage.implementation.create(this.chatData);
+        // Create the chat, with the visibility mode of the roll (public, gm, blind, self) applied by the core
+        const options = this.data.messageMode ? { messageMode: this.data.messageMode } : {};
+        this.chat = await ChatMessage.implementation.create(this.chatData, options);
         return this;
     }
 

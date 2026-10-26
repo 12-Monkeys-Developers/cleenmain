@@ -12,7 +12,7 @@ export class Rolls {
    * @param item  The purpose of the action, that is the item, the attribute
    * @param rollType  The type of roll
    * @param data  The action data : ll specific data used to display the roll <br>
-   * rollMode
+   * messageMode
    * formula :
    * formulaColor : formula with colored dices
    * targetDifficulty
@@ -38,18 +38,18 @@ export class Rolls {
     let heroismBonus1d6 = item.system.heroismBonus1d6;
     let skillBonus1d6 = false;
 
-    // Si rollMode n'est pas défini, on prend celui par défaut (celui du chat)
-    let visibilityMode = data.rollMode ?? game.settings.get("core", "rollMode");
+    // Si messageMode n'est pas défini, on prend celui par défaut (celui du chat)
+    let visibilityMode = data.messageMode ?? game.settings.get("core", "messageMode");
 
     // Visibilité des jet des PNJs en fonction de l'option choisie
     if (actor.type === "npc" && game.user.isGM) {
       let visibilityChoice = game.settings.get("cleenmain", "visibiliteJetsPNJ");
-      if (visibilityChoice === "public") visibilityMode = "publicroll";
-      else if (visibilityChoice === "private") visibilityMode = "gmroll";
-      else if (visibilityChoice === "depends") visibilityMode = game.settings.get("core", "rollMode");
+      if (visibilityChoice === "public") visibilityMode = "public";
+      else if (visibilityChoice === "private") visibilityMode = "gm";
+      else if (visibilityChoice === "depends") visibilityMode = game.settings.get("core", "messageMode");
     }
 
-    data.rollMode = visibilityMode;
+    data.messageMode = visibilityMode;
 
     // Skill Roll
     if (rollType === ROLL_TYPE.SKILL) {
@@ -674,7 +674,7 @@ export class Rolls {
       attackRoll: data.attackRoll,
       damageRoll: data.damageRoll,
       rolls: rolls,
-      rollMode: data.rollMode,
+      messageMode: data.messageMode,
       reRollNb: reRollNb,
       reRollDices: reRollDices,
       reRollDone: reRollDone,
