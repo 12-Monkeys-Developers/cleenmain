@@ -277,7 +277,7 @@ export default class CemBaseActor extends Actor {
   async useBiotech() {
     const biotechboonroll = await new Roll("1d6[green]", {}).roll();
     let biotechRollResultText =
-      biotechboonroll._total < 5 ? game.i18n.format("CLEENMAIN.chatmessage.biotechBoonRollFail") : game.i18n.format("CLEENMAIN.chatmessage.biotechBoonRollSuccess");
+      biotechboonroll.total < 5 ? game.i18n.format("CLEENMAIN.chatmessage.biotechBoonRollFail") : game.i18n.format("CLEENMAIN.chatmessage.biotechBoonRollSuccess");
     let chatData = {
       owner: this.id,
       introText: game.i18n.format("CLEENMAIN.chatmessage.biotechBoonRollIntro", { actingCharName: this.name }),
@@ -285,7 +285,7 @@ export default class CemBaseActor extends Actor {
       actingCharName: this.name,
       actingCharImg: this.img,
       formula: "1d6",
-      result: biotechboonroll._total,
+      result: biotechboonroll.total,
       tooltip: new Handlebars.SafeString(await biotechboonroll.getTooltip()),
     };
 

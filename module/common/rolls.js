@@ -763,18 +763,16 @@ export class Rolls {
   static async getResult(actor, roll, targetDifficulty) {
     let rollbiotech;
     if (game.settings.get("cleenmain", "pointsbiotech")) {
-      let firstBiotechTerm;
-      roll.terms.forEach((element) => {
-        if (element.options.flavor === "bronze") firstBiotechTerm = foundry.utils.duplicate(element);
-      });
-      if (firstBiotechTerm) {
-        if (firstBiotechTerm?.results[0]?.result < 4 || actor.system.always2dice) {
-          rollbiotech = await new Roll("1d6", {}).roll();
-          roll._formula = roll._formula + " + 1d6[yellow]";
-          roll._total = roll._total + rollbiotech._total;
-          roll.terms.push(rollbiotech.terms[0]);
-        }
+      // The biotech dice of a previous evaluation (reroll) is kept while the bronze dice still calls for it
+      const { terms, biotech } = Rolls._splitBiotech(roll);
+      const bronze = terms.find((t) => t.flavor === "bronze");
+      if (bronze && (bronze.results[0]?.result < 4 || actor.system.always2dice)) {
+        const biotechDie = biotech ?? (await new Roll("1d6[yellow]", {}).roll()).terms[0];
+        terms.push(new foundry.dice.terms.OperatorTerm({ operator: "+" }), biotechDie);
+        rollbiotech = Roll.fromTerms([biotechDie]);
       }
+      // Formula and total are computed by the core from the terms
+      roll = Roll.fromTerms(terms, roll.options);
     }
     // Rules, sheet 2 : the action automatically fails if all the dices show 1, automatically succeeds if three dices show 6
     const autoFailure = Rolls._isTriple(roll, 1);
@@ -790,7 +788,7 @@ export class Rolls {
       autoFailure: autoFailure,
       autoSuccess: autoSuccess,
       rollbiotech: rollbiotech,
-      total: roll._total,
+      total: roll.total,
       tooltip: toolTip,
       dices: dices,
       roll: roll,
@@ -883,6 +881,39 @@ export class Rolls {
   }
 
   /**
+   * @description Separates the biotech dice from the other terms of a roll
+   * The biotech dice is yellow, after a + operator ; in older messages it has no color and no operator before it
+   * @param {Roll} roll
+   * @returns {{terms: RollTerm[], biotech: DiceTerm|null}} The terms without the biotech dice, and the biotech dice
+   */
+  static _splitBiotech(roll) {
+    const { DiceTerm, OperatorTerm } = foundry.dice.terms;
+    const terms = [...roll.terms];
+    for (let i = terms.length - 1; i > 0; i--) {
+      const term = terms[i];
+      if (!(term instanceof DiceTerm)) continue;
+      const afterOperator = terms[i - 1] instanceof OperatorTerm;
+      if (term.flavor === "yellow" && afterOperator) return { terms: terms.toSpliced(i - 1, 2), biotech: term };
+      if (!term.flavor && !afterOperator) {
+        term.options.flavor = "yellow";
+        return { terms: terms.toSpliced(i, 1), biotech: term };
+      }
+    }
+    return { terms, biotech: null };
+  }
+
+  /**
+   * @description Rebuilds a roll from its terms after a dice face has changed : formula and total follow the new face
+   * @param {Roll} roll
+   * @returns {Roll}
+   */
+  static _rebuild(roll) {
+    const { terms, biotech } = Rolls._splitBiotech(roll);
+    if (biotech) terms.push(new foundry.dice.terms.OperatorTerm({ operator: "+" }), biotech);
+    return Roll.fromTerms(terms, roll.options);
+  }
+
+  /**
    * @description Handles the reroll button in the chat message
    * @param {*} event
    * @param {*} message
@@ -923,9 +954,9 @@ export class Rolls {
     let chatData = newMessage.getFlag("world", "reRoll");
 
     // The rerolled dice, found by its position among the dices of the first roll
-    const rerolled = Rolls._rerolledResult(roll.terms[0].rolls?.[0] ?? roll, dice);
+    const mainRoll = roll.terms[0].rolls?.[0] ?? roll;
+    const rerolled = Rolls._rerolledResult(mainRoll, dice);
     if (!rerolled) return;
-    const oldValue = rerolled.result.result;
 
     // Roll 1d6 of the same color
     const newDice = await new Roll("1d6[" + (rerolled.term.flavor ?? "white") + "]", {}).roll();
@@ -936,106 +967,45 @@ export class Rolls {
       game.dice3d.showForRoll(newDice, game.user, synchro);
     }
 
-    // Pas de bonus de dés particuliers : juste éventuellement l'héroïsme
-    if (roll.terms[0].rolls.length == 1) {
-      // Replace in the roll : the dice rerolled and the new total
-      let newTotal = roll._total;
+    // The message holds one Roll made of a pool : the attack (or skill, damage) roll first, then the additional damage rolls to keep
+    const otherRolls = (roll.terms[0].rolls ?? []).slice(1);
+    rerolled.result.result = newDice.total;
 
-      // Attack, skill or damage Roll
-      newTotal = newTotal - oldValue + newDice.total;
-      rerolled.result.result = newDice.total;
+    // Generate the new result, on the rebuilt roll
+    chatData.result = await this.getResult(actor, Rolls._rebuild(mainRoll), null);
+    const attackRoll = chatData.result.roll;
+    let newRolls = [attackRoll, ...otherRolls];
 
-      roll._total = newTotal;
-      chatData.rolls[0] = roll;
+    // Update the reroll number
+    chatData.reRollNb = chatData.reRollNb - 1;
+    chatData.reRollDone = chatData.reRollDone + 1;
 
-      // Generate the new result
-      chatData.result = await this.getResult(actor, roll, null);
+    // Calculate damage if it's a weapon
+    if (chatData.attackRoll && chatData.item.type == "weapon") {
+      const itemId = chatData.itemId;
+      const item = game.actors.get(actorId).items.get(itemId);
+      let attackDamage = await item.calculateRerolleWeaponDamage(
+        actor,
+        chatData.result.dices,
+        newRolls,
+        chatData.useHeroism,
+        chatData.lethalattack,
+        chatData.minorinjury,
+        chatData.multipleattacks,
+        chatData.badShapeDamageBonus,
+        chatData.damageBonus,
+        chatData.result.rollbiotech
+      );
 
-      // Update the reroll number
-      chatData.reRollNb = chatData.reRollNb - 1;
-      chatData.reRollDone = chatData.reRollDone + 1;
+      // Kept additional rolls, with the explosive dices rolled again if the number of 6 has changed
+      if (attackDamage) newRolls = [attackRoll, ...attackDamage.rolls];
 
-      // Calculate damage if it's a weapon
-      if (chatData.attackRoll && chatData.item.type == "weapon") {
-        const itemId = chatData.itemId;
-        const item = game.actors.get(actorId).items.get(itemId);
-        let attackDamage = await item.calculateRerolleWeaponDamage(
-          actor,
-          chatData.result.dices,
-          roll.terms[0].rolls,
-          chatData.useHeroism,
-          chatData.lethalattack,
-          chatData.minorinjury,
-          chatData.multipleattacks,
-          chatData.badShapeDamageBonus,
-          chatData.damageBonus,
-          chatData.result.rollbiotech
-        );
-
-        // New explosive dices : the message now has several rolls
-        if (attackDamage?.rolls.length > 0) {
-          const mainRoll = roll.terms[0].rolls[0];
-          mainRoll._total = mainRoll._total - oldValue + newDice.total;
-          chatData.rolls = [mainRoll, ...attackDamage.rolls];
-          roll = Roll.fromTerms([foundry.dice.terms.PoolTerm.fromRolls(chatData.rolls)]);
-        }
-
-        chatData.damage = attackDamage?.damage;
-        chatData.damageFormula = attackDamage?.damageFormula;
-        chatData.damageToolTip = attackDamage !== null ? await Rolls.getDamageTooltip(attackDamage.damageToolTipInfos) : null;
-      }
+      chatData.damage = attackDamage?.damage;
+      chatData.damageFormula = attackDamage?.damageFormula;
+      chatData.damageToolTip = attackDamage ? await Rolls.getDamageTooltip(attackDamage.damageToolTipInfos) : null;
     }
-    // Several Rolls roll.terms[O].rolls : Array de Roll, le premier c'est l'attaque
-    else {
-      // Replace in the roll : the dice rerolled and the new total
-      let mainRoll = roll.terms[0].rolls[0]; // roll =  newMessage.rolls[0]; et mainRoll =  newMessage.rolls[0].terms[0].rolls[0]
-      rerolled.result.result = newDice.total;
-
-      // The attack total follows the rerolled dice. Not recomputed from the terms : a biotech dice is appended without operator
-      mainRoll._total = mainRoll._total - oldValue + newDice.total;
-
-      let newRolls = [mainRoll];
-
-      // On transforme les rolls de type Object restants en Roll
-      for (let index = 1; index < chatData.rolls.length; index++) {
-        const element = Roll.fromData(chatData.rolls[index]);
-        newRolls[index] = element;
-      }
-
-      // Generate the new result
-      chatData.result = await this.getResult(actor, mainRoll, null);
-
-      // Update the reroll number
-      chatData.reRollNb = chatData.reRollNb - 1;
-      chatData.reRollDone = chatData.reRollDone + 1;
-
-      // Calculate damage if it's a weapon
-      if (chatData.attackRoll && chatData.item.type == "weapon") {
-        const itemId = chatData.itemId;
-        const item = game.actors.get(actorId).items.get(itemId);
-        let attackDamage = await item.calculateRerolleWeaponDamage(
-          actor,
-          chatData.result.dices,
-          newRolls,
-          chatData.useHeroism,
-          chatData.lethalattack,
-          chatData.minorinjury,
-          chatData.multipleattacks,
-          chatData.badShapeDamageBonus,
-          chatData.damageBonus,
-          chatData.result.rollbiotech
-        );
-
-        // Kept additional rolls, with the explosive dices rolled again if the number of 6 has changed
-        if (attackDamage) newRolls = [mainRoll, ...attackDamage.rolls];
-
-        chatData.damage = attackDamage?.damage;
-        chatData.damageFormula = attackDamage?.damageFormula;
-        chatData.damageToolTip = attackDamage !== null ? await Rolls.getDamageTooltip(attackDamage.damageToolTipInfos) : null;
-      }
-      chatData.rolls = newRolls;
-      roll = Roll.fromTerms([foundry.dice.terms.PoolTerm.fromRolls(newRolls)]);
-    }
+    chatData.rolls = newRolls;
+    roll = Roll.fromTerms([foundry.dice.terms.PoolTerm.fromRolls(newRolls)]);
 
     // If Reroll available, put the roll in actor's flags
     if (chatData.reRollNb > 0) {
@@ -1122,7 +1092,7 @@ export class Rolls {
       actingCharImg: data.actingChar.img,
       rolls: [],
       formula: data.formula,
-      result: damageRoll._total,
+      result: damageRoll.total,
       tooltip: new Handlebars.SafeString(await damageRoll.getTooltip()),
     };
 
