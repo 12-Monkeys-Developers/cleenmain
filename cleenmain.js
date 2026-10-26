@@ -43,7 +43,6 @@ Hooks.once("init", function () {
   foundry.documents.collections.Items.unregisterSheet("core", foundry.appv1.sheets.ItemSheet);
   foundry.documents.collections.Items.registerSheet("cleenmain", applications.CemItemSheet, { makeDefault: true });
   foundry.documents.collections.Items.registerSheet("cleenmain", applications.CemArmorSheet, { types: ["armor"], makeDefault: true });
-  foundry.documents.collections.Items.registerSheet("cleenmain", applications.CemBiodataSheet, { types: ["biodata"], makeDefault: true });
   foundry.documents.collections.Items.registerSheet("cleenmain", applications.CemBoonSheet, { types: ["boon"], makeDefault: true });
   foundry.documents.collections.Items.registerSheet("cleenmain", applications.CemEquipmentSheet, { types: ["equipment"], makeDefault: true });
   foundry.documents.collections.Items.registerSheet("cleenmain", applications.CemSkillSheet, { types: ["skill"], makeDefault: true });
