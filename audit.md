@@ -94,10 +94,10 @@ Description initiale des points :
     - ✅ `templates/user_guide_fr.html`, inutilisé : supprimé le 2026-10-26 (`e4311eb`), son contenu est dans le compendium.
     - ✅ Le code dupliqué : `getArmorMalus` (`7cc4f3d`) et les nombres écrits en toutes lettres, avec la couleur des boutons de relance tirée du dé (`d516a01`).
     - ✅ Trouvés en vérifiant : la classe `Skills` et les surcharges vides de `CemBaseItem` (`65350ed`), 16 helpers Handlebars inutilisés (`c9e0b55`).
-22. **Outillage** :
-    - Ajouter un lint.
-    - Rendre relatifs à la configuration les chemins surveillés par gulp.
-    - Retirer `npm` des `dependencies`.
+22. **Outillage** — traité le 2026-10-26 :
+    - ✅ Ajouter un lint (`b426a83`) : `npm run lint`, configuration de Chiens de guerre et CO2, Prettier sans points-virgules (choix de l'utilisateur). Premier passage : 1 440 erreurs de mise en forme Prettier et 268 avertissements, code non reformaté.
+    - ✅ Rendre relatifs à la configuration les chemins surveillés par gulp (`2367183`) : `less/**/*.less`.
+    - ✅ Retirer `npm` des `dependencies` (`ba816ce`).
 
 ## Guide (`src/packs/userguide`)
 
