@@ -86,7 +86,7 @@ Description initiale des points :
 ## P4 — Nettoyage et outillage
 
 21. **Code mort à supprimer** — traité le 2026-10-26, un commit par cas (changelog `381a4b8`) :
-    - ⏳ `macros.js` : `onHotbarDrop` n'est jamais branché. **Pas du code mort mais une fonctionnalité perdue** : le hook `hotbarDrop` a été retiré par erreur en novembre 2022 (`719cc15`). Décision en attente : restaurer (en modernisant) ou supprimer.
+    - ✅ `macros.js` : **pas du code mort mais une fonctionnalité perdue** (hook `hotbarDrop` retiré par erreur en novembre 2022, `719cc15`). Restaurée en la modernisant le 2026-10-26 (`4c22d9a`), armes de la fiche de PJ rendues glissables (`ea15633`).
     - ✅ La fiche enregistrée pour le type `biodata`, qui n'existe pas (`2809724`).
     - ✅ Les actions `_editHTML`, jamais définies (`e72ae3e`).
     - ✅ Le bloc de Dialog V1 commenté (`ac8d35f`).
