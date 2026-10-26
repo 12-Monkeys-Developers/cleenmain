@@ -216,6 +216,7 @@
         "notification":{
             "heroismNoMorePoints": "Vous n'avez plus de points d'héroïsme !", 
             "weaponNoSkill": "Cette arme n'a pas de compétence associée : déverrouillez la feuille puis glissez-déposez la compétence sur la ligne de l'arme.",
+            "macroWeaponUnavailable": "L'arme de cette macro est introuvable, ou vous ne possédez pas son personnage.",
             "heroismNotEnoughPoints": "Vous n'avez pas assez de points d'héroïsme !"
         },
         "npcskill":{

@@ -1,5 +1,6 @@
 import { Rolls } from "./rolls.js";
 import { CLEENMAIN } from "./config.js";
+import onHotbarDrop from "./macros.js";
 
 export default function registerHooks() {
   Hooks.once("ready", () => {
@@ -7,6 +8,9 @@ export default function registerHooks() {
   });
 
   // Base skills and prototype token of a new actor: see CemBaseActor._preCreate
+
+  // A weapon dropped on the hotbar creates a macro to use it
+  Hooks.on("hotbarDrop", onHotbarDrop);
 
   Hooks.on("renderChatMessageHTML", (message, html) => {
     const actionButtons = html.querySelectorAll(".reroll");

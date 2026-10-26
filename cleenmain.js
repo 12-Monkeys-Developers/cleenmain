@@ -5,6 +5,7 @@ import preloadTemplates from "./module/common/templates.js";
 import registerHandlebarsHelpers from "./module/common/helpers.js";
 import registerSystemSettings from "./module/common/settings.js";
 import registerHooks from "./module/common/hooks.js";
+import { useWeapon } from "./module/common/macros.js";
 
 import CemBaseItem from "./module/item/base-item.js";
 import CemBaseActor from "./module/actor/base-actor.js";
@@ -55,6 +56,8 @@ Hooks.once("init", function () {
 
   game.cleenmain = {
     config: CLEENMAIN,
+    // Called by the weapon macros of the hotbar
+    macros: { useWeapon },
   };
   // Preload Handlebars Templates
   preloadTemplates();
