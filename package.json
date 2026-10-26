@@ -11,8 +11,7 @@
     "prettier": "^3.9.10"
   },
   "dependencies": {
-    "gulp-less": "^5.0.0",
-    "npm": "^10.8.1"
+    "gulp-less": "^5.0.0"
   },
   "scripts": {
     "lint": "eslint .",
