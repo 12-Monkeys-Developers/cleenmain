@@ -91,7 +91,7 @@ Description initiale des points :
     - Les actions `_editHTML`, jamais définies.
     - Le bloc de Dialog V1 commenté.
     - Le champ `armor.malus`, jamais lu.
-    - `templates/user_guide_fr.html`, inutilisé.
+    - ✅ `templates/user_guide_fr.html`, inutilisé : supprimé le 2026-10-26 (`e4311eb`), son contenu est dans le compendium.
     - Le code dupliqué : `getArmorMalus` et les nombres écrits en toutes lettres.
 22. **Outillage** :
     - Ajouter un lint.
@@ -99,6 +99,8 @@ Description initiale des points :
     - Retirer `npm` des `dependencies`.
 
 ## Guide (`src/packs/userguide`)
+
+✅ **Guide reconstruit le 2026-10-26** (`f5f5a47`) sur le modèle de Chiens de guerre : pages `guide/html/fr/*.html` (introduction, options, personnage, objets, pnj, jets) et `guide/build-guide.mjs` (`npm run guide`) qui produit `src/packs/userguide` avec des identifiants fixes ; nom et identifiant du journal inchangés (`_showUserGuide`). Les points ci-dessous restent à traiter dans ces pages, lors de la passe finale sur le guide.
 
 23. **Corriger ce qui est obsolète** :
     - Ajouter l'option de visibilité des jets de PNJ, absente du compendium.
