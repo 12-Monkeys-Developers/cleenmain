@@ -101,7 +101,7 @@ Description initiale des points :
 
 ## Guide (`src/packs/userguide`)
 
-✅ **Guide reconstruit le 2026-10-26** (`f5f5a47`) sur le modèle de Chiens de guerre : pages `guide/html/fr/*.html` (introduction, options, personnage, objets, pnj, jets) et `guide/build-guide.mjs` (`npm run guide`) qui produit `src/packs/userguide` avec des identifiants fixes ; nom et identifiant du journal inchangés (`_showUserGuide`). Les points ci-dessous restent à traiter dans ces pages, lors de la passe finale sur le guide.
+✅ **Guide reconstruit le 2026-10-26** (`f5f5a47`) sur le modèle de Chiens de guerre : pages `guide/html/fr/*.html` (introduction, options, personnage, objets, pnj, jets) et `guide/build-guide.mjs` (`npm run guide`) qui produit `src/packs/userguide` avec des identifiants fixes ; nom et identifiant du journal inchangés (`_showUserGuide`). ✅ **Points 23 et 24 traités le 2026-10-26** : pages complétées, deux pages ajoutées (vehicules, combat), 27 copies d'écran dans `assets/guide` prises par `foundry-e2e/e2e/cleenmain/guide-screenshots.spec.mjs` (`npm run guide:cleenmain`), qui vérifie aussi le rendu du guide (images chargées, liens résolus).
 
 23. **Corriger ce qui est obsolète** :
     - Ajouter l'option de visibilité des jets de PNJ, absente du compendium.
