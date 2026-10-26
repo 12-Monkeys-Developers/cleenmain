@@ -144,6 +144,7 @@
             "heroism": "Héroisme",
             "lethalattack": "Meurtrière",
             "explosive": "Explosive",
+            "extraDices": "Dés supplémentaires ({nbDices}d6)",
             "reRollNumber": "Dés de relance : ",
             "reRollDone": "Relances faites : ",
             "damageVehicleCollision": "Jet de dégâts (collision)",

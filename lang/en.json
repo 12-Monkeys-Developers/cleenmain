@@ -149,6 +149,7 @@
             "heroism": "Heroism",
             "lethalattack": "Lethal",
             "explosive": "Explosive",
+            "extraDices": "Extra dice ({nbDices}d6)",
             "reRollNumber": "Reroll dices: ",
             "reRollDone": "Reroll done: "
         },

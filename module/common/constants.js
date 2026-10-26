@@ -15,6 +15,7 @@ export const DAMAGE_TOOLTIP_SOURCE = {
     EXPLOSIVE: "explosive",
     LETHAL_ATTACK: "lethalattack",
     BAD_SHAPE: "badshapedamage",
+    EXTRA_DICES: "extraDices",
     WEAPON: "weapon"
 }
 

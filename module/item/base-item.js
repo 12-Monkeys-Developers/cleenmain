@@ -121,6 +121,19 @@ export default class CemBaseItem extends Item {
   }
 
   /**
+   * @description Reads a weapon damage : "2d6+2", "1d6 - 1", "4d6", or a single value "+2"
+   * @param {string} formula
+   * @returns {{nbDices: int, bonus: int}}
+   */
+  static parseDamage(formula) {
+    const f = (formula ?? "").replace(/\s+/g, "");
+    const dices = f.match(/^(\d+)d6([+-]\d+)?$/i);
+    if (dices) return { nbDices: parseInt(dices[1]), bonus: dices[2] ? parseInt(dices[2]) : 0 };
+    const value = Number(f);
+    return { nbDices: 0, bonus: f !== "" && Number.isFinite(value) ? value : 0 };
+  }
+
+  /**
    * @name calculateRerolleWeaponDamage
    * @description For weapon Item, calculates the value of the damage WHEN there is a reroll of the attack dices
    * The additional damage rolls of the first attack are kept, except the explosive dices which are rolled again if the number of 6 has changed
@@ -178,8 +191,9 @@ export default class CemBaseItem extends Item {
    * @private
    */
   async _weaponDamage(actor, dices, { useHeroism, lethalattack, minorinjury, multipleattacks, badShapeDamageBonus, damageBonus, rollbiotech }, previousRolls) {
-    const nbDamageDices = this.getSystemData("damageBase").match(/([0-9])d6/) ? parseInt(this.getSystemData("damageBase").match(/([0-9])d6/)[1]) : 0;
-    const baseBonusDamage = this.getSystemData("damageBase").match(/d6[ ]?\+[ ]?([0-9])/) ? parseInt(this.getSystemData("damageBase").match(/d6[ ]?\+[ ]?([0-9])/)[1]) : 0;
+    const { nbDices, bonus: baseBonusDamage } = CemBaseItem.parseDamage(this.getSystemData("damageBase"));
+    // The attack dices give at most 3 damage dices (rules, sheet 3)
+    const nbDamageDices = Math.min(nbDices, 3);
     const sixPlus = this.getSystemData("sixPlus");
     let damageFormula = null;
     let damage = 0;
@@ -223,28 +237,12 @@ export default class CemBaseItem extends Item {
         break;
     }
 
-    // Damage formula for npc
-    if (actor.type === "npc") {
-      damageFormula = this.getSystemData("damageBase");
+    // Fixed bonus or malus of the weapon : 2d6 + 2, 1d6 - 1, or a single value
+    damageFormula = this.getSystemData("damageBase");
+    damage += baseBonusDamage;
 
-      // xd6 + value : 2d6 + 2
-      if (damageFormula.includes("+")) {
-        let damageFormulaWithoutSpace = damageFormula.replace(/\s+/g, "");
-        let bonus = damageFormulaWithoutSpace.substring(damageFormulaWithoutSpace.indexOf("+"));
-        damage += parseInt(bonus);
-      }
-
-      // single value : +2
-      if (!damageFormula.includes("d") && !damageFormula.includes("D")) {
-        damage += parseInt(damageFormula);
-      }
-    }
-
-    // Damage formula and bonus for player
+    // Damage bonus for player
     if (actor.type === "player") {
-      damageFormula = this.getSystemData("damageBase");
-      damage += baseBonusDamage;
-
       if (this.getSystemData("type") === "ranged") {
         damageFormula += " + " + actor.rangedBonus().toString();
         damage += actor.rangedBonus();
@@ -263,6 +261,12 @@ export default class CemBaseItem extends Item {
         }
         damageToolTipInfos.push(...Rolls.createDamageToolTip(DAMAGE_TOOLTIP_SOURCE.HEROISM, 1, dices.slice(3)));
       }
+    }
+
+    // More than 3 damage dices : the extra dices are rolled and added (rules, sheet 3)
+    if (nbDices > 3) {
+      const nbExtra = nbDices - 3;
+      addRoll(DAMAGE_TOOLTIP_SOURCE.EXTRA_DICES, await getRoll(DAMAGE_TOOLTIP_SOURCE.EXTRA_DICES, nbExtra + (sixPlus ? "d6x" : "d6") + "[black]"));
     }
 
     // Damage bonus 1, 2 or 3 d6
