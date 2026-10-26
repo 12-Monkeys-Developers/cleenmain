@@ -10,6 +10,13 @@
 - Nouveau PJ : jeton lié, vision activée et disposition neutre ; compétences de base créées en même temps que le personnage, sans doublon
 - Armes : une nouvelle arme est de mêlée par défaut, et les armes sans type valide sont considérées de mêlée
 - Atouts à usages multiples : les cases d'usage s'affichent sans provoquer d'erreur chez les joueurs qui ne possèdent pas le personnage
+- Fenêtre de jet : avec deux fenêtres ouvertes en même temps, chacune utilise ses propres réglages (modificateur, héroïsme, primes, pénalités)
+- Attaque avec une arme sans compétence : un message explique comment lier la compétence, au lieu de ne rien faire
+- Dégâts : les bonus à deux chiffres et les malus de la formule de l'arme sont pris en compte, et la valeur fixe d'une arme de PNJ n'est plus comptée deux fois
+- Armes à plus de 3d6 : les dés supplémentaires sont lancés et ajoutés aux dégâts, comme le prévoient les règles
+- Suivi de combat : ordre PJ, PNJ puis véhicules ; l'heure du monde avance de nouveau à chaque round ; plus d'erreur pour un combattant sans personnage
+- Marqueur de tour : désactivé une seule fois à l'ouverture du monde, le MJ peut le réactiver
+- Ouverture du monde : l'interface du MJ n'est plus bloquée au démarrage
 
 # Version 3.2.0
 - Compatibilité Foundry V14
