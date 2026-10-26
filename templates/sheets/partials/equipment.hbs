@@ -34,7 +34,7 @@
                     {{/if}}
                 </div>
             </summary>
-            {{{item.system.descriptionhtml}}}
+            {{{lookup @root.enrichedItems item._id}}}
         </details>
         {{/each}}
     </div>

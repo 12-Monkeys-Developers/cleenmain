@@ -26,7 +26,7 @@
                 </div>
                 {{/if}}
             </div>
-            <div class="boon-description">{{{item.system.description}}}</div>
+            <div class="boon-description">{{{lookup @root.enrichedItems item._id}}}</div>
             {{#if item.system.limitedUse}}
             <div class="boon-used-line">
                 <label for="item.system.used">{{localize "CLEENMAIN.boon.used"}}</label>

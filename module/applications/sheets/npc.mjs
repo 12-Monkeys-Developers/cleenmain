@@ -39,9 +39,9 @@ export default class CemNpcSheet extends CemActorSheet {
     context.isSupport = this.actor.isSupport();
     context.eliteRuleset = game.settings.get("cleenmain", "advancedRules");
     context.eliteRulesetModif = context.eliteRuleset && context.unlocked;
-    context.equipmenthtml = await foundry.applications.ux.TextEditor.implementation.enrichHTML(this.actor.system.equipment, { async: false });
-    context.tactichtml = await foundry.applications.ux.TextEditor.implementation.enrichHTML(this.actor.system.tactic, { async: false });
-    context.traitshtml = await foundry.applications.ux.TextEditor.implementation.enrichHTML(this.actor.system.traits, { async: false });
+    context.equipmenthtml = await this._enrich(this.actor.system.equipment);
+    context.tactichtml = await this._enrich(this.actor.system.tactic);
+    context.traitshtml = await this._enrich(this.actor.system.traits);
 
     return context;
   }

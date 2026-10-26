@@ -59,8 +59,10 @@ export default class CemActorSheet extends api.HandlebarsApplicationMixin(sheets
       .sort(function (a, b) {
         return a.name.localeCompare(b.name);
       });
-    for (let item of context.equipments) {
-      item.system.descriptionhtml = await foundry.applications.ux.TextEditor.implementation.enrichHTML(item.system.description, { async: false });
+    // Enriched descriptions of the boons and equipments, by item id (the items themselves are not modified)
+    context.enrichedItems = {};
+    for (let item of [...context.boons, ...context.equipments]) {
+      context.enrichedItems[item.id] = await this._enrich(item.system.description, item);
     }
 
     // Alphabetic order for skills
@@ -73,9 +75,19 @@ export default class CemActorSheet extends api.HandlebarsApplicationMixin(sheets
     context.isPlayer = this.actor.isPlayer();
     context.isNpc = this.actor.isNpc();
     context.badShape = this.actor.isInBadShape();
-    context.descriptionhtml = await foundry.applications.ux.TextEditor.implementation.enrichHTML(this.actor.system.description, { async: false });
+    context.descriptionhtml = await this._enrich(this.actor.system.description);
 
     return context;
+  }
+
+  /**
+   * @description Enriches a rich text : links (@UUID...), inline rolls, secrets visible to the owner
+   * @param {string} text
+   * @param {Document} relativeTo The document the relative links are resolved from
+   * @returns {Promise<string>}
+   */
+  async _enrich(text, relativeTo = this.document) {
+    return foundry.applications.ux.TextEditor.implementation.enrichHTML(text ?? "", { relativeTo, secrets: this.document.isOwner });
   }
 
   /* -------------------------------------------------- */
