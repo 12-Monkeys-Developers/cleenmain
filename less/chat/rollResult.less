@@ -62,6 +62,12 @@
         font: @chat-finaltext-font;
         color: @chat-finaltext;
         text-align: center;
+        .automatic{
+            font-weight: bold;
+            margin: 0.2em 0;
+            &.success{ color: @chat-autosuccess; }
+            &.failure{ color: @chat-autofailure; }
+        }
     }
     .endimg{
         background: @chat-end-background;

@@ -141,6 +141,8 @@
             "heroismmodifier": "One Heroism point used : +{dice}d6",
             "rollformula": "Dices rolled: ",
             "rollresult": "Result of the dice roll: ",
+            "autosuccess": "Automatic success",
+            "autofailure": "Automatic failure",
             "rollDamageFormula": "Damage roll:",
             "damageresult": "Damage result: ",
             "weapon": "Weapon ({nbDices}d6)",

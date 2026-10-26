@@ -742,7 +742,7 @@ export class Rolls {
   }
 
   /**
-   * @description Rolls dices, calculate some results as critical or fumble and returns the result.
+   * @description Rolls dices, calculates the automatic success or failure and returns the result.
    * @param {*} speaker
    * @param {*} formula
    * @param {*} targetDifficulty //TO DO : NOT USED RIGHT NOW
@@ -756,7 +756,7 @@ export class Rolls {
   /**
    * @param {*} roll The roll value is several d6
    * @param {*} targetDifficulty The difficulty to succeed //TO DO : NOT USED RIGHT NOW
-   * @return the roll result with fumble, critical, total, tolltip, dices, roll
+   * @return the roll result with autoFailure, autoSuccess, total, tooltip, dices, roll
    */
   static async getResult(actor, roll, targetDifficulty) {
     let rollbiotech;
@@ -774,11 +774,9 @@ export class Rolls {
         }
       }
     }
-    /*
-        const fail = roll === 100 || (roll > (level * 10) && roll !== 1);
-    */
-    const critical = Rolls._isTriple(roll, 1);
-    const fumble = Rolls._isTriple(roll, 6);
+    // Rules, sheet 2 : the action automatically fails if all the dices show 1, automatically succeeds if three dices show 6
+    const autoFailure = Rolls._isTriple(roll, 1);
+    const autoSuccess = Rolls._isTriple(roll, 6);
     let toolTip = new Handlebars.SafeString(await roll.getTooltip());
 
     let dices = [];
@@ -787,9 +785,8 @@ export class Rolls {
       dices.push(...dice.results);
     }
     return {
-      /*success: !fail,*/
-      fumble: fumble,
-      critical: critical,
+      autoFailure: autoFailure,
+      autoSuccess: autoSuccess,
       rollbiotech: rollbiotech,
       total: roll._total,
       tooltip: toolTip,
@@ -799,14 +796,15 @@ export class Rolls {
   }
 
   /**
-   * @description Same value for the 3 first dices of the roll
+   * @description Same value for the 3 base dices of the test : the red and the 2 white ones
+   * The heroism (bronze), boon (green) and biotech dices are not taken into account
    * @param {*} roll
    * @param {*} value
-   * @returns true if the 3 dices have the same value
+   * @returns true if the 3 base dices have the same value
    */
   static _isTriple(roll, value) {
-    if (roll.dice[0].results[0] == value && roll.dice[0].results[1] == value && roll.dice[0].results[2] == value) return true;
-    return false;
+    const faces = roll.dice.filter((d) => ["red", "white"].includes(d.flavor)).flatMap((d) => d.results.filter((r) => r.active).map((r) => r.result));
+    return faces.length === 3 && faces.every((f) => f === value);
   }
 
   /**
@@ -873,6 +871,16 @@ export class Rolls {
   }
 
   /**
+   * @description The dice result at a position, in the order of the dices of the roll (that of the reroll buttons)
+   * @param {Roll} roll
+   * @param {int} position Starts at 0
+   * @returns {{term: DiceTerm, result: Object}|undefined}
+   */
+  static _rerolledResult(roll, position) {
+    return roll.dice.flatMap((term) => term.results.map((result) => ({ term, result })))[position];
+  }
+
+  /**
    * @description Handles the reroll button in the chat message
    * @param {*} event
    * @param {*} message
@@ -904,28 +912,6 @@ export class Rolls {
     const btn = $(event.currentTarget);
     const dice = btn.data("diceNb");
 
-    // Roll 1d6
-    let diceColor;
-    // Red dice
-    if (dice == 0) {
-      diceColor = "red";
-    }
-    // White dices
-    else if (dice == 1 || dice == 2) {
-      diceColor = "white";
-    }
-    // Bronze dice
-    else if (dice == 3) {
-      diceColor = "bronze";
-    }
-    const newDice = await new Roll("1d6[" + diceColor + "]", {}).roll();
-
-    // display the roll in Dice So Nice if the module is active
-    if (game.modules.get("dice-so-nice")?.active) {
-      let synchro = actor.type === "player" || !game.user.isGM;
-      game.dice3d.showForRoll(newDice, game.user, synchro);
-    }
-
     // Take the existing roll
     let roll = newMessage.rolls[0];
 
@@ -934,32 +920,27 @@ export class Rolls {
     // Get the chat data stored in the message's flag
     let chatData = newMessage.getFlag("world", "reRoll");
 
+    // The rerolled dice, found by its position among the dices of the first roll
+    const rerolled = Rolls._rerolledResult(roll.terms[0].rolls?.[0] ?? roll, dice);
+    if (!rerolled) return;
+
+    // Roll 1d6 of the same color
+    const newDice = await new Roll("1d6[" + (rerolled.term.flavor ?? "white") + "]", {}).roll();
+
+    // display the roll in Dice So Nice if the module is active
+    if (game.modules.get("dice-so-nice")?.active) {
+      let synchro = actor.type === "player" || !game.user.isGM;
+      game.dice3d.showForRoll(newDice, game.user, synchro);
+    }
+
     // Pas de bonus de dés particuliers : juste éventuellement l'héroïsme
     if (roll.terms[0].rolls.length == 1) {
       // Replace in the roll : the dice rerolled and the new total
       let newTotal = roll._total;
 
-      // Attack or skill Roll
-      if (chatData.attackRoll || chatData.skillRoll) {
-        // Red dice
-        if (dice == 0) {
-          newTotal = newTotal - roll.dice[0].results[0].result + newDice.total;
-          roll.dice[0].results[0].result = newDice.total;
-        }
-        // White dices
-        else if (dice == 1 || dice == 2) {
-          newTotal = newTotal - roll.dice[1].results[dice - 1].result + newDice.total;
-          roll.dice[1].results[dice - 1].result = newDice.total;
-        }
-        // Bronze dice
-        else if (dice == 3) {
-          newTotal = newTotal - roll.dice[2].results[0].result + newDice.total;
-          roll.dice[2].results[0].result = newDice.total;
-        }
-      } else if (chatData.damageRoll) {
-        newTotal = newTotal - roll.dice[0].results[dice].result + newDice.total;
-        roll.dice[0].results[dice].result = newDice.total;
-      }
+      // Attack, skill or damage Roll
+      newTotal = newTotal - rerolled.result.result + newDice.total;
+      rerolled.result.result = newDice.total;
 
       roll._total = newTotal;
       chatData.rolls[0] = roll;
@@ -1005,19 +986,7 @@ export class Rolls {
     else {
       // Replace in the roll : the dice rerolled and the new total
       let mainRoll = roll.terms[0].rolls[0]; // roll =  newMessage.rolls[0]; et mainRoll =  newMessage.rolls[0].terms[0].rolls[0]
-
-      // Red dice
-      if (dice == 0) {
-        mainRoll.dice[0].results[0].result = newDice.total;
-      }
-      // White dices
-      else if (dice == 1 || dice == 2) {
-        mainRoll.dice[1].results[dice - 1].result = newDice.total;
-      }
-      // Bronze dice
-      else if (dice == 3) {
-        mainRoll.dice[2].results[0].result = newDice.total;
-      }
+      rerolled.result.result = newDice.total;
 
       // The attack total follows the rerolled dice
       mainRoll._total = mainRoll._evaluateTotal();

@@ -135,6 +135,8 @@
             "heroismmodifier": "Point d'Héroïsme utilisé : +{dice}d6",
             "rollformula": "Dés lancés :",
             "rollresult": "Résultat du jet : ",
+            "autosuccess": "Réussite automatique",
+            "autofailure": "Échec automatique",
             "rollDamageFormula": "Formule des dégâts : ",
             "damageresult": "Résultat des dégâts : ",
             "weapon": "Arme ({nbDices}d6)",

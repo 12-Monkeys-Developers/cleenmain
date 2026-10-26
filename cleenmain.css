@@ -974,6 +974,16 @@
   color: black;
   text-align: center;
 }
+.chatroll .finalText .automatic {
+  font-weight: bold;
+  margin: 0.2em 0;
+}
+.chatroll .finalText .automatic.success {
+  color: #14641e;
+}
+.chatroll .finalText .automatic.failure {
+  color: #961414;
+}
 .chatroll .endimg {
   background: top / 50% repeat url('../../../ui/parchment-white.jpg');
   height: 0px;
