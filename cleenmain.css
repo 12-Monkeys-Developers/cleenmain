@@ -293,11 +293,6 @@
 .cleenmain.sheet.npc .window-content .npc-main .npcstat-block .npcstat-block-left .name-line input {
   height: 2em;
 }
-.cleenmain.sheet.npc .window-content .npc-main .npcstat-block .npcstat-block-left .name-line .sheet-change-lock {
-  margin-left: auto;
-  padding-left: 1em;
-  color: #705a10;
-}
 .cleenmain.sheet.npc .window-content .npc-main .npcstat-block .npcstat-block-left .activity-line {
   margin: 0 0.5em 1em 1em;
 }
@@ -446,11 +441,6 @@
 }
 .cleenmain.sheet.vehicle .window-content .vehicle-main .vehiclestat-block .vehiclestat-block-left .name-line input {
   height: 2em;
-}
-.cleenmain.sheet.vehicle .window-content .vehicle-main .vehiclestat-block .vehiclestat-block-left .name-line .sheet-change-lock {
-  margin-left: auto;
-  padding-left: 1em;
-  color: #705a10;
 }
 .cleenmain.sheet.vehicle .window-content .vehicle-main .vehiclestat-block .vehiclestat-block-left .line {
   margin: 0.5em;
@@ -1050,4 +1040,43 @@
 }
 .systemguide kbd {
   white-space: nowrap;
+}
+.cleenmain .window-header .mode-slider {
+  --toggle-switch-height: 20px;
+  --toggle-switch-width: 36px;
+  --toggle-switch-padding: 3px;
+  --toggle-switch-thumb-size: calc(var(--toggle-switch-height) - var(--toggle-switch-padding) * 2);
+  appearance: none;
+  flex: none;
+  position: relative;
+  width: var(--toggle-switch-width);
+  height: var(--toggle-switch-height);
+  margin: 0 4px 0 0;
+  padding: 0;
+  border: none;
+  border-radius: calc((var(--toggle-switch-height) * 2) / 3);
+  background: #6b6b6b;
+  box-shadow: 0 0 8px rgba(0, 0, 0, 0.45);
+  cursor: var(--cursor-pointer);
+}
+.cleenmain .window-header .mode-slider::before {
+  content: "";
+  position: absolute;
+  top: var(--toggle-switch-padding);
+  left: var(--toggle-switch-padding);
+  width: var(--toggle-switch-thumb-size);
+  height: var(--toggle-switch-thumb-size);
+  border-radius: 100%;
+  background: white;
+  box-shadow: 0 0 8px rgba(0, 0, 0, 0.45);
+  transition: left 250ms ease;
+}
+.cleenmain .window-header .mode-slider:checked {
+  background: #3ba55d;
+}
+.cleenmain .window-header .mode-slider:checked::before {
+  left: calc(100% - var(--toggle-switch-thumb-size) - var(--toggle-switch-padding));
+}
+.cleenmain .window-header .mode-slider:focus-visible {
+  outline: 2px solid var(--color-border-highlight, #ff6400);
 }

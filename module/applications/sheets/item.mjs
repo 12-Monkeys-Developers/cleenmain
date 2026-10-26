@@ -1,14 +1,12 @@
 const { api, sheets } = foundry.applications
 import { CLEENMAIN } from "../../common/config.js"
+import renderLockToggle from "./lock-toggle.mjs"
 
 export default class CemItemSheet extends api.HandlebarsApplicationMixin(sheets.ItemSheetV2) {
   //gerer le dragdrop?
   //anciennement   dragDrop: [{ dragSelector: ".item-list .item", dropSelector: null }]
   static DEFAULT_OPTIONS = {
     classes: ["cleenmain", "cleenmain-scrollable", "item", "sheet", "app", "window-app"],
-    actions: {
-      toggleLockMode: this._toggleLockMode,
-    },
     form: {
       submitOnChange: true,
     },
@@ -52,17 +50,9 @@ export default class CemItemSheet extends api.HandlebarsApplicationMixin(sheets.
   /*   Actions                                          */
   /* -------------------------------------------------- */
 
-  /**
-   * Toggle Lock vs. Unlock sheet
-   *
-   * @this ItemSheet
-   * @param {PointerEvent} event   The originating click event
-   * @param {HTMLElement} target   The capturing HTML element which defined a [data-action]
-   */
-  static async _toggleLockMode(event, target) {
-    let flagData = await this.item.getFlag(game.system.id, "SheetUnlocked")
-    if (flagData) await this.item.unsetFlag(game.system.id, "SheetUnlocked")
-    else await this.item.setFlag(game.system.id, "SheetUnlocked", "SheetUnlocked")
-    this.render()
+  /** @inheritDoc */
+  async _onRender(context, options) {
+    await super._onRender(context, options)
+    renderLockToggle(this)
   }
 }

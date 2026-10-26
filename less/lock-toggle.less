@@ -1,0 +1,46 @@
+// Interrupteur de verrouillage des fiches, dans la barre de titre (même rendu que dans CO2)
+// Le rail éteint est gris : la barre de titre des fiches est noire
+.cleenmain .window-header .mode-slider {
+  --toggle-switch-height: 20px;
+  --toggle-switch-width: 36px;
+  --toggle-switch-padding: 3px;
+  --toggle-switch-thumb-size: calc(var(--toggle-switch-height) - var(--toggle-switch-padding) * 2);
+
+  appearance: none;
+  flex: none;
+  position: relative;
+  width: var(--toggle-switch-width);
+  height: var(--toggle-switch-height);
+  margin: 0 4px 0 0;
+  padding: 0;
+  border: none;
+  border-radius: calc((var(--toggle-switch-height) * 2) / 3);
+  background: #6b6b6b;
+  box-shadow: 0 0 8px rgb(0 0 0 / 45%);
+  cursor: var(--cursor-pointer);
+
+  &::before {
+    content: "";
+    position: absolute;
+    top: var(--toggle-switch-padding);
+    left: var(--toggle-switch-padding);
+    width: var(--toggle-switch-thumb-size);
+    height: var(--toggle-switch-thumb-size);
+    border-radius: 100%;
+    background: white;
+    box-shadow: 0 0 8px rgb(0 0 0 / 45%);
+    transition: left 250ms ease;
+  }
+
+  &:checked {
+    background: #3ba55d;
+
+    &::before {
+      left: calc(100% - var(--toggle-switch-thumb-size) - var(--toggle-switch-padding));
+    }
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--color-border-highlight, #ff6400);
+  }
+}

@@ -9,8 +9,6 @@ export default async function preloadTemplates() {
     "systems/cleenmain/templates/chat/roll-result.hbs",
 
     "systems/cleenmain/templates/dice/damage-tooltip.html",
-
-    `systems/cleenmain/templates/sheets/parts/unlock-icon.hbs`,
     "systems/cleenmain/templates/sheets/npc.hbs",
     "systems/cleenmain/templates/sheets/player.hbs",
     "systems/cleenmain/templates/sheets/partials/bio.hbs",

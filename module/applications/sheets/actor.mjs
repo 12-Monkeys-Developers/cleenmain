@@ -1,12 +1,12 @@
 import { ROLL_TYPE } from "../../common/constants.js"
 import { CLEENMAIN } from "../../common/config.js"
+import renderLockToggle from "./lock-toggle.mjs"
 const { api, sheets } = foundry.applications
 
 export default class CemActorSheet extends api.HandlebarsApplicationMixin(sheets.ActorSheetV2) {
   static DEFAULT_OPTIONS = {
     classes: ["cleenmain", "cleenmain-scrollable", "actor", "sheet", "app", "window-app"],
     actions: {
-      toggleLockMode: this._toggleLockMode,
       itemCreate: this._onItemCreate,
       itemEdit: this._onItemEdit,
       itemDelete: this._onEmbeddedItemDelete,
@@ -92,21 +92,6 @@ export default class CemActorSheet extends api.HandlebarsApplicationMixin(sheets
   /* -------------------------------------------------- */
   /*   Actions                                          */
   /* -------------------------------------------------- */
-
-  /**
-   * Toggle Lock vs. Unlock sheet
-   *
-   * @this ActorSheet
-   * @param {PointerEvent} event   The originating click event
-   * @param {HTMLElement} target   The capturing HTML element which defined a [data-action]
-   */
-  static async _toggleLockMode(event, target) {
-    let flagData = await this.actor.getFlag(game.system.id, "SheetUnlocked")
-    if (flagData) {
-      await this.actor.unsetFlag(game.system.id, "SheetUnlocked")
-    } else await this.actor.setFlag(game.system.id, "SheetUnlocked", "SheetUnlocked")
-    this.render()
-  }
 
   /**
    *
@@ -227,6 +212,7 @@ export default class CemActorSheet extends api.HandlebarsApplicationMixin(sheets
    */
   async _onRender(context, options) {
     await super._onRender(context, options)
+    renderLockToggle(this)
     // Inputs with on class `skillEdit`
     const skill = this.element.querySelectorAll(".skillEdit")
     for (const input of skill) {
