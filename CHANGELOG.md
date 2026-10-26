@@ -1,3 +1,16 @@
+# Version 4.0.0
+## Fonctionnalités
+- Réussite et échec automatiques : la carte du jet signale quand les trois dés du test (rouge et blancs) indiquent 6 ou 1, sans compter les dés d'héroïsme, d'atout ou de biotech
+- Guide du système : paragraphe sur la réussite et l'échec automatiques
+
+## Corrections
+- Relance depuis le chat : le dé relancé est bien celui choisi, dans sa couleur, et le résultat du jet est mis à jour
+- Relance des dégâts : les PNJ conservent leur bonus de dégâts et leur Attaque mortelle, le bonus mal en point et les armes explosives sont pris en compte ; les dés explosifs sont relancés si le nombre de 6 change
+- PNJ boss mal en point : les jets Mental et Physique fonctionnent à nouveau
+- Nouveau PJ : jeton lié, vision activée et disposition neutre ; compétences de base créées en même temps que le personnage, sans doublon
+- Armes : une nouvelle arme est de mêlée par défaut, et les armes sans type valide sont considérées de mêlée
+- Atouts à usages multiples : les cases d'usage s'affichent sans provoquer d'erreur chez les joueurs qui ne possèdent pas le personnage
+
 # Version 3.2.0
 - Compatibilité Foundry V14
 
