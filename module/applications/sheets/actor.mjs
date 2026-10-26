@@ -213,8 +213,8 @@ export default class CemActorSheet extends api.HandlebarsApplicationMixin(sheets
   async _onRender(context, options) {
     await super._onRender(context, options)
     renderLockToggle(this)
-    // Inputs with on class `skillEdit`
-    const skill = this.element.querySelectorAll(".skillEdit")
+    // Fields of an embedded item edited from the actor sheet (skills, 6+ of a weapon) : the item is updated, not the actor
+    const skill = this.element.querySelectorAll(".skillEdit, .itemFieldEdit")
     for (const input of skill) {
       // keep in mind that if your callback is a named function instead of an arrow function expression
       // you'll need to use `bind(this)` to maintain context

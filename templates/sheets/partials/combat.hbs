@@ -131,8 +131,8 @@
                         <th>{{getWeaponSkill @root.actor item}}<a data-action="weaponAttackRoll" data-item-id="{{_id}}"><i class="fas fa-dice"></i></a></th>
                         <th>{{getWeaponDamage @root.actor item}}<a data-action="weaponDamageRoll" data-item-id="{{_id}}"><i class="fas fa-dice"></i></a></th>
                         <th>
-                            {{#if unlocked}}
-                                <input class="checkbox" name="item.system.sixPlus" type="checkbox" {{checked item.system.sixPlus}}>
+                            {{#if ../unlocked}}
+                                <input class="itemFieldEdit checkbox" data-field="system.sixPlus" type="checkbox" {{checked item.system.sixPlus}}>
                             {{else}}
                                 <i class="{{getCheckboxIcon  item.system.sixPlus}}"></i>
                             {{/if}}
