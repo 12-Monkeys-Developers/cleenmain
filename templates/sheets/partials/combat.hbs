@@ -52,7 +52,7 @@
                         <th>{{name}}</th>
                         <th>{{localize (concat "CLEENMAIN.armor.category." item.system.category)}}</th>
                         <th>{{item.system.protection}}</th>
-                        <th>{{getArmorMalus @root.actor item}}</th> 
+                        <th>{{lookup @root.armorMalus item.id}}</th> 
                         <th>{{item.system.special}}</th>
                         {{#if ../unlocked}}
                             <th>
@@ -127,9 +127,9 @@
                     <tr class="combat-table item draggable" data-item-id="{{item._id}}">
                         <th>{{name}}</th>
                         <th>{{localize (concat "CLEENMAIN.weapon.category." item.system.category)}}</th>
-                        <th class="droppable" {{#if (checkNoWeaponSkill @root.actor item)}}data-tooltip="{{localize "CLEENMAIN.tooltip.noskill"}}"{{/if}}>{{getWeaponSkillName @root.actor item}}</th>
-                        <th>{{getWeaponSkill @root.actor item}}<a data-action="weaponAttackRoll" data-item-id="{{_id}}"><i class="fas fa-dice"></i></a></th>
-                        <th>{{getWeaponDamage @root.actor item}}<a data-action="weaponDamageRoll" data-item-id="{{_id}}"><i class="fas fa-dice"></i></a></th>
+                        <th class="droppable" {{#unless item.system.skillId}}data-tooltip="{{localize "CLEENMAIN.tooltip.noskill"}}"{{/unless}}>{{lookup @root.weaponSkillNames item.id}}</th>
+                        <th>{{lookup @root.weaponSkills item.id}}<a data-action="weaponAttackRoll" data-item-id="{{_id}}"><i class="fas fa-dice"></i></a></th>
+                        <th>{{lookup @root.weaponDamages item.id}}<a data-action="weaponDamageRoll" data-item-id="{{_id}}"><i class="fas fa-dice"></i></a></th>
                         <th>
                             {{#if ../unlocked}}
                                 <input class="itemFieldEdit checkbox" data-field="system.sixPlus" type="checkbox" {{checked item.system.sixPlus}}>

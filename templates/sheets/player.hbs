@@ -32,7 +32,7 @@
             {{#each skills as |skill type|}}
             <div class="skill-line item" data-item-id="{{_id}}">
                 <div class="skill-name" data-tooltip="{{skill.system.description}}">{{skill.name}}</div>
-                <div class="skill-value">{{getSkillValue @root.actor skill}}</div>
+                <div class="skill-value">{{lookup @root.skillValues skill.id}}</div>
                 {{#unless ../xprules}}<div><i class="{{ifThen skill.system.developed 'fas' 'far'}} fa-square cem-checkbox"></i></div>{{/unless}}
                 <a class="skill-roll" data-action="skillRoll" data-item-id="{{_id}}"><i class="fas fa-dice"></i></a>
             </div>

@@ -39,6 +39,19 @@ export default class CemPlayerSheet extends CemActorSheet {
     context.healthMax = this.actor.healthMax()
     context.rangedBonus = this.actor.rangedBonus()
     context.meleeBonus = this.actor.meleeBonus()
+    // Values of the weapons and armors, by item id
+    context.weaponSkillNames = {}
+    context.weaponSkills = {}
+    context.weaponDamages = {}
+    for (let weapon of context.weapons) {
+      context.weaponSkillNames[weapon.id] = weapon.weaponSkillName(this.actor)
+      context.weaponSkills[weapon.id] = weapon.weaponSkillValue(this.actor)
+      context.weaponDamages[weapon.id] = weapon.weaponDamage(this.actor)
+    }
+    context.armorMalus = {}
+    for (let armor of context.armors) {
+      context.armorMalus[armor.id] = armor.getArmorMalus(this.actor)
+    }
     context.tabs = this._getTabs(["combat", "boons", "equipment", "bio", "notes"])
     //biotech for wwk module
     context.useBiotech = game.settings.get("cleenmain", "pointsbiotech")

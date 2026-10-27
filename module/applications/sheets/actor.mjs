@@ -70,6 +70,11 @@ export default class CemActorSheet extends api.HandlebarsApplicationMixin(sheets
       .sort(function (a, b) {
         return a.name.localeCompare(b.name)
       })
+    // Values of the skills, by item id
+    context.skillValues = {}
+    for (let skill of context.skills) {
+      context.skillValues[skill.id] = this.actor.getSkillValue(skill)
+    }
 
     context.isPlayer = this.actor.isPlayer()
     context.isNpc = this.actor.isNpc()

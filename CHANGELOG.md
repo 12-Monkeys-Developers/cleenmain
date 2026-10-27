@@ -31,7 +31,7 @@
 - Fiche de PJ déverrouillée : la case 6+ d'une arme se coche de nouveau depuis l'onglet Combat
 - Fiches : les cases ont la même taille en mode Lecture et en mode Écriture
 - Fiches d'acteur et d'objet : plus de roue crantée inutile dans la barre de titre
-- Nettoyage : suppression du code mort (fiche inutilisée, ancienne fenêtre de jet, champ malus des armures, helpers inutilisés…)
+- Nettoyage : suppression du code mort (fiche inutilisée, ancienne fenêtre de jet, champ malus des armures, helpers Handlebars inutilisés ou remplacés par ceux de Foundry…)
 
 # Version 3.2.0
 - Compatibilité Foundry V14

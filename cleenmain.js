@@ -2,7 +2,6 @@ import { CLEENMAIN } from "./module/common/config.js"
 import { LOG_HEAD, DEV_MODE } from "./module/common/constants.js"
 
 import preloadTemplates from "./module/common/templates.js"
-import registerHandlebarsHelpers from "./module/common/helpers.js"
 import registerSystemSettings from "./module/common/settings.js"
 import registerHooks from "./module/common/hooks.js"
 import { useWeapon } from "./module/common/macros.js"
@@ -61,9 +60,6 @@ Hooks.once("init", function () {
   }
   // Preload Handlebars Templates
   preloadTemplates()
-
-  // Register Handlebars Helpers
-  registerHandlebarsHelpers()
 
   // Register System Settings
   registerSystemSettings()

@@ -39,6 +39,11 @@ export default class CemNpcSheet extends CemActorSheet {
     context.isSupport = this.actor.isSupport()
     context.eliteRuleset = game.settings.get("cleenmain", "advancedRules")
     context.eliteRulesetModif = context.eliteRuleset && context.unlocked
+    // Values of the weapons, by item id
+    context.weaponSkills = {}
+    for (let weapon of context.weapons) {
+      context.weaponSkills[weapon.id] = weapon.weaponSkillValue(this.actor)
+    }
     context.equipmenthtml = await this._enrich(this.actor.system.equipment)
     context.tactichtml = await this._enrich(this.actor.system.tactic)
     context.traitshtml = await this._enrich(this.actor.system.traits)
