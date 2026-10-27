@@ -229,6 +229,23 @@
 .cleenmain.sheet.npc .window-content > [data-application-part] {
   flex: none;
 }
+.cleenmain.sheet.npc .window-content .boons-tab h1 {
+  margin: 0.5em;
+  font: 1.2rem "Signika";
+  color: black;
+  text-transform: none;
+  border: none;
+}
+.cleenmain.sheet.npc .window-content .boons-tab h1 br {
+  display: none;
+}
+.cleenmain.sheet.npc .window-content .boons-tab h1 .line-label {
+  font-weight: bold;
+}
+.cleenmain.sheet.npc .window-content .boons-tab h1 .item-create {
+  padding-left: 0.5em;
+  color: #705a10;
+}
 .cleenmain.sheet.npc .window-content h2 {
   font: 1rem "Signika";
   color: black;

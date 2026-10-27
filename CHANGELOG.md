@@ -31,7 +31,7 @@
 - Fiche de PJ déverrouillée : la case 6+ d'une arme se coche de nouveau depuis l'onglet Combat
 - Fiches : les cases ont la même taille en mode Lecture et en mode Écriture
 - Fiches d'acteur et d'objet : plus de roue crantée inutile dans la barre de titre
-- Fiche de PNJ : plus d'espace vide entre les atouts et la biographie, et en mode Écriture les éditeurs ne masquent plus les titres Description, Équipement, Tactique et Traits ; « Défense : » reste sur une ligne et « Nouvelle compétence » a la présentation de « Nouvelle arme »
+- Fiche de PNJ : plus d'espace vide entre les atouts et la biographie, et en mode Écriture les éditeurs ne masquent plus les titres Description, Équipement, Tactique et Traits ; « Défense : » reste sur une ligne et « Nouvelle compétence » et « Nouvel atout » ont la présentation de « Nouvelle arme »
 - Fiches de PJ et de PNJ : les textes de la biographie s'affichent en lecture et s'éditent par le bouton crayon de l'éditeur
 - Nettoyage : suppression du code mort (fiche inutilisée, ancienne fenêtre de jet, champ malus des armures, helpers Handlebars inutilisés ou remplacés par ceux de Foundry…)
 

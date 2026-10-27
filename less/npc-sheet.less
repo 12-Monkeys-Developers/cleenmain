@@ -4,6 +4,24 @@
     > [data-application-part] {
       flex: none;
     }
+    // "New boon" line : same look as the "new weapon" and "new skill" lines (the h1 of the partial stays for the player sheet)
+    .boons-tab h1 {
+      margin: 0.5em;
+      font: @npc-combat-line-font;
+      color: @npc-combat-line-font-color;
+      text-transform: none;
+      border: none;
+      br {
+        display: none;
+      }
+      .line-label {
+        font-weight: bold;
+      }
+      .item-create {
+        padding-left: 0.5em;
+        color: @icon-color;
+      }
+    }
     h2 {
       font: @h2-font;
       color: @title-color;
