@@ -114,7 +114,7 @@
         {{#if unlocked}}
         <div class="description-block">
           <div class="description-title">{{localize "CLEENMAIN.label.description"}}</div>
-          {{formInput systemFields.description enriched=descriptionhtml value=system.description}}
+          {{formInput systemFields.description enriched=descriptionhtml value=system.description toggled=true}}
         </div>
         {{else}} {{#if actorSystem.description}}
         <div class="description-block">

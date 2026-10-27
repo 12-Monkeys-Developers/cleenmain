@@ -567,6 +567,12 @@
   font-size: 2rem;
   text-align: center;
 }
+.cleenmain.sheet.item .window-content .item-content {
+  font: 0.7rem "Merriweather";
+}
+.cleenmain.sheet.item .window-content .item-content .field-name {
+  font: 1.1rem "Modesto condensed";
+}
 .cleenmain-scrollable {
   padding-right: initial;
   scrollbar-gutter: auto;
