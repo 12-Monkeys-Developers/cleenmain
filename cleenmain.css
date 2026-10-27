@@ -448,6 +448,7 @@
 .cleenmain.sheet.vehicle .window-content input {
   background-color: #f5fdfb;
   box-shadow: inset 0 0 3px black;
+  text-align: center;
 }
 .cleenmain.sheet.vehicle .window-content input:focus {
   background-color: #c3d4d0;
@@ -468,7 +469,7 @@
 .cleenmain.sheet.vehicle .window-content .vehicle-main .vehiclestat-block .vehiclestat-block-left {
   display: flex;
   flex-direction: column;
-  flex-basis: 70%;
+  flex: 1;
 }
 .cleenmain.sheet.vehicle .window-content .vehicle-main .vehiclestat-block .vehiclestat-block-left .name-line {
   margin: 0.5em;
@@ -506,7 +507,7 @@
   width: 40px;
 }
 .cleenmain.sheet.vehicle .window-content .vehicle-main .vehiclestat-block .vehiclestat-block-left .line input[type="text"] {
-  width: 5em;
+  width: 3.75em;
 }
 .cleenmain.sheet.vehicle .window-content .vehicle-main .vehiclestat-block .vehiclestat-block-left .vehiclehealth-line {
   display: flex;
@@ -547,8 +548,15 @@
   min-height: 20em;
 }
 .cleenmain.sheet.vehicle .window-content .description-block {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
   font: 0.7rem "Merriweather";
   padding: 0.5em;
+}
+.cleenmain.sheet.vehicle .window-content .description-block prose-mirror.editor {
+  flex: 1;
+  height: auto;
 }
 .cleenmain.sheet.vehicle .window-content .description-title {
   font: 1rem "Signika";
