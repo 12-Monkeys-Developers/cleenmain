@@ -86,7 +86,9 @@
               height: auto;
             }
           }
-          .weapons {
+          // Also the "new skill" line of the skills
+          .weapons,
+          .skills {
             .weapon-line {
               display: flex;
               flex-direction: row;
@@ -94,6 +96,9 @@
               font: @npc-combat-line-font;
               color: @npc-combat-line-font-color;
               .line-label {
+                flex: none;
+                white-space: nowrap;
+                margin-right: 0.3em;
                 font-weight: bold;
               }
               .weapon-el {

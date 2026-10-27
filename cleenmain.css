@@ -311,20 +311,27 @@
   width: 12em;
   height: auto;
 }
-.cleenmain.sheet.npc .window-content .npc-main .npcstat-block .npcstat-block-left .weapons .weapon-line {
+.cleenmain.sheet.npc .window-content .npc-main .npcstat-block .npcstat-block-left .weapons .weapon-line,
+.cleenmain.sheet.npc .window-content .npc-main .npcstat-block .npcstat-block-left .skills .weapon-line {
   display: flex;
   flex-direction: row;
   margin: 0.5em 0.5em;
   font: 1.2rem "Signika";
   color: black;
 }
-.cleenmain.sheet.npc .window-content .npc-main .npcstat-block .npcstat-block-left .weapons .weapon-line .line-label {
+.cleenmain.sheet.npc .window-content .npc-main .npcstat-block .npcstat-block-left .weapons .weapon-line .line-label,
+.cleenmain.sheet.npc .window-content .npc-main .npcstat-block .npcstat-block-left .skills .weapon-line .line-label {
+  flex: none;
+  white-space: nowrap;
+  margin-right: 0.3em;
   font-weight: bold;
 }
-.cleenmain.sheet.npc .window-content .npc-main .npcstat-block .npcstat-block-left .weapons .weapon-line .weapon-el {
+.cleenmain.sheet.npc .window-content .npc-main .npcstat-block .npcstat-block-left .weapons .weapon-line .weapon-el,
+.cleenmain.sheet.npc .window-content .npc-main .npcstat-block .npcstat-block-left .skills .weapon-line .weapon-el {
   margin: 0 0 0 1rem;
 }
-.cleenmain.sheet.npc .window-content .npc-main .npcstat-block .npcstat-block-left .weapons .weapon-line .item-create {
+.cleenmain.sheet.npc .window-content .npc-main .npcstat-block .npcstat-block-left .weapons .weapon-line .item-create,
+.cleenmain.sheet.npc .window-content .npc-main .npcstat-block .npcstat-block-left .skills .weapon-line .item-create {
   padding-left: 0.5em;
   color: #705a10;
 }
