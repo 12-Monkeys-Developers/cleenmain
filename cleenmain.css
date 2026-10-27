@@ -718,6 +718,17 @@
 .tab-bio .editor .tox.tox-tinymce {
   min-height: 20em;
 }
+.cleenmain.sheet .window-content .tab-bio prose-mirror.editor {
+  height: auto;
+  min-height: 10em;
+}
+.cleenmain.sheet .window-content .tab-bio prose-mirror.editor .editor-container {
+  flex: none;
+}
+.cleenmain.sheet .window-content .tab-bio prose-mirror.editor .editor-content {
+  position: unset;
+  min-height: 10em;
+}
 .cleenmain.sheet.player .main .central .combat-tab {
   margin: 1em 0 0.5em 0;
   display: flex;
