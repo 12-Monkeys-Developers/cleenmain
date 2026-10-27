@@ -79,7 +79,7 @@
                         {{/if}}
                         <div class="weapon-el"></div>
                         <input class="input-long" data-tooltip="{{localize 'CLEENMAIN.armor.add'}}" id="defence"
-                            name="system.defence.name" type="text" value="{{actorSystem.defence.name}}" />
+                            name="system.defence.name" type="text" value="{{actorSystem.defence.name}}" placeholder="{{localize 'CLEENMAIN.armor.none'}}" />
                         <div class="weapon-el">(</div>
                         <input class="input-short" data-tooltip="{{localize 'CLEENMAIN.armor.protection'}}" id="defence"
                             name="system.defence.protection" type="number" value="{{actorSystem.defence.protection}}" />
@@ -92,7 +92,7 @@
                         <a data-action="npcdefenceRoll"data-type="npcdefence" data-attribute="defence">
                             <i class="fas fa-dice"></i>
                         </a>
-                        <div class="weapon-el">{{actorSystem.defence.name}}</div>
+                        <div class="weapon-el">{{#if actorSystem.defence.name}}{{actorSystem.defence.name}}{{else}}{{localize "CLEENMAIN.armor.none"}}{{/if}}</div>
                         <div class="weapon-el">( {{actorSystem.defence.protection}} {{actorSystem.defence.special}} )
                         </div>
                         {{/if}}

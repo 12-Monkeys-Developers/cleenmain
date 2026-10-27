@@ -89,6 +89,7 @@
             },
             "add": "Nouvelle armure",
             "malus": "Malus",
+            "none": "Sans armure",
             "protection": "Protection",
             "quality": "Qualité",
             "special": "Spécial"

@@ -39,11 +39,18 @@ export default class CemNpc extends foundry.abstract.TypeDataModel {
     schema.defence = new fields.SchemaField({
       protection: new fields.NumberField({ ...requiredInteger, initial: 0 }),
       value: new fields.NumberField({ ...requiredInteger, initial: 0 }),
-      name: new fields.StringField({ initial: "No armor" }),
+      name: new fields.StringField({ initial: "" }),
       special: new fields.StringField({ initial: "" }),
       relance: new fields.BooleanField({ initial: false }),
     })
 
     return schema
+  }
+
+  /** @override */
+  static migrateData(source) {
+    // Ancienne valeur initiale anglaise du nom de la défense : vide, la fiche affiche « Sans armure » traduit
+    if (source.defence?.name === "No armor") source.defence.name = ""
+    return super.migrateData(source)
   }
 }
