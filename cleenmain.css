@@ -1163,3 +1163,11 @@
   line-height: var(--font-size-20);
   text-align: center;
 }
+.cleenmain prose-mirror button.toggle {
+  --button-background-color: #c3d4d0;
+  --button-border-color: #456;
+  --button-text-color: #456;
+  --button-hover-background-color: #c3d4d0;
+  --button-hover-border-color: #456;
+  --button-hover-text-color: black;
+}

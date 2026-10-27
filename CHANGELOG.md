@@ -37,6 +37,7 @@
 - Fiche de PNJ : la défense sans armure s'affiche « Sans armure » au lieu de « No armor », y compris pour les PNJ existants et ceux des aventures
 - Fiche de PNJ en mode Lecture : pas d'espace sous le nom quand l'activité est vide, le niveau n'est plus modifiable, et le portrait est limité à 180 × 220 pixels
 - Fiche de véhicule : Résistance et Protection sur une ligne, les deux dégâts sur une ligne, Vitalité/Structure seule sur sa ligne, puis Attaque, Défense et Poursuite sur une ligne ; les libellés ne sont plus coupés ; le portrait est limité à 180 × 220 pixels
+- Thème sombre : le bouton crayon des zones de texte riche est de nouveau visible au survol
 - Fiches d'objet verrouillées : la description s'affiche dans la police du texte, et le titre Description est masqué quand elle est vide
 - Nettoyage : suppression du code mort (fiche inutilisée, ancienne fenêtre de jet, champ malus des armures, helpers Handlebars inutilisés ou remplacés par ceux de Foundry…)
 
