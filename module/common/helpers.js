@@ -1,8 +1,4 @@
 export default function registerHandlebarsHelpers() {
-  Handlebars.registerHelper("isSettingEnabled", function (configKey) {
-    return game.settings.get("cleenmain", configKey)
-  })
-
   Handlebars.registerHelper("getWeaponSkillName", function (actor, item) {
     const it = actor.items.get(item._id)
     return it.weaponSkillName(actor)

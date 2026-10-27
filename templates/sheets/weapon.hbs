@@ -32,7 +32,7 @@
             <tr>
                 {{#if hasNpcOwner}}
                     <th>{{localize "CLEENMAIN.weapon.skillValueNpc"}}</th>
-                    {{#if (isSettingEnabled "advancedRules")}}
+                    {{#if advancedRules}}
                     <th>{{localize "CLEENMAIN.weapon.skillValueNpcElite"}}</th>
                     {{/if}}
                 {{else}}
@@ -45,7 +45,7 @@
         </thead>
         {{#if hasNpcOwner}}
             <td><input name="system.skillValue" type="number" value="{{system.skillValue}}"/></td>
-            {{#if (isSettingEnabled "advancedRules")}}
+            {{#if advancedRules}}
             <td><input name="system.skillValueNpcElite" type="number" value="{{system.skillValueNpcElite}}"/></td>
             {{/if}}
             {{else}}

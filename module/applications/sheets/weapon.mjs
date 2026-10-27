@@ -27,4 +27,10 @@ export default class CemWeaponSheet extends CemItemSheet {
       template: `systems/cleenmain/templates/sheets/partials/item-description.hbs`,
     },
   }
+
+  async _prepareContext(options) {
+    const context = await super._prepareContext(options)
+    context.advancedRules = game.settings.get("cleenmain", "advancedRules")
+    return context
+  }
 }

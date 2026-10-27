@@ -99,6 +99,7 @@ export class Rolls {
       isPlayer: actor.isPlayer(),
       hasHeroism: actor.hasHeroismPoints(),
       hasBiotech: game.settings.get("cleenmain", "pointsbiotech"),
+      advancedRules: game.settings.get("cleenmain", "advancedRules"),
       rollFormula: rollFormulaDisplay,
       rollFormulaColor: rollFormula,
       formulaTooltip: formulaTooltip,

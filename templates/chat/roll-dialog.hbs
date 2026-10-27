@@ -79,7 +79,7 @@
           <input type="number" class="caution" name="caution" min="0" max="10" value="0" />
         </td>
       </tr>
-      {{#if (isSettingEnabled "advancedRules")}}
+      {{#if advancedRules}}
       <tr>
         <td class="tooltip bonus-label" data-tooltip="{{localize
             "CLEENMAIN.bonus.quick.description"}}">
@@ -124,7 +124,7 @@
           <input type="number" class="risk" name="risk" min="0" max="1" value="{{action.risk}}" /></td>
       </tr>
   
-      {{#if (isSettingEnabled "advancedRules")}}
+      {{#if advancedRules}}
       <tr>
         <td class="tooltip bonus-label" data-tooltip="{{localize
             "CLEENMAIN.penalty.slowness.description"}}">{{localize "CLEENMAIN.penalty.slowness.label"}}
