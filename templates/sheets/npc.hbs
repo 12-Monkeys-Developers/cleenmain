@@ -8,17 +8,17 @@
                     <div class="name-text">{{actor.name}}</div>
                     {{/if}}
                 </div>
+                {{#if unlocked}}
                 <div class="activity-line">
-                    {{#if unlocked}}
                     <input class="input-verylong" data-tooltip="{{localize 'CLEENMAIN.label.activity'}}" id="activity"
                         name="system.activity" type="text" value="{{actorSystem.activity}}" />
-                    {{else}}
-                    {{#if actorSystem.activity}}
-                    <div class="activity-text">{{actorSystem.activity}}</div>
-                    {{/if}}
-                    {{/if}}
                 </div>
-                <div class="level-line">
+                {{else if actorSystem.activity}}
+                <div class="activity-line">
+                    <div class="activity-text">{{actorSystem.activity}}</div>
+                </div>
+                {{/if}}
+                <div class="level-line{{#if locked}} locked{{/if}}">
                     <select name="system.level">
                         {{selectOptions config.npcCategory selected=actorSystem.level labelAttr="label"}}
                     </select>

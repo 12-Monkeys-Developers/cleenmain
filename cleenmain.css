@@ -328,6 +328,14 @@
   width: 12em;
   height: auto;
 }
+.cleenmain.sheet.npc .window-content .npc-main .npcstat-block .npcstat-block-left .level-line.locked select {
+  pointer-events: none;
+  appearance: none;
+  background: none;
+  box-shadow: none;
+  border: none;
+  padding-left: 0;
+}
 .cleenmain.sheet.npc .window-content .npc-main .npcstat-block .npcstat-block-left .weapons .weapon-line,
 .cleenmain.sheet.npc .window-content .npc-main .npcstat-block .npcstat-block-left .skills .weapon-line {
   display: flex;
@@ -396,9 +404,15 @@
   margin-left: 1em;
 }
 .cleenmain.sheet.npc .window-content .npc-main .npcstat-block .npcstat-block-right {
-  flex-basis: 30%;
-  width: 200px;
-  height: 200px;
+  flex: none;
+  margin-left: auto;
+}
+.cleenmain.sheet.npc .window-content .npc-main .npcstat-block .npcstat-block-right .profile-img {
+  display: block;
+  width: auto;
+  height: auto;
+  max-width: 180px;
+  max-height: 220px;
   object-fit: contain;
 }
 .cleenmain.sheet.vehicle .window-content {

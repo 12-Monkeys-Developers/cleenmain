@@ -35,6 +35,7 @@
 - Fiches : les textes riches (biographie et notes du PJ, biographie du PNJ, description du véhicule et des objets) s'affichent en lecture et s'éditent par le bouton crayon de l'éditeur ; les notes du PJ restent modifiables fiche verrouillée
 - Onglet Biographie en mode Écriture : les éditeurs s'agrandissent avec le texte, avec une hauteur minimale pour la saisie
 - Fiche de PNJ : la défense sans armure s'affiche « Sans armure » au lieu de « No armor », y compris pour les PNJ existants et ceux des aventures
+- Fiche de PNJ en mode Lecture : pas d'espace sous le nom quand l'activité est vide, le niveau n'est plus modifiable, et le portrait est limité à 180 × 220 pixels
 - Fiches d'objet verrouillées : la description s'affiche dans la police du texte, et le titre Description est masqué quand elle est vide
 - Nettoyage : suppression du code mort (fiche inutilisée, ancienne fenêtre de jet, champ malus des armures, helpers Handlebars inutilisés ou remplacés par ceux de Foundry…)
 
