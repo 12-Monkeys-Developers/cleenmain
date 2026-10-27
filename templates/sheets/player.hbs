@@ -59,7 +59,7 @@
                     {{#if unlocked}}
                     <input id="activity" name="system.activity" type="text" value="{{actorSystem.activity}}" />
                     {{else}}
-                    {{#if (isNotEmptyString actorSystem.activity)}}
+                    {{#if actorSystem.activity}}
                     <div class="activity-text">{{actorSystem.activity}}</div>
                     {{/if}}
                     {{/if}}

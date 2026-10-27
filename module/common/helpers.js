@@ -46,12 +46,6 @@ export default function registerHandlebarsHelpers() {
     return skillValue
   })
 
-  Handlebars.registerHelper("isNotEmptyString", function (value) {
-    if (value === null) return false
-    if (value === "") return false
-    return true
-  })
-
   Handlebars.registerHelper("getArmorMalus", function (actor, item) {
     const it = actor.items.get(item._id)
     return it.getArmorMalus(actor)

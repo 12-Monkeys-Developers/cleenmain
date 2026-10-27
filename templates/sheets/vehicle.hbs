@@ -16,7 +16,7 @@
           {{else}}
           <div>
             <label data-tooltip="{{localize 'CLEENMAIN.label.resistance'}}">{{localize "CLEENMAIN.label.resistance"}} : </label>
-            {{#if (isNotEmptyString actorSystem.resistance)}} {{actorSystem.resistance}} {{/if}}
+            {{actorSystem.resistance}}
           </div>
           {{/if}}
         </div>
@@ -28,7 +28,7 @@
           {{else}}
           <div>
             <label data-tooltip="{{localize 'CLEENMAIN.label.protection'}}">{{localize "CLEENMAIN.label.protection"}} : </label>
-            {{#if (isNotEmptyString actorSystem.protection)}} {{actorSystem.protection}} {{/if}}
+            {{actorSystem.protection}}
           </div>
           {{/if}}
         </div>
@@ -82,7 +82,7 @@
           {{else}}
           <div>
             <label data-tooltip="{{localize 'CLEENMAIN.label.attack'}}">{{localize "CLEENMAIN.label.attack"}} : </label>
-            {{#if (isNotEmptyString actorSystem.attack)}} {{actorSystem.attack}} {{/if}}
+            {{actorSystem.attack}}
           </div>
           {{/if}}
         </div>
@@ -94,7 +94,7 @@
           {{else}}
           <div>
             <label data-tooltip="{{localize 'CLEENMAIN.label.dodge'}}">{{localize "CLEENMAIN.label.dodge"}} : </label>
-            {{#if (isNotEmptyString actorSystem.dodge)}} {{actorSystem.dodge}} {{/if}}
+            {{actorSystem.dodge}}
           </div>
           {{/if}}
         </div>
@@ -106,7 +106,7 @@
           {{else}}
           <div>
             <label data-tooltip="{{localize 'CLEENMAIN.label.pursuit'}}">{{localize "CLEENMAIN.label.pursuit"}} : </label>
-            {{#if (isNotEmptyString actorSystem.pursuit)}} {{actorSystem.pursuit}} {{/if}}
+            {{actorSystem.pursuit}}
           </div>
           {{/if}}
         </div>
@@ -116,7 +116,7 @@
           <div class="description-title">{{localize "CLEENMAIN.label.description"}}</div>
           {{formInput systemFields.description enriched=descriptionhtml value=system.description}}
         </div>
-        {{else}} {{#if (isNotEmptyString actorSystem.description)}}
+        {{else}} {{#if actorSystem.description}}
         <div class="description-block">
           <div class="description-title">{{localize "CLEENMAIN.label.description"}}</div>
           {{{descriptionhtml}}}
