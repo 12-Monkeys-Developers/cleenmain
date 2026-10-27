@@ -36,6 +36,7 @@
 - Onglet Biographie en mode Écriture : les éditeurs s'agrandissent avec le texte, avec une hauteur minimale pour la saisie
 - Fiche de PNJ : la défense sans armure s'affiche « Sans armure » au lieu de « No armor », y compris pour les PNJ existants et ceux des aventures
 - Fiche de PNJ en mode Lecture : pas d'espace sous le nom quand l'activité est vide, le niveau n'est plus modifiable, et le portrait est limité à 180 × 220 pixels
+- Fiche de PNJ : le texte des champs de saisie est centré
 - Fiche de véhicule : Résistance et Protection sur une ligne, les deux dégâts sur une ligne, Vitalité/Structure seule sur sa ligne, puis Attaque, Défense et Poursuite sur une ligne ; les libellés ne sont plus coupés ; le portrait est limité à 180 × 220 pixels ; la description occupe toute la largeur et la hauteur restantes, les champs des dégâts sont plus étroits et le texte des champs est centré
 - Thème sombre : le bouton crayon des zones de texte riche est de nouveau visible au survol
 - Cartes de jet du tchat : le portrait reste dans le cadre arrondi du titre, et le texte du titre est centré verticalement et horizontalement

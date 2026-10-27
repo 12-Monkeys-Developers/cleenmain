@@ -274,6 +274,7 @@
   background-color: #f5fdfb;
   box-shadow: inset 0 0 3px black;
   color: #456;
+  text-align: center;
 }
 .cleenmain.sheet.npc .window-content input:focus {
   background-color: #c3d4d0;
