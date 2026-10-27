@@ -1,7 +1,7 @@
 <div class="tab-bio">
-  {{#ifn isNpc}}
+  {{#unless isNpc}}
   <p>&nbsp;</p>
-    {{/ifn}}
+    {{/unless}}
   {{#if unlocked}}
     <div class="description-block">
       <div class="bioelement-title">{{localize "CLEENMAIN.label.description"}}</div>

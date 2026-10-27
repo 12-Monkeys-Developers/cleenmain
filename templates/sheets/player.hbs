@@ -16,9 +16,9 @@
                     data-dtype="Text" data-item-id="{{_id}}" />
                 <input class="skillEdit skill-value" data-field="system.base" type="number"
                     name="skill.system.base" value="{{skill.system.base}}" data-dtype="Number" />
-                {{#ifn ../xprules}}<input data-tooltip="{{localize 'CLEENMAIN.skill.isDeveloped'}}"
+                {{#unless ../xprules}}<input data-tooltip="{{localize 'CLEENMAIN.skill.isDeveloped'}}"
                     class="skillEdit skill-dev checkbox" data-field="system.developed"
-                    name="skill.system.developed" type="checkbox" {{checked skill.system.developed}}>{{/ifn}}
+                    name="skill.system.developed" type="checkbox" {{checked skill.system.developed}}>{{/unless}}
                 <input data-tooltip="{{localize 'CLEENMAIN.skill.isPhysical'}}" class="skillEdit skill-physical checkbox"
                     data-field="system.physical" name="skill.system.physical" type="checkbox" {{checked
                     skill.system.physical}}>
@@ -33,7 +33,7 @@
             <div class="skill-line item" data-item-id="{{_id}}">
                 <div class="skill-name" data-tooltip="{{skill.system.description}}">{{skill.name}}</div>
                 <div class="skill-value">{{getSkillValue @root.actor skill}}</div>
-                {{#ifn ../xprules}}<div><i class="{{getCheckboxIcon  skill.system.developed}}"></i></div>{{/ifn}}
+                {{#unless ../xprules}}<div><i class="{{getCheckboxIcon  skill.system.developed}}"></i></div>{{/unless}}
                 <a class="skill-roll" data-action="skillRoll" data-item-id="{{_id}}"><i class="fas fa-dice"></i></a>
             </div>
             {{/each}}
@@ -104,14 +104,14 @@
                         <div class="central-text">/</div>
                         {{#if unlocked}}
                         <input data-tooltip="{{localize 'CLEENMAIN.heroism.max'}}" id="heroismmax"
-                            name="system.heroism.max" type="number" value="{{actorSystem.heroism.max}}" {{#ifn
-                            xprules}}readonly{{/ifn}} />
-                        {{#ifn xprules}}<input class="checkbox" data-field="system.heroism.developed"
+                            name="system.heroism.max" type="number" value="{{actorSystem.heroism.max}}" {{#unless
+                            xprules}}readonly{{/unless}} />
+                        {{#unless xprules}}<input class="checkbox" data-field="system.heroism.developed"
                             name="system.heroism.developed" type="checkbox" {{checked
-                            actorSystem.heroism.developed}}>{{/ifn}}
+                            actorSystem.heroism.developed}}>{{/unless}}
                         {{else}}
-                        <div class="central-text">{{actorSystem.heroism.max}}</div>{{#ifn xprules}}<i
-                            class="{{getCheckboxIcon actorSystem.heroism.developed}} central-text"></i>{{/ifn}}
+                        <div class="central-text">{{actorSystem.heroism.max}}</div>{{#unless xprules}}<i
+                            class="{{getCheckboxIcon actorSystem.heroism.developed}} central-text"></i>{{/unless}}
                         <i class="fas fa-arrow-down central-text" data-action="spendHeroism"
                             data-tooltip="{{localize 'CLEENMAIN.heroism.spend'}}"></i>
                         {{/if}}

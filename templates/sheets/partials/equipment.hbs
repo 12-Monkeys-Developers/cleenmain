@@ -16,16 +16,16 @@
                 {{/if}}
                 <div class="equipment-name">{{item.name}}</div>
                 <div class="icon-group">
-                    {{#ife item.system.state "active"}}
+                    {{#if (eq item.system.state "active")}}
                     <a data-action="itemState" data-item-id="{{_id}}" data-tooltip="{{localize 'CLEENMAIN.equipment.active'}}"><i
                             class="fas fa-hand"></i></a>
-                    {{else ife item.system.state "equipped"}}
+                    {{else if (eq item.system.state "equipped")}}
                     <a data-action="itemState" data-item-id="{{_id}}" data-tooltip="{{localize 'CLEENMAIN.equipment.equipped'}}"><i
                             class="fas fa-backpack"></i></a>
                     {{else}}
                     <a data-action="itemState" data-item-id="{{_id}}" data-tooltip="{{localize 'CLEENMAIN.equipment.other'}}"><i
                             class="fas fa-house"></i></a>
-                    {{/ife}}
+                    {{/if}}
                     <a data-action="itemEdit" data-item-id="{{item._id}}" data-type="equipment" data-tooltip="{{localize 'CLEENMAIN.sheet.edit'}}"><i
                             class="fas fa-pen"></i></a>
                     {{#if ../unlocked}}

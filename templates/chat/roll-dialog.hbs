@@ -13,7 +13,7 @@
       <input class="modifierChange" data-field="modifierChange" name="modifier" type="number" value="" />
     </div>
 
-    {{#ifn skillRoll}}
+    {{#unless skillRoll}}
     <div class="rollmodifier">
       <label>{{localize "CLEENMAIN.dialog.damageBonus"}}</label>
       <select class="damageBonus">
@@ -23,9 +23,9 @@
         <option value="3">3d6</option>
       </select>
     </div>
-    {{/ifn}}
+    {{/unless}}
 
-    {{#ifn damageRoll}}
+    {{#unless damageRoll}}
       {{#if isPlayer}}
         {{#if hasHeroism}}
         <div class="heroismmodifier">
@@ -39,14 +39,14 @@
         </div>
         {{/if}}
       {{/if}}
-    {{/ifn}}
+    {{/unless}}
   
-    {{#ifn attackRoll}}
+    {{#unless attackRoll}}
         <div class="roll rollmodifier">
           <label>{{localize "CLEENMAIN.dialog.nbReroll"}}</label>
           <input type="number" class="nbReroll" name="nbReroll" min="0" max="10" value="0" />
         </div>
-    {{/ifn}}
+    {{/unless}}
 
     {{#if attackRoll}}
     <div class="bonus">
