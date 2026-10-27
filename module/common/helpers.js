@@ -3,20 +3,6 @@ export default function registerHandlebarsHelpers() {
     return game.settings.get("cleenmain", configKey)
   })
 
-  Handlebars.registerHelper("getCategoryLabel", function (type, category) {
-    if (type === "armor") {
-      return game.i18n.localize("CLEENMAIN.armor.category." + category)
-    } else if (type === "weapon") {
-      return game.i18n.localize("CLEENMAIN.weapon.category." + category)
-    }
-  })
-
-  // Read mode checkbox : same Font Awesome square and size as the core checkboxes of the edit mode (cleenmain.css, .cem-checkbox)
-  Handlebars.registerHelper("getCheckboxIcon", function (value) {
-    if (value) return "fas fa-square cem-checkbox"
-    return "far fa-square cem-checkbox"
-  })
-
   Handlebars.registerHelper("getWeaponSkillName", function (actor, item) {
     const it = actor.items.get(item._id)
     return it.weaponSkillName(actor)

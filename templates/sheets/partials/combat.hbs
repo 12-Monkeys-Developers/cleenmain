@@ -13,7 +13,7 @@
             {{#if unlocked}}
                 <input class="checkbox" name="system.trainings.armors.war" type="checkbox" {{checked actorSystem.trainings.armors.war}}>
             {{else}}
-                <i class="{{getCheckboxIcon  actorSystem.trainings.armors.war}}"></i>
+                <i class="{{ifThen actorSystem.trainings.armors.war 'fas' 'far'}} fa-square cem-checkbox"></i>
             {{/if}}
             <div class="trainings-name">{{localize "CLEENMAIN.armor.category.war"}}</div>
         </div>
@@ -21,7 +21,7 @@
             {{#if unlocked}}
                 <input class="checkbox" name="system.trainings.armors.heavy" type="checkbox" {{checked actorSystem.trainings.armors.heavy}}>
             {{else}}
-                <i class="{{getCheckboxIcon  actorSystem.trainings.armors.heavy}}"></i>
+                <i class="{{ifThen actorSystem.trainings.armors.heavy 'fas' 'far'}} fa-square cem-checkbox"></i>
             {{/if}}
             <div class="trainings-name">{{localize "CLEENMAIN.armor.category.heavy"}}</div>
         </div>
@@ -29,7 +29,7 @@
             {{#if unlocked}}
                 <input class="checkbox" name="system.trainings.armors.shield" type="checkbox" {{checked actorSystem.trainings.armors.shield}}>
             {{else}}
-                <i class="{{getCheckboxIcon  actorSystem.trainings.armors.shield}}"></i>
+                <i class="{{ifThen actorSystem.trainings.armors.shield 'fas' 'far'}} fa-square cem-checkbox"></i>
             {{/if}}
             <div class="trainings-name">{{localize "CLEENMAIN.armor.category.shield"}}</div>
         </div>
@@ -50,7 +50,7 @@
                 {{#if (eq item.system.state "active")}}
                     <tr class="combat-table item draggable" data-item-id="{{item._id}}">
                         <th>{{name}}</th>
-                        <th>{{getCategoryLabel "armor" item.system.category}}</th>
+                        <th>{{localize (concat "CLEENMAIN.armor.category." item.system.category)}}</th>
                         <th>{{item.system.protection}}</th>
                         <th>{{getArmorMalus @root.actor item}}</th> 
                         <th>{{item.system.special}}</th>
@@ -80,7 +80,7 @@
             {{#if unlocked}}
                 <input class="checkbox" name="system.trainings.weapons.war" type="checkbox" {{checked actorSystem.trainings.weapons.war}}>
             {{else}}
-                <i class="{{getCheckboxIcon  actorSystem.trainings.weapons.war}}"></i>
+                <i class="{{ifThen actorSystem.trainings.weapons.war 'fas' 'far'}} fa-square cem-checkbox"></i>
             {{/if}}
             <div class="trainings-name">{{localize "CLEENMAIN.weapon.category.war"}}</div>
         </div>
@@ -88,7 +88,7 @@
             {{#if unlocked}}
                 <input class="checkbox" name="system.trainings.weapons.heavy" type="checkbox" {{checked actorSystem.trainings.weapons.heavy}}>
             {{else}}
-                <i class="{{getCheckboxIcon  actorSystem.trainings.weapons.heavy}}"></i>
+                <i class="{{ifThen actorSystem.trainings.weapons.heavy 'fas' 'far'}} fa-square cem-checkbox"></i>
             {{/if}}
             <div class="trainings-name">{{localize "CLEENMAIN.weapon.category.heavy"}}</div>
         </div>
@@ -126,7 +126,7 @@
                 {{#if (eq item.system.state "active")}}
                     <tr class="combat-table item draggable" data-item-id="{{item._id}}">
                         <th>{{name}}</th>
-                        <th>{{getCategoryLabel "weapon" item.system.category}}</th>
+                        <th>{{localize (concat "CLEENMAIN.weapon.category." item.system.category)}}</th>
                         <th class="droppable" {{#if (checkNoWeaponSkill @root.actor item)}}data-tooltip="{{localize "CLEENMAIN.tooltip.noskill"}}"{{/if}}>{{getWeaponSkillName @root.actor item}}</th>
                         <th>{{getWeaponSkill @root.actor item}}<a data-action="weaponAttackRoll" data-item-id="{{_id}}"><i class="fas fa-dice"></i></a></th>
                         <th>{{getWeaponDamage @root.actor item}}<a data-action="weaponDamageRoll" data-item-id="{{_id}}"><i class="fas fa-dice"></i></a></th>
@@ -134,7 +134,7 @@
                             {{#if ../unlocked}}
                                 <input class="itemFieldEdit checkbox" data-field="system.sixPlus" type="checkbox" {{checked item.system.sixPlus}}>
                             {{else}}
-                                <i class="{{getCheckboxIcon  item.system.sixPlus}}"></i>
+                                <i class="{{ifThen item.system.sixPlus 'fas' 'far'}} fa-square cem-checkbox"></i>
                             {{/if}}
                         </th>
                         <th>
