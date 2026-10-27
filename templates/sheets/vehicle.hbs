@@ -10,105 +10,92 @@
         </div>
 
         <div class="line">
-          {{#if unlocked}}
-          <label for="resistance" data-tooltip="{{localize 'CLEENMAIN.label.resistance'}}">{{localize "CLEENMAIN.label.resistance"}} : </label>
-          <input data-tooltip="{{localize 'CLEENMAIN.label.resistance'}}" id="resistance" name="system.resistance" type="number" value="{{actorSystem.resistance}}" />
-          {{else}}
-          <div>
-            <label data-tooltip="{{localize 'CLEENMAIN.label.resistance'}}">{{localize "CLEENMAIN.label.resistance"}} : </label>
-            {{actorSystem.resistance}}
-          </div>
-          {{/if}}
-        </div>
-
-        <div class="line">
-          {{#if unlocked}}
-          <label for="protection" data-tooltip="{{localize 'CLEENMAIN.label.protection'}}">{{localize "CLEENMAIN.label.protection"}} : </label>
-          <input data-tooltip="{{localize 'CLEENMAIN.label.protection'}}" id="protection" name="system.protection" type="number" value="{{actorSystem.protection}}" />
-          {{else}}
-          <div>
-            <label data-tooltip="{{localize 'CLEENMAIN.label.protection'}}">{{localize "CLEENMAIN.label.protection"}} : </label>
-            {{actorSystem.protection}}
-          </div>
-          {{/if}}
-        </div>
-
-        <div class="line">
-          {{#if unlocked}}
-          <label for="damageCollision" data-tooltip="{{localize 'CLEENMAIN.label.damageCollision'}}">{{localize "CLEENMAIN.label.damageCollision"}} : </label>
-          <input data-tooltip="{{localize 'CLEENMAIN.label.damageCollision'}}" id="damageCollision" name="system.damageCollision" type="text" value="{{actorSystem.damageCollision}}" />
-          {{else}}
-          <div>
-            {{#if (ne actorSystem.damageCollision "0")}}
-            <label data-tooltip="{{localize 'CLEENMAIN.label.damageCollision'}}">{{localize "CLEENMAIN.label.damageCollision"}} : </label>
-            {{actorSystem.damageCollision}} <a><i class="fas fa-dice" data-action="rollDamageCollision" data-damage="{{actorSystem.damageCollision}}"></i></a>
+          <div class="field">
+            <label for="resistance" data-tooltip="{{localize 'CLEENMAIN.label.resistance'}}">{{localize "CLEENMAIN.label.resistance"}}&nbsp;:</label>
+            {{#if unlocked}}
+            <input data-tooltip="{{localize 'CLEENMAIN.label.resistance'}}" id="resistance" name="system.resistance" type="number" value="{{actorSystem.resistance}}" />
+            {{else}}
+            <div>{{actorSystem.resistance}}</div>
             {{/if}}
           </div>
-          {{/if}}
+          <div class="field">
+            <label for="protection" data-tooltip="{{localize 'CLEENMAIN.label.protection'}}">{{localize "CLEENMAIN.label.protection"}}&nbsp;:</label>
+            {{#if unlocked}}
+            <input data-tooltip="{{localize 'CLEENMAIN.label.protection'}}" id="protection" name="system.protection" type="number" value="{{actorSystem.protection}}" />
+            {{else}}
+            <div>{{actorSystem.protection}}</div>
+            {{/if}}
+          </div>
         </div>
 
         {{#if unlocked}}
         <div class="line">
-          <label for="damageDistance" data-tooltip="{{localize 'CLEENMAIN.label.damageDistance'}}">{{localize "CLEENMAIN.label.damageDistance"}} : </label>
-          <input data-tooltip="{{localize 'CLEENMAIN.label.damageDistance'}}" id="damageCollision" name="system.damageDistance" type="text" value="{{actorSystem.damageDistance}}" />
-        </div>
-        {{else}} {{#if (ne actorSystem.damageDistance "0")}}
-        <div class="line">
-          <div>
-            <label data-tooltip="{{localize 'CLEENMAIN.label.damageDistance'}}">{{localize "CLEENMAIN.label.damageDistance"}} : </label>
-            {{actorSystem.damageDistance}} <a><i class="fas fa-dice" data-action="rollDamageDistance" data-damage="{{actorSystem.damageDistance}}"></i></a>
+          <div class="field">
+            <label for="damageCollision" data-tooltip="{{localize 'CLEENMAIN.label.damageCollision'}}">{{localize "CLEENMAIN.label.damageCollision"}}&nbsp;:</label>
+            <input data-tooltip="{{localize 'CLEENMAIN.label.damageCollision'}}" id="damageCollision" name="system.damageCollision" type="text" value="{{actorSystem.damageCollision}}" />
+          </div>
+          <div class="field">
+            <label for="damageDistance" data-tooltip="{{localize 'CLEENMAIN.label.damageDistance'}}">{{localize "CLEENMAIN.label.damageDistance"}}&nbsp;:</label>
+            <input data-tooltip="{{localize 'CLEENMAIN.label.damageDistance'}}" id="damageDistance" name="system.damageDistance" type="text" value="{{actorSystem.damageDistance}}" />
           </div>
         </div>
-        {{/if}} {{/if}}
-
+        {{else if (or (ne actorSystem.damageCollision "0") (ne actorSystem.damageDistance "0"))}}
         <div class="line">
-          {{#if unlocked}}
-          <label>{{localize "CLEENMAIN.label.health"}}/{{localize "CLEENMAIN.label.structure"}} : </label>
-          <input data-tooltip="{{localize 'CLEENMAIN.health.current'}}" id="health-current" name="system.health.value" type="number" value="{{actorSystem.health.value}}" />
-          <div>/</div>
-          <input data-tooltip="{{localize 'CLEENMAIN.health.max'}}" id="health-max" name="system.health.max" type="number" value="{{actorSystem.health.max}}" />
-          {{else}}
-          <label>{{localize "CLEENMAIN.label.health"}}/{{localize "CLEENMAIN.label.structure"}} : </label>
-          <input data-tooltip="{{localize 'CLEENMAIN.health.current'}}" id="health" name="system.health.value" type="number" value="{{actorSystem.health.value}}" />
-          <div>/</div>
-          <div>{{actorSystem.health.max}}</div>
+          {{#if (ne actorSystem.damageCollision "0")}}
+          <div class="field">
+            <label data-tooltip="{{localize 'CLEENMAIN.label.damageCollision'}}">{{localize "CLEENMAIN.label.damageCollision"}}&nbsp;:</label>
+            <div>{{actorSystem.damageCollision}}</div>
+            <a><i class="fas fa-dice" data-action="rollDamageCollision" data-damage="{{actorSystem.damageCollision}}"></i></a>
+          </div>
           {{/if}}
-        </div>
-
-        <div class="line">
-          {{#if unlocked}}
-          <label for="attack" data-tooltip="{{localize 'CLEENMAIN.label.attack'}}">{{localize "CLEENMAIN.label.attack"}} : </label>
-          <input data-tooltip="{{localize 'CLEENMAIN.label.attack'}}" id="attack" name="system.attack" type="number" value="{{actorSystem.attack}}" />
-          {{else}}
-          <div>
-            <label data-tooltip="{{localize 'CLEENMAIN.label.attack'}}">{{localize "CLEENMAIN.label.attack"}} : </label>
-            {{actorSystem.attack}}
+          {{#if (ne actorSystem.damageDistance "0")}}
+          <div class="field">
+            <label data-tooltip="{{localize 'CLEENMAIN.label.damageDistance'}}">{{localize "CLEENMAIN.label.damageDistance"}}&nbsp;:</label>
+            <div>{{actorSystem.damageDistance}}</div>
+            <a><i class="fas fa-dice" data-action="rollDamageDistance" data-damage="{{actorSystem.damageDistance}}"></i></a>
           </div>
           {{/if}}
         </div>
+        {{/if}}
 
         <div class="line">
-          {{#if unlocked}}
-          <label for="dodge" data-tooltip="{{localize 'CLEENMAIN.label.dodge'}}">{{localize "CLEENMAIN.label.dodge"}} : </label>
-          <input data-tooltip="{{localize 'CLEENMAIN.label.dodge'}}" id="dodge" name="system.dodge" type="number" value="{{actorSystem.dodge}}" />
-          {{else}}
-          <div>
-            <label data-tooltip="{{localize 'CLEENMAIN.label.dodge'}}">{{localize "CLEENMAIN.label.dodge"}} : </label>
-            {{actorSystem.dodge}}
+          <div class="field">
+            <label for="health">{{localize "CLEENMAIN.label.health"}}/{{localize "CLEENMAIN.label.structure"}}&nbsp;:</label>
+            <input data-tooltip="{{localize 'CLEENMAIN.health.current'}}" id="health" name="system.health.value" type="number" value="{{actorSystem.health.value}}" />
+            <div>/</div>
+            {{#if unlocked}}
+            <input data-tooltip="{{localize 'CLEENMAIN.health.max'}}" id="health-max" name="system.health.max" type="number" value="{{actorSystem.health.max}}" />
+            {{else}}
+            <div>{{actorSystem.health.max}}</div>
+            {{/if}}
           </div>
-          {{/if}}
         </div>
 
         <div class="line">
-          {{#if unlocked}}
-          <label for="pursuit" data-tooltip="{{localize 'CLEENMAIN.label.pursuit'}}">{{localize "CLEENMAIN.label.pursuit"}} : </label>
-          <input data-tooltip="{{localize 'CLEENMAIN.label.pursuit'}}" id="pursuit" name="system.pursuit" type="number" value="{{actorSystem.pursuit}}" />
-          {{else}}
-          <div>
-            <label data-tooltip="{{localize 'CLEENMAIN.label.pursuit'}}">{{localize "CLEENMAIN.label.pursuit"}} : </label>
-            {{actorSystem.pursuit}}
+          <div class="field">
+            <label for="attack" data-tooltip="{{localize 'CLEENMAIN.label.attack'}}">{{localize "CLEENMAIN.label.attack"}}&nbsp;:</label>
+            {{#if unlocked}}
+            <input data-tooltip="{{localize 'CLEENMAIN.label.attack'}}" id="attack" name="system.attack" type="number" value="{{actorSystem.attack}}" />
+            {{else}}
+            <div>{{actorSystem.attack}}</div>
+            {{/if}}
           </div>
-          {{/if}}
+          <div class="field">
+            <label for="dodge" data-tooltip="{{localize 'CLEENMAIN.label.dodge'}}">{{localize "CLEENMAIN.label.dodge"}}&nbsp;:</label>
+            {{#if unlocked}}
+            <input data-tooltip="{{localize 'CLEENMAIN.label.dodge'}}" id="dodge" name="system.dodge" type="number" value="{{actorSystem.dodge}}" />
+            {{else}}
+            <div>{{actorSystem.dodge}}</div>
+            {{/if}}
+          </div>
+          <div class="field">
+            <label for="pursuit" data-tooltip="{{localize 'CLEENMAIN.label.pursuit'}}">{{localize "CLEENMAIN.label.pursuit"}}&nbsp;:</label>
+            {{#if unlocked}}
+            <input data-tooltip="{{localize 'CLEENMAIN.label.pursuit'}}" id="pursuit" name="system.pursuit" type="number" value="{{actorSystem.pursuit}}" />
+            {{else}}
+            <div>{{actorSystem.pursuit}}</div>
+            {{/if}}
+          </div>
         </div>
 
         {{#if unlocked}}

@@ -486,15 +486,27 @@
   margin: 0.5em;
   display: flex;
   flex-direction: row;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5em 2em;
   font: 1.2rem "Signika";
   color: black;
 }
+.cleenmain.sheet.vehicle .window-content .vehicle-main .vehiclestat-block .vehiclestat-block-left .line .field {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 0.4em;
+}
 .cleenmain.sheet.vehicle .window-content .vehicle-main .vehiclestat-block .vehiclestat-block-left .line label {
   font-weight: bold;
-  padding-right: 10px;
+  white-space: nowrap;
 }
 .cleenmain.sheet.vehicle .window-content .vehicle-main .vehiclestat-block .vehiclestat-block-left .line input {
   width: 40px;
+}
+.cleenmain.sheet.vehicle .window-content .vehicle-main .vehiclestat-block .vehiclestat-block-left .line input[type="text"] {
+  width: 5em;
 }
 .cleenmain.sheet.vehicle .window-content .vehicle-main .vehiclestat-block .vehiclestat-block-left .vehiclehealth-line {
   display: flex;
@@ -514,9 +526,15 @@
   margin-left: 1em;
 }
 .cleenmain.sheet.vehicle .window-content .vehicle-main .vehiclestat-block .vehiclestat-block-right {
-  flex-basis: 30%;
-  width: 200px;
-  height: 200px;
+  flex: none;
+  margin-left: auto;
+}
+.cleenmain.sheet.vehicle .window-content .vehicle-main .vehiclestat-block .vehiclestat-block-right .profile-img {
+  display: block;
+  width: auto;
+  height: auto;
+  max-width: 180px;
+  max-height: 220px;
   object-fit: contain;
 }
 .cleenmain.sheet.vehicle .window-content .vehicle-main .editor {
