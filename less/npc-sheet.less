@@ -1,5 +1,9 @@
 .cleenmain.sheet.npc {
   .window-content {
+    // The core gives flex: 1 to the children of a .window-app : the 3 parts (body, boons, bio) would share the height of the window
+    > [data-application-part] {
+      flex: none;
+    }
     h2 {
       font: @h2-font;
       color: @title-color;
@@ -23,7 +27,6 @@
       border: @h1-border;
     }
     .editor {
-      height: 100%;
       width: 100%;
       background: @edit-background;
       box-shadow: inset 0 0 6px black;

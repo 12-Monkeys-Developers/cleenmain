@@ -5,20 +5,20 @@
   {{#if unlocked}}
     <div class="description-block">
       <div class="bioelement-title">{{localize "CLEENMAIN.label.description"}}</div>
-      {{formInput systemFields.description enriched=descriptionhtml value=system.description}}
+      {{formInput systemFields.description enriched=descriptionhtml value=system.description toggled=true}}
     </div>
     {{#if isNpc}}
       <div class="description-block">
         <div class="bioelement-title">{{localize "CLEENMAIN.label.equipment"}}</div>
-        {{formInput systemFields.equipment enriched=equipmenthtml value=system.equipment}}
+        {{formInput systemFields.equipment enriched=equipmenthtml value=system.equipment toggled=true}}
       </div>
       <div class="description-block">
         <div class="bioelement-title">{{localize "CLEENMAIN.label.tactic"}}</div>
-        {{formInput systemFields.tactic enriched=tactichtml value=system.tactic}}
+        {{formInput systemFields.tactic enriched=tactichtml value=system.tactic toggled=true}}
       </div>        
       <div class="traits-block">
         <div class="bioelement-title">{{localize "CLEENMAIN.label.traits"}}</div>
-        {{formInput systemFields.traits enriched=traitshtml value=system.traits}}
+        {{formInput systemFields.traits enriched=traitshtml value=system.traits toggled=true}}
       </div>
     {{/if}}
   {{else}}
