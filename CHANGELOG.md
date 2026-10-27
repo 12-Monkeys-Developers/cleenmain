@@ -27,6 +27,7 @@
 - Cartes de dégâts et de biotech : l'infobulle des dés s'affiche et le caractère « > » parasite disparaît
 - Visibilité des jets : le mode choisi dans le chat de Foundry V14 (public, MJ, aveugle, privé) est appliqué aux cartes de jet
 - Points biotech : le dé biotech s'affiche en jaune, la formule du jet est juste, et une relance garde le même dé biotech au lieu d'en ajouter un ; la relance d'une attaque avec bonus de dégâts ne plante plus
+- Fiches et cartes du tchat : infobulles de Foundry au lieu des infobulles du navigateur
 - Fiche de PJ déverrouillée : la case 6+ d'une arme se coche de nouveau depuis l'onglet Combat
 - Fiches : les cases ont la même taille en mode Lecture et en mode Écriture
 - Fiches d'acteur et d'objet : plus de roue crantée inutile dans la barre de titre

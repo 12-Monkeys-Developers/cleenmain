@@ -1,7 +1,7 @@
 <div class="cem-dialog">
     <div class="intro">
       {{#if (ne actingCharImg "icons/svg/mystery-man.svg")}}
-      <div class="introImg"><img src="{{actingCharImg}}" title="{{actingCharName}}" /></div>
+      <div class="introImg"><img src="{{actingCharImg}}" data-tooltip="{{actingCharName}}" /></div>
       {{/if}}
       <div class="introtext">{{introText}}</div>
     </div>

@@ -2,7 +2,7 @@
     {{#if unlocked}}
     <h1><br />
         <div class="line-label">{{localize "CLEENMAIN.boon.add"}}
-            <a class="item-create" data-action="itemCreate" data-type="boon" title='{{localize "CLEENMAIN.boon.add"}}'><i
+            <a class="item-create" data-action="itemCreate" data-type="boon" data-tooltip='{{localize "CLEENMAIN.boon.add"}}'><i
                     class="fas fa-plus"></i></a>
         </div>
     </h1>
@@ -19,9 +19,9 @@
                 <div class="boon-name">{{item.name}}</div>
                 {{#if ../unlocked}}
                 <div class="icon-group">
-                    <a data-action="itemEdit" data-item-id="{{item._id}}" title="{{localize 'CLEENMAIN.sheet.edit'}}"><i
+                    <a data-action="itemEdit" data-item-id="{{item._id}}" data-tooltip="{{localize 'CLEENMAIN.sheet.edit'}}"><i
                             class="fas fa-pen"></i></a>
-                    <a data-action="itemDelete" data-item-id="{{item._id}}" title="{{localize 'CLEENMAIN.sheet.delete'}}"><i
+                    <a data-action="itemDelete" data-item-id="{{item._id}}" data-tooltip="{{localize 'CLEENMAIN.sheet.delete'}}"><i
                             class="fas fa-trash"></i></a>
                 </div>
                 {{/if}}

@@ -2,7 +2,7 @@
     <div class="intro">
         {{#if (ne actingCharImg "icons/svg/mystery-man.svg")}}
         <div class="introImg">
-            <img src="{{actingCharImg}}" title="{{actingCharName}}" />
+            <img src="{{actingCharImg}}" data-tooltip="{{actingCharName}}" />
         </div>
         {{/if}}
         <div class="introText">{{introText}}</div>
