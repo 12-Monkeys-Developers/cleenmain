@@ -82,12 +82,8 @@ export class CemChat {
     // Create the chat data
     const messageData = {
       user: game.user.id,
-      speaker: {
-        actor: this.actor.id,
-        alias: this.actor.name,
-        scene: null,
-        token: null,
-      },
+      // The token of an unlinked actor, or the active token of the actor
+      speaker: ChatMessage.implementation.getSpeaker({ actor: this.actor }),
       content: this.content,
       rolls: [],
     }

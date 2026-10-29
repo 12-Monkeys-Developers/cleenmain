@@ -497,6 +497,7 @@ export class Rolls {
     // Display the roll action
     let chatData = {
       actorId: actor.id,
+      actorUuid: actor.uuid,
       itemId: item.id,
       item: item,
       useHeroism: data.useHeroism,
@@ -748,31 +749,24 @@ export class Rolls {
    * @param {*} message
    */
   static async reroll(event, message) {
-    // Get the actor who has sent the chat message
-    const actorId = $(event.currentTarget).parents(".chatroll").data("actorId")
-    const actor = game.actors.get(actorId)
+    // Get the actor who has sent the chat message : by its uuid, which leads to the actor of an unlinked token
+    // Older messages only have the id of the actor
+    const card = event.currentTarget.closest(".chatroll")
+    const actor = (card.dataset.actorUuid && fromUuidSync(card.dataset.actorUuid)) || game.actors.get(card.dataset.actorId)
+    if (!actor) return
 
     // Get the message
     const messageId = message._id
     const newMessage = game.messages.get(messageId)
 
-    // Only the GM and the actor who has sent the message can reroll
-    if (!game.user.isGM) {
-      let found = false
-      let userArray = await actor.getOwnerPlayer()
-      let userId = game.user._id
-      for (let user of userArray) {
-        if (user._id == userId) found = true
-      }
-      if (!found) return
-    }
+    // Only the GM and the owners of the actor can reroll
+    if (!actor.isOwner) return
 
     const canReroll = newMessage.getFlag("world", "canReRoll")
     if (!canReroll) return
 
     // Get the dice which is rerolled (start at 0)
-    const btn = $(event.currentTarget)
-    const dice = btn.data("diceNb")
+    const dice = Number(event.currentTarget.dataset.diceNb)
 
     // Take the existing roll
     let roll = newMessage.rolls[0]
@@ -811,9 +805,8 @@ export class Rolls {
 
     // Calculate damage if it's a weapon
     if (chatData.attackRoll && chatData.item.type == "weapon") {
-      const itemId = chatData.itemId
-      const item = game.actors.get(actorId).items.get(itemId)
-      let attackDamage = await item.calculateRerolleWeaponDamage(
+      const item = actor.items.get(chatData.itemId)
+      let attackDamage = await item?.calculateRerolleWeaponDamage(
         actor,
         chatData.result.dices,
         newRolls,
