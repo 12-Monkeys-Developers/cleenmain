@@ -2,7 +2,7 @@
   <h2>Feuilles de Personnage</h2>
   <p>Il y a trois types d'acteurs : les PJs, les PNJs et les véhicules. Lorsque vous créez un nouvel acteur, vous devez choisir son type. Un PJ est créé avec un jeton lié à l'acteur, la vision activée et une disposition neutre.</p>
   <div class="guide-image"><img src="@@img:pj-verrouillee@@" alt="Feuille de PJ verrouillée, onglet Combat" /></div>
-  <p>Une fois créé, pour modifier le personnage vous devez d'abord déverrouiller sa feuille avec l'interrupteur placé à gauche de la barre de titre. Il passe au vert et la feuille passe en mode édition.<br />Rebasculez l'interrupteur pour la verrouiller. Les seules modifications qui peuvent être faites sur une feuille verrouillée sont les points d'endurance courants, les points d'héroïsme courants et les blessures.</p>
+  <p>Une fois créé, pour modifier le personnage vous devez d'abord déverrouiller sa feuille avec l'interrupteur placé à gauche de la barre de titre. Il passe au vert et la feuille passe en mode édition.<br />Rebasculez l'interrupteur pour la verrouiller. Les seules modifications qui peuvent être faites sur une feuille verrouillée sont les points d'endurance courants, les points d'héroïsme courants, les blessures, les cases d'usage des atouts et les notes.</p>
   <div class="guide-image"><img src="@@img:pj-deverrouillee@@" alt="Feuille de PJ déverrouillée" /></div>
 
   <h3>Compétences</h3>
@@ -39,9 +39,15 @@
     <li><strong>Combat</strong> : les protections, les armes et les formations (voir ci-dessous).</li>
     <li><strong>Atouts</strong> : les atouts du personnage, avec leurs cases d'usage (voir @@page:objets@@).</li>
     <li><strong>Équipement</strong> : tous les objets portés, y compris les armes et les armures.</li>
-    <li><strong>Biographie</strong> : la description du personnage.</li>
-    <li><strong>Notes</strong> : un carnet libre.</li>
+    <li><strong>Biographie</strong> : la description du personnage. Feuille verrouillée, elle s'affiche en lecture seule, et seulement si elle n'est pas vide.</li>
+    <li><strong>Notes</strong> : un carnet libre, modifiable même quand la feuille est verrouillée.</li>
   </ul>
+  <div class="guide-row">
+    <div class="guide-image guide-image-half"><img src="@@img:pj-biographie@@" alt="Onglet Biographie de la feuille de PJ" /></div>
+    <div>
+      <p>La biographie et les notes sont des textes riches : liens, jets intégrés et secrets y fonctionnent. Pour les modifier, survolez le texte et cliquez sur le bouton <i class="fas fa-edit"></i> en haut à droite. L'éditeur s'agrandit avec le texte ; enregistrez avec l'icône de disquette de sa barre d'outils.</p>
+    </div>
+  </div>
 
   <h3>L'onglet Combat</h3>
   <p>Les cases <em>Formé(e) aux</em> indiquent les formations du personnage :</p>
@@ -50,6 +56,7 @@
     <li>pour les armes : armes de guerre et armes lourdes. Attaquer avec une arme sans la formation ajoute automatiquement des pénalités au jet (voir @@page:jets@@).</li>
   </ul>
   <p>Le total entre parenthèses à côté de <em>Protections</em> est la protection du personnage. Un bouclier ne compte que si le personnage est formé aux boucliers, ou s'il ne porte pas d'autre protection. Un nombre affiché à sa droite est le bonus ou malus de Prudence ou de Danger en attente pour le prochain test de Défense.</p>
+  <p>Dans le tableau des armes, la case <em>6+</em> indique une arme explosive (voir @@page:objets@@). Elle se coche directement sur la ligne de l'arme quand la feuille est déverrouillée.</p>
   <p>Les <em>Bonus aux dégâts</em> au corps-à-corps et à distance s'ajoutent aux dégâts des armes du type correspondant. Un atout peut les augmenter : la feuille verrouillée affiche le total.</p>
 
   <h3>Points d'expérience</h3>
