@@ -142,15 +142,11 @@ export default class CemActorSheet extends api.HandlebarsApplicationMixin(sheets
 
   static async _onEmbeddedItemDelete(event, target) {
     const itemId = target.dataset.itemId
-    // Special case : for skill, delete if used in weapon
-    if (target.dataset.type == "skill") {
-      let items = this.actor.items.filter((i) => i.type == "weapon" && i.system.skillId === itemId)
-      items.forEach((element) => {
-        //element.update({skillId: null, skillName: "", skillValue: 0, skillValueNpcElite: 0});
-        const updates = { _id: element.id, "system.skillId": null, "system.skillName": "", "system.skillValue": 0, "system.skillValueNpcElite": 0 }
-        this.actor.updateEmbeddedDocuments("Item", [updates])
-      })
-    }
+    // Special case : the weapons using a deleted skill are unlinked from it, in one request before the deletion
+    const updates = this.actor.items
+      .filter((i) => i.type === "weapon" && i.system.skillId === itemId)
+      .map((weapon) => ({ _id: weapon.id, "system.skillId": "", "system.skillName": "", "system.skillValue": 0, "system.skillValueNpcElite": 0 }))
+    if (updates.length) await this.actor.updateEmbeddedDocuments("Item", updates)
     return this.actor.deleteEmbeddedDocuments("Item", [itemId])
   }
 

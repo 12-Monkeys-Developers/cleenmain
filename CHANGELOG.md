@@ -25,6 +25,7 @@
 - Fenêtre de jet : structure de la fenêtre d'attaque corrigée, et le portrait affiche de nouveau le nom du personnage au survol
 - Jet d'atout biotech : le jet est joint au message, ce qui affiche les dés de Dice So Nice et joue le son des dés
 - Atouts automatisés : les bonus de protection de plusieurs atouts s'additionnent ; une valeur saisie en texte ("2") est additionnée et non plus mise bout à bout ; un atout de bonus de dégâts sur un PNJ ne provoque plus d'erreur
+- Suppression d'une compétence : les armes qui l'utilisaient en sont toutes détachées avant la suppression
 - Marqueur de tour : désactivé une seule fois à l'ouverture du monde, le MJ peut le réactiver
 - Ouverture du monde : l'interface du MJ n'est plus bloquée au démarrage
 - Fenêtre de jet : l'icône du bouton Annuler s'affiche
