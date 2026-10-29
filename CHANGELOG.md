@@ -24,6 +24,7 @@
 - Compétence glissée sur une arme depuis un compendium, la barre latérale ou un autre personnage : l'arme est liée à la compétence du personnage de même référence, ou à la compétence ajoutée au personnage, au lieu de rester sans compétence
 - Fenêtre de jet : structure de la fenêtre d'attaque corrigée, et le portrait affiche de nouveau le nom du personnage au survol
 - Jet d'atout biotech : le jet est joint au message, ce qui affiche les dés de Dice So Nice et joue le son des dés
+- Atouts automatisés : les bonus de protection de plusieurs atouts s'additionnent ; une valeur saisie en texte ("2") est additionnée et non plus mise bout à bout ; un atout de bonus de dégâts sur un PNJ ne provoque plus d'erreur
 - Marqueur de tour : désactivé une seule fois à l'ouverture du monde, le MJ peut le réactiver
 - Ouverture du monde : l'interface du MJ n'est plus bloquée au démarrage
 - Fenêtre de jet : l'icône du bouton Annuler s'affiche

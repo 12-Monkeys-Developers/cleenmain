@@ -353,40 +353,53 @@ export default class CemBaseActor extends Actor {
     }
   }
 
+  /**
+   * @description The numeric value of a boon effect : the value field accepts any type, for compatibility with the modules (4 or "4")
+   * @param {Object} options The options of the effect
+   * @returns {number} The value, 0 if it is not a number
+   */
+  static _boonValue(options) {
+    const value = Number(options?.value)
+    return Number.isFinite(value) ? value : 0
+  }
+
   boonEffect_always2dice(options, boonId) {
     this.system.always2dice = true
   }
 
   boonEffect_melee_bonus(options, boonId) {
-    if (!options?.value) return
-    this.system.damageBonus.meleeBonus += options.value
-    return
+    const value = CemBaseActor._boonValue(options)
+    // Only the players have damage bonuses
+    if (!value || !this.system.damageBonus) return
+    this.system.damageBonus.meleeBonus += value
   }
 
   boonEffect_ranged_bonus(options, boonId) {
-    if (!options?.value) return
-    this.system.damageBonus.rangedBonus += options.value
-    return
+    const value = CemBaseActor._boonValue(options)
+    // Only the players have damage bonuses
+    if (!value || !this.system.damageBonus) return
+    this.system.damageBonus.rangedBonus += value
   }
 
   boonEffect_health_bonus(options, boonId) {
-    if (!options?.value) return
-    this.system.health.bonus += options.value
-    return
+    const value = CemBaseActor._boonValue(options)
+    if (!value) return
+    this.system.health.bonus += value
   }
 
   boonEffect_protection_bonus(options, boonId) {
-    if (!options?.value) return
-    this.system.health.bonusProtection = options.value
+    const value = CemBaseActor._boonValue(options)
+    if (!value) return
+    this.system.health.bonusProtection = (this.system.health.bonusProtection ?? 0) + value
   }
 
   boonEffect_skill_bonus(options, boonId) {
-    if (!options?.reference || !options?.value) return
+    const value = CemBaseActor._boonValue(options)
+    if (!options?.reference || !value) return
     const skillList = this.items.filter((element) => element.type === "skill" && element.system.reference === options.reference)
     for (let skill of skillList) {
-      skill.system.rollBonus = skill.system.rollBonus ? skill.system.rollBonus + options.value : options.value
+      skill.system.rollBonus = (skill.system.rollBonus ?? 0) + value
     }
-    return
   }
 
   boonEffect_biotech_profile(options, boonId) {
@@ -402,13 +415,13 @@ export default class CemBaseActor extends Actor {
   }
 
   boonEffect_all_skills_bonus(options, boonId) {
-    if (!options?.value) return
+    const value = CemBaseActor._boonValue(options)
+    if (!value) return
     this.items.forEach((element) => {
       if (element.type === "skill") {
-        element.system.rollBonus = element.system.rollBonus ? element.system.rollBonus + options.value : options.value
+        element.system.rollBonus = (element.system.rollBonus ?? 0) + value
       }
     })
-    return
   }
 
   boonEffect_skill_bonus_1d6(options, boonId) {
@@ -430,8 +443,9 @@ export default class CemBaseActor extends Actor {
   }
 
   boonEffect_badShape_skillBonus(options, boonId) {
-    if (!options?.value) return
-    this.system.health.badShapeSkillBonus = options.value
+    const value = CemBaseActor._boonValue(options)
+    if (!value) return
+    this.system.health.badShapeSkillBonus = value
   }
 
   boonEffect_badShape_damageBonus(options, boonId) {
