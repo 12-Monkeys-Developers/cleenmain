@@ -18,6 +18,7 @@
 - Dégâts : les bonus à deux chiffres et les malus de la formule de l'arme sont pris en compte, et la valeur fixe d'une arme de PNJ n'est plus comptée deux fois
 - Armes à plus de 3d6 : les dés supplémentaires sont lancés et ajoutés aux dégâts, comme le prévoient les règles
 - Suivi de combat : ordre PJ, PNJ puis véhicules ; l'heure du monde avance de nouveau à chaque round ; plus d'erreur pour un combattant sans personnage
+- Nombre de joueurs : le changer ne provoque plus d'erreur chez les joueurs connectés ; l'héroïsme maximum des PJ et la santé des PNJ des fiches ouvertes sont mis à jour aussitôt
 - Marqueur de tour : désactivé une seule fois à l'ouverture du monde, le MJ peut le réactiver
 - Ouverture du monde : l'interface du MJ n'est plus bloquée au démarrage
 - Fenêtre de jet : l'icône du bouton Annuler s'affiche

@@ -342,10 +342,6 @@ export default class CemBaseActor extends Actor {
     return this.system.health.max + this.system.health.bonus
   }
 
-  setHealthToMax() {
-    this.update({ "system.health.value": this.system.health.max + this.system.health.bonus })
-  }
-
   rangedBonus() {
     return parseInt(this.system.damageBonus.ranged) + this.system.damageBonus.rangedBonus
   }

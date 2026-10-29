@@ -1,15 +1,21 @@
 export default function registerSystemSettings() {
   const debouncedReload = foundry.utils.debounce(() => window.location.reload(), 100)
 
-  async function setAllActorsHealthToMax() {
-    for (let actor of game.actors) {
-      if (actor.type === "npc") {
-        actor._initializeNpcHealth()
-        actor.setHealthToMax()
-      } else {
-        actor._prepareBaseDataPlayer()
-      }
+  /**
+   * @description The number of players changes the max heroism of the players and the max health of the npcs
+   * Each client prepares again the data of its actors ; a single GM sets the health of the npcs to their new max, in one request
+   */
+  async function onNumberOfPlayersChange() {
+    const syntheticActors = game.scenes.viewed?.tokens.filter((t) => t.actor && !t.actorLink).map((t) => t.actor) ?? []
+    for (const actor of [...game.actors, ...syntheticActors]) {
+      actor.reset()
+      actor.render(false)
     }
+    if (!game.users.activeGM?.isSelf) return
+    const updates = game.actors
+      .filter((actor) => actor.isNpc() && actor.system.health.value !== actor.healthMax())
+      .map((actor) => ({ _id: actor.id, "system.health.value": actor.healthMax() }))
+    if (updates.length) await Actor.implementation.updateDocuments(updates)
   }
 
   game.settings.register("cleenmain", "numberOfPlayers", {
@@ -25,7 +31,7 @@ export default function registerSystemSettings() {
       four: "CLEENMAIN.options.numberofplayers.four",
       five: "CLEENMAIN.options.numberofplayers.five",
     },
-    onChange: () => setAllActorsHealthToMax(),
+    onChange: () => onNumberOfPlayersChange(),
   })
 
   game.settings.register("cleenmain", "advancedRules", {
