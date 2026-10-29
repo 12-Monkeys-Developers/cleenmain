@@ -764,6 +764,8 @@ export class Rolls {
 
     const canReroll = newMessage.getFlag("world", "canReRoll")
     if (!canReroll) return
+    // The message of another user is updated by the active GM
+    if (!newMessage.isOwner && !game.users.activeGM) return ui.notifications.warn("CLEENMAIN.notification.rerollNoGM", { localize: true })
 
     // Get the dice which is rerolled (start at 0)
     const dice = Number(event.currentTarget.dataset.diceNb)
@@ -829,25 +831,45 @@ export class Rolls {
     chatData.rolls = newRolls
     roll = Roll.fromTerms([foundry.dice.terms.PoolTerm.fromRolls(newRolls)])
 
-    // If Reroll available, put the roll in actor's flags
-    if (chatData.reRollNb > 0) {
-      await newMessage.setFlag("world", "canReRoll", true)
-
-      // Get the dices
-      chatData.reRollDices = Rolls._reRollDices(chatData.result.roll)
-
-      await newMessage.setFlag("world", "reRoll", chatData)
-    } else {
-      await newMessage.setFlag("world", "canReRoll", false)
-      await newMessage.unsetFlag("world", "reRoll")
-    }
+    // If Reroll available, the dices of the new roll
+    if (chatData.reRollNb > 0) chatData.reRollDices = Rolls._reRollDices(chatData.result.roll)
 
     // Create the chat message
     let newChatMessage = await new CemChat(actor).withTemplate("systems/cleenmain/templates/chat/roll-result.hbs").withData(chatData).withRolls(chatData.rolls).create()
 
-    // Update the chat message content and rolls
+    // Update the chat message content, rolls and reroll data
+    const changes = {
+      content: newChatMessage.content,
+      rolls: [JSON.stringify(roll)],
+      reRoll: chatData.reRollNb > 0 ? JSON.parse(JSON.stringify(chatData)) : null,
+    }
+    if (newMessage.isOwner) return Rolls.updateRerolledMessage(newMessage, changes)
+    // Only its author and the GM can update a message : the active GM updates it for the owner of the actor
+    game.socket.emit(`system.${game.system.id}`, { action: "updateRerolledMessage", messageId, userId: game.user.id, changes })
+  }
 
-    await newMessage.update({ content: newChatMessage.content, rolls: [JSON.stringify(roll)] })
+  /**
+   * @description Updates a rerolled message : content, rolls, and reroll data while rerolls remain
+   * @param {ChatMessage} message
+   * @param {{content: string, rolls: string[], reRoll: Object|null}} changes
+   */
+  static async updateRerolledMessage(message, { content, rolls, reRoll }) {
+    return message.update({ content, rolls, flags: { world: { canReRoll: !!reRoll, reRoll: reRoll ?? _del } } })
+  }
+
+  /**
+   * @description Socket request of a player to update a rerolled message whose author is another user
+   * Handled by the active GM, if the player owns the actor of the message
+   * @param {{messageId: string, userId: string, changes: Object}} request
+   */
+  static async onRerollRequest({ messageId, userId, changes }) {
+    if (!game.users.activeGM?.isSelf) return
+    const message = game.messages.get(messageId)
+    const user = game.users.get(userId)
+    if (!message?.getFlag("world", "canReRoll") || !user) return
+    const actor = ChatMessage.implementation.getSpeakerActor(message.speaker)
+    if (!actor?.testUserPermission(user, "OWNER")) return
+    return Rolls.updateRerolledMessage(message, changes)
   }
 
   /**

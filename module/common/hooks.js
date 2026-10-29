@@ -5,6 +5,10 @@ import onHotbarDrop from "./macros.js"
 export default function registerHooks() {
   Hooks.once("ready", () => {
     _showUserGuide()
+    // Requests of the players handled by the GM
+    game.socket.on(`system.${game.system.id}`, (data) => {
+      if (data.action === "updateRerolledMessage") Rolls.onRerollRequest(data)
+    })
   })
 
   // Base skills and prototype token of a new actor: see CemBaseActor._preCreate

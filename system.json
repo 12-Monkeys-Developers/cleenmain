@@ -19,6 +19,7 @@
       "flags": {}
     }
   ],
+  "socket": true,
   "esmodules": [
     "cleenmain.js"
   ],
