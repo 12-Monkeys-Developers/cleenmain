@@ -96,6 +96,7 @@ export class Rolls {
       action: data,
       introText: introText,
       actingCharImg: data.actingChar.img,
+      actingCharName: data.actingChar.name,
       isPlayer: actor.isPlayer(),
       hasHeroism: actor.hasHeroismPoints(),
       hasBiotech: game.settings.get("cleenmain", "pointsbiotech"),

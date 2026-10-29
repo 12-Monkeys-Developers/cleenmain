@@ -22,6 +22,7 @@
 - Relance d'un jet de jeton non lié : le jet porte sur le personnage du jeton, et non sur celui du monde ; le message du jet est signé du nom du jeton
 - Relance par un joueur d'un jet lancé par le MJ (ou par un autre joueur) : la relance fonctionne quand un MJ est connecté, au lieu d'une erreur de permission
 - Compétence glissée sur une arme depuis un compendium, la barre latérale ou un autre personnage : l'arme est liée à la compétence du personnage de même référence, ou à la compétence ajoutée au personnage, au lieu de rester sans compétence
+- Fenêtre de jet : structure de la fenêtre d'attaque corrigée, et le portrait affiche de nouveau le nom du personnage au survol
 - Marqueur de tour : désactivé une seule fois à l'ouverture du monde, le MJ peut le réactiver
 - Ouverture du monde : l'interface du MJ n'est plus bloquée au démarrage
 - Fenêtre de jet : l'icône du bouton Annuler s'affiche
