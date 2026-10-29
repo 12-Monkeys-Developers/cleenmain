@@ -197,24 +197,24 @@ export default class CemPlayerSheet extends CemActorSheet {
   /**
    * @name _onDropSkillItem
    * @description Handle the drop of a skill on a weapon item
+   * A skill from elsewhere (sidebar, compendium, another actor) is replaced by the skill of the actor with the same reference, or else added to the actor
    * @param {*} event
    * @param {*} item
    * @returns
    */
-  _onDropSkillItem(event, item) {
+  async _onDropSkillItem(event, item) {
     event.preventDefault()
 
     // Get the target
-    const id = event.target.parentElement.dataset["itemId"]
+    const id = event.target.closest(".item")?.dataset.itemId
     const target = this.actor.items.get(id)
     if (!target || target.type !== "weapon") return super._onDropItem(event, item)
-    let targetData = foundry.utils.duplicate(target)
-    targetData.system.skillName = item.name
-    targetData.system.skillValue = this.actor.getSkillValue(item)
 
-    targetData.system.skillId = item._id
+    let skill = item.parent === this.actor ? item : this.actor.items.find((i) => i.type === "skill" && item.system.reference && i.system.reference === item.system.reference)
+    skill ??= (await this.actor.createEmbeddedDocuments("Item", [item.toObject()]))[0]
+    if (!skill) return
 
-    this.actor.updateEmbeddedDocuments("Item", [targetData])
+    return target.update({ "system.skillId": skill.id, "system.skillName": skill.name, "system.skillValue": this.actor.getSkillValue(skill) })
   }
 
   /* -------------------------------------------------- */
