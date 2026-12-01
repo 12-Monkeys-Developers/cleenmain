@@ -1,3 +1,4 @@
+import { LOG_HEAD } from "./constants.js"
 import { Rolls } from "./rolls.js"
 import { CLEENMAIN } from "./config.js"
 import onHotbarDrop from "./macros.js"
@@ -25,48 +26,56 @@ export default function registerHooks() {
     }
   })
 
+  /**
+   * @description Imports the system guide of a new version, then shows it to the GM
+   * The guide of the world is the journal flagged with its version (cleenmain.ver) : a journal of the GM with the same name is never touched
+   * The guide keeps the id of the compendium journal, so that the links to it work from one version to the next
+   * The old guide is deleted only once the new one is loaded from the compendium ; if the creation fails, the old guide is created again
+   */
   async function _showUserGuide() {
-    if (game.user.isGM) {
-      const newVer = game.system.version
-      const userGuideJournalName = "Présentation du Système Clé en main"
-      const userGuideCompendiumLabel = "systemuserguidefr"
+    if (!game.users.activeGM?.isSelf) return
+    const newVer = game.system.version
+    const userGuideJournalName = "Présentation du Système Clé en main"
+    const userGuideCompendiumLabel = "systemuserguidefr"
 
-      let currentVer = "0"
-      let oldUserGuide = game.journal.getName(userGuideJournalName)
-      if (oldUserGuide !== undefined && oldUserGuide !== null && oldUserGuide.getFlag("cleenmain", "ver") !== undefined) {
-        currentVer = oldUserGuide.getFlag("cleenmain", "ver")
-      }
-      if (newVer === currentVer) {
-        // Up to date
+    const oldUserGuide = game.journal.find((j) => j.getFlag("cleenmain", "ver") !== undefined)
+    // Up to date
+    if (oldUserGuide?.getFlag("cleenmain", "ver") === newVer) return
+
+    const newReleasePack = game.packs.find((p) => p.metadata.name === userGuideCompendiumLabel)
+    if (!newReleasePack) return console.warn(LOG_HEAD + "No compendium found for the system guide")
+    await newReleasePack.getIndex()
+    const newUserGuide = newReleasePack.index.find((j) => j.name === userGuideJournalName)
+    if (!newUserGuide) return console.warn(LOG_HEAD + "No system guide found in the compendium")
+
+    // The new guide is loaded before anything is deleted
+    const source = await newReleasePack.getDocument(newUserGuide._id)
+    if (!source) return console.warn(LOG_HEAD + "The system guide of the compendium can't be loaded")
+    const data = game.journal.fromCompendium(source, { keepId: true })
+    data.folder = oldUserGuide?.folder?.id ?? null
+    foundry.utils.setProperty(data, "flags.cleenmain.ver", newVer)
+
+    let newReleaseJournal
+    if (oldUserGuide?.id === data._id) {
+      // Same id : the old guide has to be deleted first, and is restored if the creation fails
+      const backup = oldUserGuide.toObject()
+      await oldUserGuide.delete()
+      try {
+        newReleaseJournal = await JournalEntry.implementation.create(data, { keepId: true })
+      } catch (error) {
+        console.error(LOG_HEAD + "The system guide can't be updated, the previous one is restored", error)
+        await JournalEntry.implementation.create(backup, { keepId: true })
         return
       }
-
-      let newReleasePack = game.packs.find((p) => p.metadata.name === userGuideCompendiumLabel)
-      if (newReleasePack === null || newReleasePack === undefined) {
-        console.log("No conpendium found for the system guide")
-        return
-      }
-      await newReleasePack.getIndex()
-
-      let newUserGuide = newReleasePack.index.find((j) => j.name === userGuideJournalName)
-      if (newUserGuide === undefined || newUserGuide === null) {
-        console.log("No system guide found in the compendium")
-        return
-      }
-
-      // Don't delete until we have new release Pack
-      if (oldUserGuide !== null && oldUserGuide !== undefined) {
-        await oldUserGuide.delete()
-      }
-
-      await game.journal.importFromCompendium(newReleasePack, newUserGuide._id)
-      let newReleaseJournal = game.journal.getName(newUserGuide.name)
-
-      await newReleaseJournal.setFlag("cleenmain", "ver", newVer)
-
-      // Show journal
-      await newReleaseJournal.sheet.render(true, { sheetMode: "text" })
+    } else {
+      // Guide imported by an older version, with another id : deleted once the new one exists
+      newReleaseJournal = await JournalEntry.implementation.create(data, { keepId: true })
+      if (!newReleaseJournal) return
+      await oldUserGuide?.delete()
     }
+
+    // Show journal
+    await newReleaseJournal?.sheet.render(true, { sheetMode: "text" })
   }
 }
 
