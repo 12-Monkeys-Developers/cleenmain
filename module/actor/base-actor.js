@@ -312,17 +312,18 @@ export default class CemBaseActor extends Actor {
   /**
    * @name getArmorProtection
    * @description Calculate the total of protection depending of armors and shield
+   * Rules, sheet 5 : the protections of armors don't add up, only the best active armor counts ;
+   * the shield adds its protection with the shield training, and without it only if the character has no armor
    * @returns The total of protection
    */
   getArmorProtection() {
-    let protection = this.system.health.bonusProtection ?? 0
     // Only the active armors and shields protect : the carried or stored ones are ignored
     const armors = this.items.filter((i) => i.type === "armor" && i.system.state === "active")
-    const wearsArmor = armors.some((armor) => armor.system.category !== "shield")
-    for (const armor of armors) {
-      // Rules, sheet 5 : without the shield training, the shield counts only if the character has no armor
-      if (armor.system.category === "shield" && !this.isTrainedWithShield() && wearsArmor) continue
-      protection += armor.system.protection
+    const bodyArmors = armors.filter((armor) => armor.isBodyArmor)
+    const shields = armors.filter((armor) => !armor.isBodyArmor)
+    let protection = (this.system.health.bonusProtection ?? 0) + Math.max(0, ...bodyArmors.map((armor) => armor.system.protection))
+    if (this.isTrainedWithShield() || !bodyArmors.length) {
+      for (const shield of shields) protection += shield.system.protection
     }
     return protection
   }

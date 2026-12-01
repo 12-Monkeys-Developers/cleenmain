@@ -30,6 +30,7 @@
 - Héroïsme : un jet ne reçoit plus le dé d'héroïsme quand le point n'a pas pu être dépensé ; le jet n'est pas lancé et un message en donne la raison
 - Protection : sans la formation bouclier, le bouclier protège dès que le personnage ne porte pas d'armure, même s'il en transporte une ; une armure transportée ou rangée ne l'annule plus
 - Guide du système à chaque nouvelle version : l'ancien guide n'est supprimé qu'une fois le nouveau chargé, un journal du MJ portant le même nom n'est plus supprimé, le guide reste dans son dossier et garde son identifiant, ce qui préserve les liens vers lui ; avec plusieurs MJ connectés, un seul fait la mise à jour
+- Protection : seule la meilleure armure portée compte, les protections des armures ne se cumulant pas ; le bouclier s'y ajoute comme avant
 - Marqueur de tour : désactivé une seule fois à l'ouverture du monde, le MJ peut le réactiver
 - Ouverture du monde : l'interface du MJ n'est plus bloquée au démarrage
 - Fenêtre de jet : l'icône du bouton Annuler s'affiche
