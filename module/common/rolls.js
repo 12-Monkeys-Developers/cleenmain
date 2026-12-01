@@ -164,12 +164,13 @@ export class Rolls {
         for (const input of heroismInput) {
           const newValue = input.checked
           if (newValue) {
+            // The heroism dice is added only if the point is spent : no roll otherwise, the notification explains why
+            if (!(await actor.useHeroism(1))) return
             data.useHeroism = true
             let dice = item.system.heroismBonus1d6 ? "2" : "1"
             data.formula += " + " + dice + "d6"
             data.formulaColor += " + " + dice + "d6[bronze]"
             data.applyModifiers.push(game.i18n.format("CLEENMAIN.chatmessage.heroismmodifier", { dice: dice }))
-            await actor.useHeroism(1)
           }
         }
         if (attackRoll) {

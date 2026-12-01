@@ -251,14 +251,34 @@ export default class CemBaseActor extends Actor {
 
   /**
    * @description Use nbPoints of Heroism
+   * The spendings of the same client are chained : each one reads the value written by the previous one
    * @param {*} nbPoints
+   * @returns {Promise<boolean>} true if the points are spent, or if the biotech replaces the heroism ; false if they are missing
    */
   async useHeroism(nbPoints) {
-    if (await game.settings.get("cleenmain", "pointsbiotech")) return
-    if (this.system.heroism.value == 0) return ui.notifications.warn("CLEENMAIN.notification.heroismNoMorePoints", { localize: true })
-    if (nbPoints > this.system.heroism.value) return ui.notifications.warn("CLEENMAIN.notification.heroismNotEnoughPoints", { localize: true })
-    let newValue = this.system.heroism.value - nbPoints
-    await this.update({ "system.heroism.value": newValue })
+    const spending = (this._heroismSpending ?? Promise.resolve()).then(() => this._spendHeroism(nbPoints))
+    this._heroismSpending = spending.catch(() => {})
+    return spending
+  }
+
+  /**
+   * @description Spends the heroism points, after the previous spendings
+   * @param {*} nbPoints
+   * @returns {Promise<boolean>}
+   * @private
+   */
+  async _spendHeroism(nbPoints) {
+    if (game.settings.get("cleenmain", "pointsbiotech")) return true
+    if (this.system.heroism.value === 0) {
+      ui.notifications.warn("CLEENMAIN.notification.heroismNoMorePoints", { localize: true })
+      return false
+    }
+    if (nbPoints > this.system.heroism.value) {
+      ui.notifications.warn("CLEENMAIN.notification.heroismNotEnoughPoints", { localize: true })
+      return false
+    }
+    await this.update({ "system.heroism.value": this.system.heroism.value - nbPoints })
+    return true
   }
 
   async useBiotech() {
