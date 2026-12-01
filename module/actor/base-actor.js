@@ -316,16 +316,14 @@ export default class CemBaseActor extends Actor {
    */
   getArmorProtection() {
     let protection = this.system.health.bonusProtection ?? 0
-    const armors = this.items.filter((i) => i.type === "armor")
-    armors.forEach((armor) => {
-      if (armor.system.category !== "shield" && armor.system.state === "active") protection += parseInt(armor.system.protection)
-      if (armor.system.category === "shield" && armor.system.state === "active") {
-        if (this.isTrainedWithShield()) protection += parseInt(armor.system.protection)
-        else {
-          if (armors.length == 1) protection += parseInt(armor.system.protection)
-        }
-      }
-    })
+    // Only the active armors and shields protect : the carried or stored ones are ignored
+    const armors = this.items.filter((i) => i.type === "armor" && i.system.state === "active")
+    const wearsArmor = armors.some((armor) => armor.system.category !== "shield")
+    for (const armor of armors) {
+      // Rules, sheet 5 : without the shield training, the shield counts only if the character has no armor
+      if (armor.system.category === "shield" && !this.isTrainedWithShield() && wearsArmor) continue
+      protection += armor.system.protection
+    }
     return protection
   }
 

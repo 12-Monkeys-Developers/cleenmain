@@ -27,6 +27,7 @@
 - Atouts automatisés : les bonus de protection de plusieurs atouts s'additionnent ; une valeur saisie en texte ("2") est additionnée et non plus mise bout à bout ; un atout de bonus de dégâts sur un PNJ ne provoque plus d'erreur
 - Suppression d'une compétence : les armes qui l'utilisaient en sont toutes détachées avant la suppression
 - Héroïsme : un jet ne reçoit plus le dé d'héroïsme quand le point n'a pas pu être dépensé ; le jet n'est pas lancé et un message en donne la raison
+- Protection : sans la formation bouclier, le bouclier protège dès que le personnage ne porte pas d'armure, même s'il en transporte une ; une armure transportée ou rangée ne l'annule plus
 - Marqueur de tour : désactivé une seule fois à l'ouverture du monde, le MJ peut le réactiver
 - Ouverture du monde : l'interface du MJ n'est plus bloquée au démarrage
 - Fenêtre de jet : l'icône du bouton Annuler s'affiche
