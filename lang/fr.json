@@ -219,7 +219,9 @@
             "weaponNoSkill": "Cette arme n'a pas de compétence associée : déverrouillez la feuille puis glissez-déposez la compétence sur la ligne de l'arme.",
             "macroWeaponUnavailable": "L'arme de cette macro est introuvable, ou vous ne possédez pas son personnage.",
             "heroismNotEnoughPoints": "Vous n'avez pas assez de points d'héroïsme !",
-            "rerollNoGM": "Un MJ doit être connecté pour relancer un dé de ce message."
+            "rerollNoGM": "Un MJ doit être connecté pour relancer un dé de ce message.",
+            "armorAlreadyActive": "Impossible de porter « {name} » en plus de « {other} » : les protections des armures ne se cumulent pas. Changez d'abord l'état de « {other} ».",
+            "armorAddedInBag": "« {name} » va dans le sac, car le personnage porte déjà « {other} »."
         },
         "npcskill":{
             "physical": {

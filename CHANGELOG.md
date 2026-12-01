@@ -5,6 +5,7 @@
 - Guide du système complété et illustré de copies d'écran : véhicules, suivi de combat, macros d'armes, héroïsme, mal en point, formations, atouts automatisés, primes et pénalités, relances, calcul des dégâts et armes explosives
 - Fiches : le cadenas de verrouillage est remplacé par un interrupteur dans la barre de titre
 - Macros d'attaque : glisser une arme dans la barre rapide crée de nouveau une macro (clic : attaque, Maj + clic : dégâts, Ctrl + clic : fiche de l'arme), y compris depuis une fiche de PJ verrouillée
+- Armures : un personnage ne porte qu'une armure à la fois, bouclier mis à part, car les protections ne se cumulent pas ; porter une seconde armure est refusé avec un message, et une armure ajoutée à un personnage qui en porte déjà une va dans le sac
 
 ## Corrections
 - Relance depuis le chat : le dé relancé est bien celui choisi, dans sa couleur, et le résultat du jet est mis à jour

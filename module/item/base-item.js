@@ -11,6 +11,56 @@ export default class CemBaseItem extends Item {
   }
 
   /**
+   * @description An armor which is not a shield : the protections of armors don't add up (rules, sheet 5), a single one can be active
+   * @returns {boolean}
+   */
+  get isBodyArmor() {
+    return this.type === "armor" && this.system.category !== "shield"
+  }
+
+  /**
+   * @description The other active armor of the actor, which prevents this armor from being active
+   * @param {string} category The category this armor will have
+   * @returns {Item|undefined}
+   */
+  _otherActiveArmor(category) {
+    if (this.type !== "armor" || category === "shield") return
+    // An actor being created (import, duplicate) keeps its armors as they are : it is not yet in its collection
+    const actor = this.parent
+    if (!(actor?.isToken || actor?.collection?.has(actor.id))) return
+    return actor.items.find((i) => i.id !== this.id && i.isBodyArmor && i.system.state === "active")
+  }
+
+  /**
+   * @inheritDoc
+   * A new armor of an actor which already wears an armor is put in the bag instead of being active
+   */
+  async _preCreate(data, options, user) {
+    if ((await super._preCreate(data, options, user)) === false) return false
+    if (this.system.state !== "active") return
+    const other = this._otherActiveArmor(this.system.category)
+    if (!other) return
+    this.updateSource({ "system.state": "equipped" })
+    ui.notifications.info("CLEENMAIN.notification.armorAddedInBag", { format: { name: this.name, other: other.name } })
+  }
+
+  /**
+   * @inheritDoc
+   * An armor can't become active while the actor already wears another one
+   */
+  async _preUpdate(changes, options, user) {
+    if ((await super._preUpdate(changes, options, user)) === false) return false
+    const state = foundry.utils.getProperty(changes, "system.state") ?? this.system.state
+    const category = foundry.utils.getProperty(changes, "system.category") ?? this.system.category
+    const wasBodyArmorActive = this.isBodyArmor && this.system.state === "active"
+    if (state !== "active" || wasBodyArmorActive) return
+    const other = this._otherActiveArmor(category)
+    if (!other) return
+    ui.notifications.warn("CLEENMAIN.notification.armorAlreadyActive", { format: { name: this.name, other: other.name } })
+    return false
+  }
+
+  /**
    * @name weaponSkillName
    * @description For weapon Item, get the Name
    * @param {*} actor
