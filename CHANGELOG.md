@@ -34,6 +34,7 @@
 - Marqueur de tour : désactivé une seule fois à l'ouverture du monde, le MJ peut le réactiver
 - Ouverture du monde : l'interface du MJ n'est plus bloquée au démarrage
 - Fenêtre de jet : l'icône du bouton Annuler s'affiche
+- Jeton non lié : sa fiche peut de nouveau être verrouillée quand celle du personnage d'origine est déverrouillée
 - Infobulles du cadenas de verrouillage des fiches et de la valeur d'une compétence affichées correctement
 - Langue : le système n'est fourni qu'en français, y compris lorsque Foundry est en anglais
 - Fiches verrouillées : la tactique et les traits des PNJ et la description des atouts affichent les liens, jets intégrés et secrets

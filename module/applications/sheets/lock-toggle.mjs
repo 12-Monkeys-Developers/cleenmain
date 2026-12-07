@@ -27,11 +27,11 @@ export default function renderLockToggle(sheet) {
 /**
  * @description Locks or unlocks the sheet of a document, as shown by the switch : the update renders the sheet again
  * The wanted state is applied rather than toggled, so that two quick clicks don't read a flag still being updated
+ * Locking stores false instead of removing the flag : an unlinked token would otherwise get back the flag of its base actor
  * @param {ClientDocument} document
  * @param {boolean} unlocked
  */
 async function setLock(document, unlocked) {
   if (unlocked === document.isUnlocked) return
-  if (unlocked) await document.setFlag(game.system.id, "SheetUnlocked", "SheetUnlocked")
-  else await document.unsetFlag(game.system.id, "SheetUnlocked")
+  await document.setFlag(game.system.id, "SheetUnlocked", unlocked)
 }
