@@ -37,3 +37,16 @@
         }
     }
 }
+// Biography texts in edit mode : the editor follows the height of its content (core "content-sized" behaviour),
+// with a minimum height to type in. Specific enough to override the height: 100% of the sheet editors.
+.cleenmain.sheet .window-content .tab-bio prose-mirror.editor {
+  height: auto;
+  min-height: @editor-height;
+  .editor-container {
+    flex: none;
+  }
+  .editor-content {
+    position: unset;
+    min-height: @editor-height;
+  }
+}

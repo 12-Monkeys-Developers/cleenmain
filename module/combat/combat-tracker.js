@@ -3,7 +3,7 @@ export default class CemCombatTracker extends foundry.applications.sidebar.tabs.
     actions: {
       combatantAct: CemCombatTracker.#onCombatantAct,
     },
-  };
+  }
 
   /** @override */
   static PARTS = {
@@ -17,26 +17,28 @@ export default class CemCombatTracker extends foundry.applications.sidebar.tabs.
     footer: {
       template: "templates/sidebar/tabs/combat/footer.hbs",
     },
-  };
+  }
 
   /** @override */
   async _prepareTurnContext(combat, combatant, index) {
-    const turn = await super._prepareTurnContext(combat, combatant, index);
-    turn.hasActed = combatant.getFlag("world", "hasActed");
-    turn.isPlayer = combatant.actor.type == "player";
-    turn.isNpc = combatant.actor.type == "npc";
-    return turn;
+    const turn = await super._prepareTurnContext(combat, combatant, index)
+    turn.hasActed = combatant.getFlag("world", "hasActed")
+    turn.isPlayer = combatant.actor?.type == "player"
+    turn.isNpc = combatant.actor?.type == "npc"
+    return turn
   }
 
   /* -------------------------------------------------- */
   /*   Actions                                          */
-  /* -------------------------------------------------- */ /**
+  /* -------------------------------------------------- */
+
+  /**
    * Handle clicking on combattant.
    * @this {CombatTracker}
    * @param {...any} args
    */
   static #onCombatantAct(...args) {
-    return this._onAct(...args);
+    return this._onAct(...args)
   }
 
   /**
@@ -44,11 +46,12 @@ export default class CemCombatTracker extends foundry.applications.sidebar.tabs.
    * @param {*} event
    */
   async _onAct(event, target) {
-    event.preventDefault();
-    const combat = this.viewed;
-    const combatant = combat.combatants.get(target.dataset.combatantId);
+    event.preventDefault()
+    const combat = this.viewed
+    const combatant = combat.combatants.get(target.dataset.combatantId)
 
-    if (!combatant.flags.world.hasActed) await combatant.setFlag("world", "hasActed", true);
-    else await combatant.setFlag("world", "hasActed", false);
+    if (!combatant) return
+    const hasActed = combatant.getFlag("world", "hasActed") ?? false
+    await combatant.setFlag("world", "hasActed", !hasActed)
   }
 }

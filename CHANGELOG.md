@@ -1,3 +1,63 @@
+# Version 4.0.0
+## Fonctionnalités
+- Réussite et échec automatiques : la carte du jet signale quand les trois dés du test (rouge et blancs) indiquent 6 ou 1, sans compter les dés d'héroïsme, d'atout ou de biotech
+- Guide du système : paragraphe sur la réussite et l'échec automatiques
+- Guide du système complété et illustré de copies d'écran : véhicules, suivi de combat, macros d'armes, héroïsme, mal en point, formations, atouts automatisés, primes et pénalités, relances, calcul des dégâts et armes explosives
+- Fiches : le cadenas de verrouillage est remplacé par un interrupteur dans la barre de titre
+- Macros d'attaque : glisser une arme dans la barre rapide crée de nouveau une macro (clic : attaque, Maj + clic : dégâts, Ctrl + clic : fiche de l'arme), y compris depuis une fiche de PJ verrouillée
+- Armures : un personnage ne porte qu'une armure à la fois, bouclier mis à part, car les protections ne se cumulent pas ; porter une seconde armure est refusé avec un message, et une armure ajoutée à un personnage qui en porte déjà une va dans le sac
+
+## Corrections
+- Relance depuis le chat : le dé relancé est bien celui choisi, dans sa couleur, et le résultat du jet est mis à jour
+- Relance des dégâts : les PNJ conservent leur bonus de dégâts et leur Attaque mortelle, le bonus mal en point et les armes explosives sont pris en compte ; les dés explosifs sont relancés si le nombre de 6 change
+- PNJ boss mal en point : les jets Mental et Physique fonctionnent à nouveau
+- Nouveau PJ : jeton lié, vision activée et disposition neutre ; compétences de base créées en même temps que le personnage, sans doublon
+- Armes : une nouvelle arme est de mêlée par défaut, et les armes sans type valide sont considérées de mêlée
+- Atouts à usages multiples : les cases d'usage s'affichent sans provoquer d'erreur chez les joueurs qui ne possèdent pas le personnage
+- Fenêtre de jet : avec deux fenêtres ouvertes en même temps, chacune utilise ses propres réglages (modificateur, héroïsme, primes, pénalités)
+- Attaque avec une arme sans compétence : un message explique comment lier la compétence, au lieu de ne rien faire
+- Dégâts : les bonus à deux chiffres et les malus de la formule de l'arme sont pris en compte, et la valeur fixe d'une arme de PNJ n'est plus comptée deux fois
+- Armes à plus de 3d6 : les dés supplémentaires sont lancés et ajoutés aux dégâts, comme le prévoient les règles
+- Suivi de combat : ordre PJ, PNJ puis véhicules ; l'heure du monde avance de nouveau à chaque round ; plus d'erreur pour un combattant sans personnage
+- Nombre de joueurs : le changer ne provoque plus d'erreur chez les joueurs connectés ; l'héroïsme maximum des PJ et la santé des PNJ des fiches ouvertes sont mis à jour aussitôt
+- Relance d'un jet de jeton non lié : le jet porte sur le personnage du jeton, et non sur celui du monde ; le message du jet est signé du nom du jeton
+- Relance par un joueur d'un jet lancé par le MJ (ou par un autre joueur) : la relance fonctionne quand un MJ est connecté, au lieu d'une erreur de permission
+- Compétence glissée sur une arme depuis un compendium, la barre latérale ou un autre personnage : l'arme est liée à la compétence du personnage de même référence, ou à la compétence ajoutée au personnage, au lieu de rester sans compétence
+- Fenêtre de jet : structure de la fenêtre d'attaque corrigée, et le portrait affiche de nouveau le nom du personnage au survol
+- Jet d'atout biotech : le jet est joint au message, ce qui affiche les dés de Dice So Nice et joue le son des dés
+- Atouts automatisés : les bonus de protection de plusieurs atouts s'additionnent ; une valeur saisie en texte ("2") est additionnée et non plus mise bout à bout ; un atout de bonus de dégâts sur un PNJ ne provoque plus d'erreur
+- Suppression d'une compétence : les armes qui l'utilisaient en sont toutes détachées avant la suppression
+- Héroïsme : un jet ne reçoit plus le dé d'héroïsme quand le point n'a pas pu être dépensé ; le jet n'est pas lancé et un message en donne la raison
+- Protection : sans la formation bouclier, le bouclier protège dès que le personnage ne porte pas d'armure, même s'il en transporte une ; une armure transportée ou rangée ne l'annule plus
+- Guide du système à chaque nouvelle version : l'ancien guide n'est supprimé qu'une fois le nouveau chargé, un journal du MJ portant le même nom n'est plus supprimé, le guide reste dans son dossier et garde son identifiant, ce qui préserve les liens vers lui ; avec plusieurs MJ connectés, un seul fait la mise à jour
+- Protection : seule la meilleure armure portée compte, les protections des armures ne se cumulant pas ; le bouclier s'y ajoute comme avant
+- Marqueur de tour : désactivé une seule fois à l'ouverture du monde, le MJ peut le réactiver
+- Ouverture du monde : l'interface du MJ n'est plus bloquée au démarrage
+- Fenêtre de jet : l'icône du bouton Annuler s'affiche
+- Jeton non lié : sa fiche peut de nouveau être verrouillée quand celle du personnage d'origine est déverrouillée
+- Infobulles du cadenas de verrouillage des fiches et de la valeur d'une compétence affichées correctement
+- Langue : le système n'est fourni qu'en français, y compris lorsque Foundry est en anglais
+- Fiches verrouillées : la tactique et les traits des PNJ et la description des atouts affichent les liens, jets intégrés et secrets
+- Cartes de dégâts et de biotech : l'infobulle des dés s'affiche et le caractère « > » parasite disparaît
+- Visibilité des jets : le mode choisi dans le chat de Foundry V14 (public, MJ, aveugle, privé) est appliqué aux cartes de jet
+- Points biotech : le dé biotech s'affiche en jaune, la formule du jet est juste, et une relance garde le même dé biotech au lieu d'en ajouter un ; la relance d'une attaque avec bonus de dégâts ne plante plus
+- Fiches et cartes du tchat : infobulles de Foundry au lieu des infobulles du navigateur
+- Fiche de PJ déverrouillée : la case 6+ d'une arme se coche de nouveau depuis l'onglet Combat
+- Fiches : les cases ont la même taille en mode Lecture et en mode Écriture
+- Fiches d'acteur et d'objet : plus de roue crantée inutile dans la barre de titre
+- Fiche de PNJ : plus d'espace vide entre les atouts et la biographie, et en mode Écriture les éditeurs ne masquent plus les titres Description, Équipement, Tactique et Traits ; « Défense : » reste sur une ligne et « Nouvelle compétence » et « Nouvel atout » ont la présentation de « Nouvelle arme »
+- Fiches : les textes riches (biographie et notes du PJ, biographie du PNJ, description du véhicule et des objets) s'affichent en lecture et s'éditent par le bouton crayon de l'éditeur ; les notes du PJ restent modifiables fiche verrouillée
+- Onglet Biographie en mode Écriture : les éditeurs s'agrandissent avec le texte, avec une hauteur minimale pour la saisie
+- Fiche de PNJ : la défense sans armure s'affiche « Sans armure » au lieu de « No armor », y compris pour les PNJ existants et ceux des aventures
+- Fiche de PNJ en mode Lecture : pas d'espace sous le nom quand l'activité est vide, le niveau n'est plus modifiable, et le portrait est limité à 180 × 220 pixels
+- Fiche de PNJ : le texte des champs de saisie est centré
+- Fiche de PNJ déverrouillée : la suppression d'une compétence fonctionne de nouveau
+- Fiche de véhicule : Résistance et Protection sur une ligne, les deux dégâts sur une ligne, Vitalité/Structure seule sur sa ligne, puis Attaque, Défense et Poursuite sur une ligne ; les libellés ne sont plus coupés ; le portrait est limité à 180 × 220 pixels ; la description occupe toute la largeur et la hauteur restantes, les champs des dégâts sont plus étroits et le texte des champs est centré
+- Thème sombre : le bouton crayon des zones de texte riche est de nouveau visible au survol
+- Cartes de jet du tchat : le portrait reste dans le cadre arrondi du titre, et le texte du titre est centré verticalement et horizontalement
+- Fiches d'objet verrouillées : la description s'affiche dans la police du texte, et le titre Description est masqué quand elle est vide
+- Nettoyage : suppression du code mort (fiche inutilisée, ancienne fenêtre de jet, champ malus des armures, helpers Handlebars inutilisés ou remplacés par ceux de Foundry…)
+
 # Version 3.2.0
 - Compatibilité Foundry V14
 

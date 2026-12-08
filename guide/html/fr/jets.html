@@ -1,0 +1,102 @@
+<div class="systemguide">
+  <h2>Jets de dés</h2>
+  <p>Les jets de compétence sont effectués en cliquant sur le symbole <i class="fas fa-dice"></i>.</p>
+  <div class="guide-row">
+    <div class="guide-image guide-image-card"><img src="@@img:dialogue-competence@@" alt="Fenêtre d'un jet de compétence" /></div>
+    <div>
+      <p>Une fenetre apparaît, dans laquelle vous pouvez préciser l'utilisation d'un point d'héroïsme pour rajouter 1d6. Attention: le point sera automatiquement dépensé depuis la réserve du personnage.</p>
+      <p>La formule affichée tient déjà compte de la compétence, des bonus d'atouts, du malus d'armure pour une compétence physique et du malus de l'état mal en point ; son survol en donne le détail. La fenêtre propose aussi :</p>
+      <ul>
+        <li>un <strong>modificateur</strong> libre, ajouté au jet ;</li>
+        <li>le <strong>nombre de relances possibles</strong> que le personnage pourra faire depuis le tchat (voir plus bas).</li>
+      </ul>
+    </div>
+  </div>
+  <p>Les dés du test ont chacun leur couleur : le dé rouge et les deux dés blancs du test, le dé bronze de l'héroïsme et le dé vert d'un atout.</p>
+
+  <h3>Réussite et échec automatiques</h3>
+  <div class="guide-row">
+    <div class="guide-image guide-image-card"><img src="@@img:carte-reussite-auto@@" alt="Carte d'une réussite automatique" /></div>
+    <div>
+      <p>Comme le prévoient les règles, l'action est automatiquement réussie si les trois dés du test – le dé rouge et les deux dés blancs – indiquent 6, et automatiquement ratée s'ils indiquent tous 1. La carte du jet l'indique alors, quelle que soit la difficulté. Les dés ajoutés au test (héroïsme, atout, biotech) ne sont pas pris en compte.</p>
+    </div>
+  </div>
+
+  <h3>Jets d'attaque</h3>
+  <div class="guide-row">
+    <div class="guide-image guide-image-card"><img src="@@img:dialogue-attaque@@" alt="Fenêtre d'une attaque" /></div>
+    <div>
+      <p>L'icône <i class="fas fa-dice"></i> de la colonne <em>Attaque</em> ouvre la fenêtre d'attaque. En plus du modificateur et de l'héroïsme, elle propose :</p>
+      <ul>
+        <li>un <strong>bonus aux dégâts</strong> de 1d6, 2d6 ou 3d6, lancé en plus des dégâts de l'arme ;</li>
+        <li>les <strong>primes</strong> et les <strong>pénalités</strong> de l'action (voir ci-dessous). Le survol de chaque libellé rappelle la règle.</li>
+      </ul>
+      <p>Si le personnage n'est pas formé à la catégorie de l'arme, les pénalités sont pré-remplies : une Difficulté et un Risque pour une arme de guerre, ou pour une arme lourde quand il n'est formé qu'aux armes de guerre ; deux Difficultés et un Risque pour une arme lourde sans aucune des deux formations.</p>
+    </div>
+  </div>
+  <p>Le nombre de relances d'une attaque est celui de l'arme (champ <em>Relances</em>). L'icône <i class="fas fa-dice"></i> de la colonne <em>Dégâts</em> d'un PJ lance les dégâts seuls, par exemple quand l'attaque a été jouée à la main.</p>
+
+  <h3>Primes et pénalités</h3>
+  <p>Toutes les primes sont gérées.</p>
+  <p>Toutes les pénalités sont gérées sauf Risque qui reste à la discrétion du MJ.</p>
+  <table class="guide-table">
+    <tr><th>Prime ou pénalité</th><th>Effet dans Foundry</th></tr>
+    <tr><td>Efficacité</td><td>+2 au jet par Efficacité.</td></tr>
+    <tr><td>Difficulté</td><td>-2 au jet par Difficulté.</td></tr>
+    <tr><td>Attaque meurtrière</td><td>+1d6 aux dégâts par Attaque meurtrière.</td></tr>
+    <tr><td>Attaques multiples</td><td>Les dégâts sont divisés par 2, arrondis au supérieur.</td></tr>
+    <tr><td>Blessure légère</td><td>Les dégâts sont divisés par 2, arrondis au supérieur.</td></tr>
+    <tr><td>Prudence</td><td>+2 au prochain test de Défense par Prudence (voir ci-dessous).</td></tr>
+    <tr><td>Danger</td><td>-2 au prochain test de Défense par Danger (voir ci-dessous).</td></tr>
+    <tr><td>Risque</td><td>Rappelé sur la carte ; l'incident est laissé au MJ.</td></tr>
+    <tr><td>Rapidité, Lenteur</td><td>Avec les règles avancées, rappelées sur la carte.</td></tr>
+  </table>
+
+  <h3>Prudence et Danger</h3>
+  <div class="guide-row">
+    <div class="guide-image guide-image-half"><img src="@@img:pj-prudence@@" alt="Prudence en attente à côté des protections" /></div>
+    <div class="guide-image guide-image-card"><img src="@@img:carte-defense-prudence@@" alt="Test de Défense avec le bonus de Prudence" /></div>
+  </div>
+  <p>Une Prudence ou un Danger choisi lors d'une attaque est mis en attente sur la feuille : le nombre s'affiche à côté du total des <em>Protections</em>, dans l'onglet Combat. Le prochain test de Défense du personnage reçoit +2 par Prudence, ou -2 par Danger, puis la réserve diminue d'un cran à chaque test de Défense.</p>
+
+  <h3>La carte de résultat</h3>
+  <div class="guide-row">
+    <div class="guide-image guide-image-card"><img src="@@img:carte-attaque@@" alt="Carte d'une attaque avec un dé à relancer" /></div>
+    <div>
+      <p>La carte rappelle les modificateurs appliqués (héroïsme, primes, pénalités, état mal en point), la formule et le résultat. Le survol de la formule ou du résultat affiche le détail des dés.</p>
+      <p>Pour une attaque, la carte donne aussi la formule et le résultat des dégâts.</p>
+    </div>
+  </div>
+
+  <h3>Relances</h3>
+  <div class="guide-row">
+    <div class="guide-image guide-image-card"><img src="@@img:carte-relance@@" alt="Carte après la relance d'un dé" /></div>
+    <div>
+      <p>Quand des relances sont possibles, la carte affiche leur nombre et une rangée de dés, chacun de sa couleur. Cliquez sur un dé pour le relancer : la carte est mise à jour avec la nouvelle face, le nouveau total et, pour une attaque, les nouveaux dégâts. Seuls le MJ et le propriétaire du personnage peuvent relancer.</p>
+      <p>Quand toutes les relances sont faites, la rangée de dés disparaît et la carte indique le nombre de relances faites.</p>
+    </div>
+  </div>
+
+  <h3>Le calcul des dégâts</h3>
+  <p>Comme le prévoient les règles, les dégâts d'une attaque sont lus sur les dés du jet d'attaque :</p>
+  <ul>
+    <li>une arme à 1d6 prend le dé rouge, une arme à 2d6 les deux dés blancs, une arme à 3d6 les trois dés ;</li>
+    <li>au-delà de 3d6, les dés supplémentaires sont lancés et ajoutés ;</li>
+    <li>s'y ajoutent le bonus fixe de l'arme et, pour un PJ, son bonus aux dégâts au corps-à-corps ou à distance ;</li>
+    <li>le dé d'héroïsme d'un PJ s'ajoute aussi aux dégâts ;</li>
+    <li>puis viennent le bonus aux dégâts choisi dans la fenêtre, les Attaques meurtrières et le bonus d'un atout pour un personnage mal en point.</li>
+  </ul>
+  <p>Lors d'une relance, les dés déjà lancés pour ces bonus sont conservés : seule la face relancée change.</p>
+
+  <h3>Armes explosives</h3>
+  <div class="guide-row">
+    <div class="guide-image guide-image-half"><img src="@@img:infobulle-degats@@" alt="Détail des dégâts d'une arme explosive" /></div>
+    <div>
+      <p>Avec une arme cochée <em>6+</em>, chaque 6 obtenu sur un dé de dégâts ajoute 1d6, qui est relancé et ajouté tant qu'il fait 6. Les Attaques meurtrières et le bonus de mal en point explosent aussi.</p>
+      <p>Si une relance change le nombre de 6, les dés explosifs sont relancés pour le nouveau nombre ; sinon ils sont conservés.</p>
+    </div>
+  </div>
+
+  <h3>Visibilité des jets</h3>
+  <p>Les jets des PJs suivent le mode de jet choisi dans le tchat (public, privé MJ, aveugle, privé). Les jets des PNJs lancés par le MJ suivent l'option <em>Visibilité des jets des PNJs</em> (voir @@page:options@@).</p>
+</div>

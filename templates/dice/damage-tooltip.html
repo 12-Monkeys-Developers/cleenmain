@@ -4,7 +4,7 @@
             <div class="dice">
                 <header class="part-header flexrow">
                     <span class="part-formula">{{this.source}}</span>
-                    {{#if (isNotEmptyString this.total)}}
+                    {{#if this.total}}
                         <span class="part-total">{{this.total}}</span>
                     {{/if}}
                 </header>

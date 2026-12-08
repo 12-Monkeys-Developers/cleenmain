@@ -1,7 +1,7 @@
 <div class="cem-dialog">
     <div class="intro">
       {{#if (ne actingCharImg "icons/svg/mystery-man.svg")}}
-      <div class="introImg"><img src="{{actingCharImg}}" title="{{actingCharName}}" /></div>
+      <div class="introImg"><img src="{{actingCharImg}}" data-tooltip="{{actingCharName}}" /></div>
       {{/if}}
       <div class="introtext">{{introText}}</div>
     </div>
@@ -13,7 +13,7 @@
       <input class="modifierChange" data-field="modifierChange" name="modifier" type="number" value="" />
     </div>
 
-    {{#ifn skillRoll}}
+    {{#unless skillRoll}}
     <div class="rollmodifier">
       <label>{{localize "CLEENMAIN.dialog.damageBonus"}}</label>
       <select class="damageBonus">
@@ -23,9 +23,9 @@
         <option value="3">3d6</option>
       </select>
     </div>
-    {{/ifn}}
+    {{/unless}}
 
-    {{#ifn damageRoll}}
+    {{#unless damageRoll}}
       {{#if isPlayer}}
         {{#if hasHeroism}}
         <div class="heroismmodifier">
@@ -39,14 +39,14 @@
         </div>
         {{/if}}
       {{/if}}
-    {{/ifn}}
+    {{/unless}}
   
-    {{#ifn attackRoll}}
+    {{#unless attackRoll}}
         <div class="roll rollmodifier">
           <label>{{localize "CLEENMAIN.dialog.nbReroll"}}</label>
           <input type="number" class="nbReroll" name="nbReroll" min="0" max="10" value="0" />
         </div>
-    {{/ifn}}
+    {{/unless}}
 
     {{#if attackRoll}}
     <div class="bonus">
@@ -79,7 +79,7 @@
           <input type="number" class="caution" name="caution" min="0" max="10" value="0" />
         </td>
       </tr>
-      {{#if (isSettingEnabled "advancedRules")}}
+      {{#if advancedRules}}
       <tr>
         <td class="tooltip bonus-label" data-tooltip="{{localize
             "CLEENMAIN.bonus.quick.description"}}">
@@ -124,7 +124,7 @@
           <input type="number" class="risk" name="risk" min="0" max="1" value="{{action.risk}}" /></td>
       </tr>
   
-      {{#if (isSettingEnabled "advancedRules")}}
+      {{#if advancedRules}}
       <tr>
         <td class="tooltip bonus-label" data-tooltip="{{localize
             "CLEENMAIN.penalty.slowness.description"}}">{{localize "CLEENMAIN.penalty.slowness.label"}}
@@ -136,6 +136,5 @@
       </tr>
       {{/if}}
     </table>
-  </div>
-  {{/if}}
-  </div>
+    {{/if}}
+</div>

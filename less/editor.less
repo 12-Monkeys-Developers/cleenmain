@@ -1,0 +1,10 @@
+// Bouton crayon des éditeurs repliés (prose-mirror toggled) : les zones d'édition gardent un fond clair
+// (@edit-background) quel que soit le thème, le bouton garde donc les couleurs du thème clair
+.cleenmain prose-mirror button.toggle {
+  --button-background-color: @editactive-background;
+  --button-border-color: @core-main-color;
+  --button-text-color: @core-main-color;
+  --button-hover-background-color: @editactive-background;
+  --button-hover-border-color: @core-main-color;
+  --button-hover-text-color: black;
+}

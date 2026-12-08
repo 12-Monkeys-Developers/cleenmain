@@ -1,8 +1,9 @@
 <div class="item-content">
-  <div class="field-name">{{localize "CLEENMAIN.label.description"}}</div>
   {{#if unlocked}}
-    {{formInput systemFields.description enriched=descriptionhtml value=system.description}}
-  {{else}}
+    <div class="field-name">{{localize "CLEENMAIN.label.description"}}</div>
+    {{formInput systemFields.description enriched=descriptionhtml value=system.description toggled=true}}
+  {{else if system.description}}
+    <div class="field-name">{{localize "CLEENMAIN.label.description"}}</div>
     {{{descriptionhtml}}}
   {{/if}}
 </div>

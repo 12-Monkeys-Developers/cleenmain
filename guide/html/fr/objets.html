@@ -1,0 +1,71 @@
+<div class="systemguide">
+  <h2>Objets</h2>
+  <p>Vous pouvez ajouter les atouts, une arme, une armure ou un équipement de deux manières:</p>
+  <ul>
+    <li>Soit en créant un objet du bon type, puis en l'attribuant au personnage en faisant un glisser-déposer vers sa feuille,</li>
+    <li>Soit en les créant directement dans la section correspondante de la feuille d'un personnage en cliquant sur <i class="fas fa-plus"></i>.</li>
+  </ul>
+  <div class="guide-row">
+    <div class="guide-image guide-image-half"><img src="@@img:pj-equipement@@" alt="Onglet Équipement de la feuille de PJ" /></div>
+    <div>
+      <p>Les objets apparaissent dans l'onglet "équipement". Lorsque la feuille est verrouillée, une icône indique l'état de l'objet:</p>
+      <ul>
+        <li><i class="fas fa-hand"></i> : L'objet est en main, l'armure est portée, on considère que l'objet est actif.</li>
+        <li><i class="fas fa-backpack"></i> : L'objet est dans un sac ou une poche, il est rapidement utilisable.</li>
+        <li><i class="fas fa-house"></i> : L'objet est rangé, chez soi ou en tout autre endroit qui n'est pas immédiatement accessible.</li>
+      </ul>
+      <p>Il suffit de cliquer sur l'icône pour modifier l'état d'un objet. Cliquer sur le nom d'un objet déplie sa description.</p>
+      <p>Seules les armes et armures marquées <i class="fas fa-hand"></i> apparaîtront dans l'onglet combat.</p>
+    </div>
+  </div>
+
+  <h3>Atouts</h3>
+  <p>Les atouts sont matérialisés par des items. Vous pouvez créer des atouts dans l'onglet "objets" de Foundry, puis les glisser-déposer vers les personnages qui en disposent. Vous pouvez aussi créer directement l'atout dans une feuille de personnage déverrouillée.</p>
+  <div class="guide-row">
+    <div class="guide-image guide-image-half"><img src="@@img:atout@@" alt="Feuille d'atout" /></div>
+    <div>
+      <p>Lorsque que vous ouvrez un atout, vous pouvez en modifier la description : déverrouillez la feuille, survolez la description et cliquez sur le bouton <i class="fas fa-edit"></i>. Feuille verrouillée, la description s'affiche en lecture seule, et le titre <em>Description</em> disparaît si elle est vide. Si l'atout est à usage limité (par exemple 1 fois par jour), cochez la case correspondante. Lorsque l'atout sera affecté à un personnage, une case apparaîtra à côté de l'atout sur la feuille de personnage qui permet de tracer l'utilisation de l'atout. Certains atouts fournis par les aventures ont deux ou trois cases d'usage.</p>
+    </div>
+  </div>
+  <div class="guide-image"><img src="@@img:pj-atouts@@" alt="Onglet Atouts de la feuille de PJ" /></div>
+  <p>Les atouts affectés à un personnage apparaissent dans l'onglet "Atouts". Lorsque la feuille est déverrouillée, vous avez accès à des icônes pour modifier l'atout ou le supprimer. Vous avez aussi accès à la case "appris", qui permet de préciser que l'atout a été débloqué par le personnage lors d'une progression.</p>
+
+  <h3>Atouts automatisés</h3>
+  <p>Les atouts des aventures et des modules de la gamme (Le roi des gobelins, Pax Elfica, World War Korea…) peuvent porter des effets que le système applique lui-même. Sur un PJ, l'effet n'est actif que si l'atout est coché <em>appris</em> ; sur un PNJ, il l'est toujours. Ces effets ne se règlent pas depuis la feuille de l'atout :</p>
+  <ul>
+    <li>bonus à la vitalité maximale, à la protection, aux dégâts au corps-à-corps ou à distance ;</li>
+    <li>bonus fixe à une compétence ou à toutes les compétences, ou 1d6 de plus (le dé vert) aux tests d'une compétence ;</li>
+    <li>2d6 au lieu de 1d6 quand le personnage dépense un point d'héroïsme sur une compétence ;</li>
+    <li>pour un personnage mal en point : bonus au lieu du malus de 2, dégâts supplémentaires, pas de malus de blessures aux tests de Résistance, 2d6 d'héroïsme sur une compétence ;</li>
+    <li>deux ou trois cases d'usage au lieu d'une.</li>
+  </ul>
+
+  <h3>Armures</h3>
+  <div class="guide-row">
+    <div class="guide-image guide-image-half"><img src="@@img:armure@@" alt="Feuille d'armure" /></div>
+    <div>
+      <p>Une armure a une catégorie (normale, de guerre, lourde ou bouclier), une valeur de protection et des champs libres pour ses particularités.</p>
+      <p>Le malus qui s'applique aux jets de compétence physique est calculé à partir de la catégorie et des formations du personnage :</p>
+      <ul>
+        <li>armure de guerre : -2 si le personnage n'est formé ni aux armures de guerre, ni aux armures lourdes ;</li>
+        <li>armure lourde : -2 s'il n'est formé qu'aux armures de guerre, -4 s'il n'est formé à aucune des deux.</li>
+      </ul>
+    </div>
+  </div>
+
+  <h3>Armes</h3>
+  <div class="guide-image"><img src="@@img:arme@@" alt="Feuille d'arme" /></div>
+  <ul>
+    <li><strong>Catégorie</strong> : normale, arme de guerre ou arme lourde. Sans la formation correspondante, l'attaque reçoit des pénalités (voir @@page:jets@@).</li>
+    <li><strong>Type</strong> : corps-à-corps ou à distance. Il choisit le bonus aux dégâts du PJ qui s'applique. Une arme neuve est de corps-à-corps.</li>
+    <li><strong>Dégâts</strong> : de 1d6 à 3d6 (ou plus), avec un bonus ou un malus fixe éventuel (<em>2d6+2</em>, <em>1d6-1</em>), ou une valeur seule (<em>+2</em>).</li>
+    <li><strong>6+</strong> : l'arme est explosive, chaque 6 obtenu sur un dé de dégâts ajoute un dé (voir @@page:jets@@).</li>
+    <li><strong>Relances</strong> : le nombre de dés que le personnage pourra relancer après une attaque avec cette arme.</li>
+    <li><strong>Bonus au jet</strong> : un bonus fixe aux jets d'attaque.</li>
+    <li>Portée, cibles, zone et spécial sont des informations affichées, sans effet sur les jets.</li>
+  </ul>
+
+  <h3>Jets d'attaque</h3>
+  <p>PJs: Pour pouvoir attaquer avec une arme, vous devez d'abord indiquer quelle compétence sera utilisée avec elle. Pour cela, en mode édition, cliquez sur la compétence, maintenez appuyé le bouton de souris et faites un glisser-déposer vers la ligne de l'arme. Tant qu'aucune compétence n'est attribuée, une infobulle le rappelle sur la colonne <em>Compétence</em>, et l'attaque affiche un avertissement au lieu de s'ouvrir.</p>
+  <p>PNJs: La valeur de la compétence doit être rentrée manuellement dans le champ "compétence".</p>
+</div>

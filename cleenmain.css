@@ -226,6 +226,26 @@
   background-color: #fffdfc;
   font: 1.1rem "Modesto condensed";
 }
+.cleenmain.sheet.npc .window-content > [data-application-part] {
+  flex: none;
+}
+.cleenmain.sheet.npc .window-content .boons-tab h1 {
+  margin: 0.5em;
+  font: 1.2rem "Signika";
+  color: black;
+  text-transform: none;
+  border: none;
+}
+.cleenmain.sheet.npc .window-content .boons-tab h1 br {
+  display: none;
+}
+.cleenmain.sheet.npc .window-content .boons-tab h1 .line-label {
+  font-weight: bold;
+}
+.cleenmain.sheet.npc .window-content .boons-tab h1 .item-create {
+  padding-left: 0.5em;
+  color: #705a10;
+}
 .cleenmain.sheet.npc .window-content h2 {
   font: 1rem "Signika";
   color: black;
@@ -246,7 +266,6 @@
   border: none;
 }
 .cleenmain.sheet.npc .window-content .editor {
-  height: 100%;
   width: 100%;
   background: #f5fdfb;
   box-shadow: inset 0 0 6px black;
@@ -255,6 +274,7 @@
   background-color: #f5fdfb;
   box-shadow: inset 0 0 3px black;
   color: #456;
+  text-align: center;
 }
 .cleenmain.sheet.npc .window-content input:focus {
   background-color: #c3d4d0;
@@ -293,11 +313,6 @@
 .cleenmain.sheet.npc .window-content .npc-main .npcstat-block .npcstat-block-left .name-line input {
   height: 2em;
 }
-.cleenmain.sheet.npc .window-content .npc-main .npcstat-block .npcstat-block-left .name-line .sheet-change-lock {
-  margin-left: auto;
-  padding-left: 1em;
-  color: #705a10;
-}
 .cleenmain.sheet.npc .window-content .npc-main .npcstat-block .npcstat-block-left .activity-line {
   margin: 0 0.5em 1em 1em;
 }
@@ -314,20 +329,35 @@
   width: 12em;
   height: auto;
 }
-.cleenmain.sheet.npc .window-content .npc-main .npcstat-block .npcstat-block-left .weapons .weapon-line {
+.cleenmain.sheet.npc .window-content .npc-main .npcstat-block .npcstat-block-left .level-line.locked select {
+  pointer-events: none;
+  appearance: none;
+  background: none;
+  box-shadow: none;
+  border: none;
+  padding-left: 0;
+}
+.cleenmain.sheet.npc .window-content .npc-main .npcstat-block .npcstat-block-left .weapons .weapon-line,
+.cleenmain.sheet.npc .window-content .npc-main .npcstat-block .npcstat-block-left .skills .weapon-line {
   display: flex;
   flex-direction: row;
   margin: 0.5em 0.5em;
   font: 1.2rem "Signika";
   color: black;
 }
-.cleenmain.sheet.npc .window-content .npc-main .npcstat-block .npcstat-block-left .weapons .weapon-line .line-label {
+.cleenmain.sheet.npc .window-content .npc-main .npcstat-block .npcstat-block-left .weapons .weapon-line .line-label,
+.cleenmain.sheet.npc .window-content .npc-main .npcstat-block .npcstat-block-left .skills .weapon-line .line-label {
+  flex: none;
+  white-space: nowrap;
+  margin-right: 0.3em;
   font-weight: bold;
 }
-.cleenmain.sheet.npc .window-content .npc-main .npcstat-block .npcstat-block-left .weapons .weapon-line .weapon-el {
+.cleenmain.sheet.npc .window-content .npc-main .npcstat-block .npcstat-block-left .weapons .weapon-line .weapon-el,
+.cleenmain.sheet.npc .window-content .npc-main .npcstat-block .npcstat-block-left .skills .weapon-line .weapon-el {
   margin: 0 0 0 1rem;
 }
-.cleenmain.sheet.npc .window-content .npc-main .npcstat-block .npcstat-block-left .weapons .weapon-line .item-create {
+.cleenmain.sheet.npc .window-content .npc-main .npcstat-block .npcstat-block-left .weapons .weapon-line .item-create,
+.cleenmain.sheet.npc .window-content .npc-main .npcstat-block .npcstat-block-left .skills .weapon-line .item-create {
   padding-left: 0.5em;
   color: #705a10;
 }
@@ -375,9 +405,15 @@
   margin-left: 1em;
 }
 .cleenmain.sheet.npc .window-content .npc-main .npcstat-block .npcstat-block-right {
-  flex-basis: 30%;
-  width: 200px;
-  height: 200px;
+  flex: none;
+  margin-left: auto;
+}
+.cleenmain.sheet.npc .window-content .npc-main .npcstat-block .npcstat-block-right .profile-img {
+  display: block;
+  width: auto;
+  height: auto;
+  max-width: 180px;
+  max-height: 220px;
   object-fit: contain;
 }
 .cleenmain.sheet.vehicle .window-content {
@@ -413,6 +449,7 @@
 .cleenmain.sheet.vehicle .window-content input {
   background-color: #f5fdfb;
   box-shadow: inset 0 0 3px black;
+  text-align: center;
 }
 .cleenmain.sheet.vehicle .window-content input:focus {
   background-color: #c3d4d0;
@@ -433,7 +470,7 @@
 .cleenmain.sheet.vehicle .window-content .vehicle-main .vehiclestat-block .vehiclestat-block-left {
   display: flex;
   flex-direction: column;
-  flex-basis: 70%;
+  flex: 1;
 }
 .cleenmain.sheet.vehicle .window-content .vehicle-main .vehiclestat-block .vehiclestat-block-left .name-line {
   margin: 0.5em;
@@ -447,24 +484,31 @@
 .cleenmain.sheet.vehicle .window-content .vehicle-main .vehiclestat-block .vehiclestat-block-left .name-line input {
   height: 2em;
 }
-.cleenmain.sheet.vehicle .window-content .vehicle-main .vehiclestat-block .vehiclestat-block-left .name-line .sheet-change-lock {
-  margin-left: auto;
-  padding-left: 1em;
-  color: #705a10;
-}
 .cleenmain.sheet.vehicle .window-content .vehicle-main .vehiclestat-block .vehiclestat-block-left .line {
   margin: 0.5em;
   display: flex;
   flex-direction: row;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5em 2em;
   font: 1.2rem "Signika";
   color: black;
 }
+.cleenmain.sheet.vehicle .window-content .vehicle-main .vehiclestat-block .vehiclestat-block-left .line .field {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 0.4em;
+}
 .cleenmain.sheet.vehicle .window-content .vehicle-main .vehiclestat-block .vehiclestat-block-left .line label {
   font-weight: bold;
-  padding-right: 10px;
+  white-space: nowrap;
 }
 .cleenmain.sheet.vehicle .window-content .vehicle-main .vehiclestat-block .vehiclestat-block-left .line input {
   width: 40px;
+}
+.cleenmain.sheet.vehicle .window-content .vehicle-main .vehiclestat-block .vehiclestat-block-left .line input[type="text"] {
+  width: 3.75em;
 }
 .cleenmain.sheet.vehicle .window-content .vehicle-main .vehiclestat-block .vehiclestat-block-left .vehiclehealth-line {
   display: flex;
@@ -484,9 +528,15 @@
   margin-left: 1em;
 }
 .cleenmain.sheet.vehicle .window-content .vehicle-main .vehiclestat-block .vehiclestat-block-right {
-  flex-basis: 30%;
-  width: 200px;
-  height: 200px;
+  flex: none;
+  margin-left: auto;
+}
+.cleenmain.sheet.vehicle .window-content .vehicle-main .vehiclestat-block .vehiclestat-block-right .profile-img {
+  display: block;
+  width: auto;
+  height: auto;
+  max-width: 180px;
+  max-height: 220px;
   object-fit: contain;
 }
 .cleenmain.sheet.vehicle .window-content .vehicle-main .editor {
@@ -499,8 +549,15 @@
   min-height: 20em;
 }
 .cleenmain.sheet.vehicle .window-content .description-block {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
   font: 0.7rem "Merriweather";
   padding: 0.5em;
+}
+.cleenmain.sheet.vehicle .window-content .description-block prose-mirror.editor {
+  flex: 1;
+  height: auto;
 }
 .cleenmain.sheet.vehicle .window-content .description-title {
   font: 1rem "Signika";
@@ -550,6 +607,12 @@
 .cleenmain.sheet.item .window-content .sheet-header input {
   font-size: 2rem;
   text-align: center;
+}
+.cleenmain.sheet.item .window-content .item-content {
+  font: 0.7rem "Merriweather";
+}
+.cleenmain.sheet.item .window-content .item-content .field-name {
+  font: 1.1rem "Modesto condensed";
 }
 .cleenmain-scrollable {
   padding-right: initial;
@@ -695,6 +758,17 @@
 }
 .tab-bio .editor .tox.tox-tinymce {
   min-height: 20em;
+}
+.cleenmain.sheet .window-content .tab-bio prose-mirror.editor {
+  height: auto;
+  min-height: 10em;
+}
+.cleenmain.sheet .window-content .tab-bio prose-mirror.editor .editor-container {
+  flex: none;
+}
+.cleenmain.sheet .window-content .tab-bio prose-mirror.editor .editor-content {
+  position: unset;
+  min-height: 10em;
 }
 .cleenmain.sheet.player .main .central .combat-tab {
   margin: 1em 0 0.5em 0;
@@ -924,18 +998,28 @@
   justify-content: center;
 }
 .chatroll .intro .introImg {
-  border: none;
+  flex: none;
+  box-sizing: border-box;
   padding: 5px;
   width: 60px;
   height: 60px;
-  object-fit: contain;
-  object-position: center;
   align-self: center;
 }
+.chatroll .intro .introImg img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border: none;
+  object-fit: contain;
+  object-position: center;
+}
 .chatroll .intro .introText {
-  width: 210px;
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
   min-height: 60px;
-  padding-top: 0.5em;
+  padding: 0.2em 0.5em;
   font: 1rem "Signika";
   text-align: center;
 }
@@ -974,6 +1058,16 @@
   color: black;
   text-align: center;
 }
+.chatroll .finalText .automatic {
+  font-weight: bold;
+  margin: 0.2em 0;
+}
+.chatroll .finalText .automatic.success {
+  color: #14641e;
+}
+.chatroll .finalText .automatic.failure {
+  color: #961414;
+}
 .chatroll .endimg {
   background: top / 50% repeat url('../../../ui/parchment-white.jpg');
   height: 0px;
@@ -983,4 +1077,116 @@
 }
 #combat-tracker .combatant .token-name .npc {
   background-color: #5c5353;
+}
+.systemguide h2 {
+  border-bottom: 2px solid var(--color-border-highlight, #ff6400);
+  margin-top: 1.5rem;
+}
+.systemguide h3 {
+  margin-top: 1rem;
+}
+.systemguide img {
+  border: none;
+  max-width: 100%;
+  height: auto;
+}
+.systemguide .guide-image {
+  text-align: center;
+  margin: 0.75rem auto;
+}
+.systemguide .guide-image img {
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.5);
+}
+.systemguide .guide-image-narrow {
+  flex: 0 0 220px;
+}
+.systemguide .guide-image-card {
+  flex: 0 1 300px;
+  max-width: 300px;
+}
+.systemguide .guide-image-half {
+  flex: 1 1 45%;
+}
+.systemguide .guide-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  align-items: flex-start;
+  justify-content: center;
+}
+.systemguide .guide-row > div:not(.guide-image) {
+  flex: 1 1 300px;
+}
+.systemguide .guide-row .guide-image {
+  margin: 0;
+}
+.systemguide .guide-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 0.5rem 0;
+}
+.systemguide .guide-table th,
+.systemguide .guide-table td {
+  border: 1px solid var(--color-border, #999);
+  padding: 0.25rem 0.5rem;
+  text-align: left;
+  vertical-align: top;
+}
+.systemguide kbd {
+  white-space: nowrap;
+}
+.cleenmain .window-header .mode-slider {
+  --toggle-switch-height: 20px;
+  --toggle-switch-width: 36px;
+  --toggle-switch-padding: 3px;
+  --toggle-switch-thumb-size: calc(var(--toggle-switch-height) - var(--toggle-switch-padding) * 2);
+  appearance: none;
+  flex: none;
+  position: relative;
+  width: var(--toggle-switch-width);
+  height: var(--toggle-switch-height);
+  margin: 0 4px 0 0;
+  padding: 0;
+  border: none;
+  border-radius: calc((var(--toggle-switch-height) * 2) / 3);
+  background: #6b6b6b;
+  box-shadow: 0 0 8px rgba(0, 0, 0, 0.45);
+  cursor: var(--cursor-pointer);
+}
+.cleenmain .window-header .mode-slider::before {
+  content: "";
+  position: absolute;
+  top: var(--toggle-switch-padding);
+  left: var(--toggle-switch-padding);
+  width: var(--toggle-switch-thumb-size);
+  height: var(--toggle-switch-thumb-size);
+  border-radius: 100%;
+  background: white;
+  box-shadow: 0 0 8px rgba(0, 0, 0, 0.45);
+  transition: left 250ms ease;
+}
+.cleenmain .window-header .mode-slider:checked {
+  background: #3ba55d;
+}
+.cleenmain .window-header .mode-slider:checked::before {
+  left: calc(100% - var(--toggle-switch-thumb-size) - var(--toggle-switch-padding));
+}
+.cleenmain .window-header .mode-slider:focus-visible {
+  outline: 2px solid var(--color-border-highlight, #ff6400);
+}
+.cleenmain i.cem-checkbox {
+  flex: none;
+  width: var(--font-size-20);
+  height: var(--font-size-20);
+  font-size: var(--font-size-20);
+  line-height: var(--font-size-20);
+  text-align: center;
+}
+.cleenmain prose-mirror button.toggle {
+  --button-background-color: #c3d4d0;
+  --button-border-color: #456;
+  --button-text-color: #456;
+  --button-hover-background-color: #c3d4d0;
+  --button-hover-border-color: #456;
+  --button-hover-text-color: black;
 }

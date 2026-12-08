@@ -1,50 +1,50 @@
 <div class="tab-bio">
-  {{#ifn isNpc}}
+  {{#unless isNpc}}
   <p>&nbsp;</p>
-    {{/ifn}}
+    {{/unless}}
   {{#if unlocked}}
     <div class="description-block">
       <div class="bioelement-title">{{localize "CLEENMAIN.label.description"}}</div>
-      {{formInput systemFields.description enriched=descriptionhtml value=system.description}}
+      {{formInput systemFields.description enriched=descriptionhtml value=system.description toggled=true}}
     </div>
     {{#if isNpc}}
       <div class="description-block">
         <div class="bioelement-title">{{localize "CLEENMAIN.label.equipment"}}</div>
-        {{formInput systemFields.equipment enriched=equipmenthtml value=system.equipment}}
+        {{formInput systemFields.equipment enriched=equipmenthtml value=system.equipment toggled=true}}
       </div>
       <div class="description-block">
         <div class="bioelement-title">{{localize "CLEENMAIN.label.tactic"}}</div>
-        {{formInput systemFields.tactic enriched=tactichtml value=system.tactic}}
+        {{formInput systemFields.tactic enriched=tactichtml value=system.tactic toggled=true}}
       </div>        
       <div class="traits-block">
         <div class="bioelement-title">{{localize "CLEENMAIN.label.traits"}}</div>
-        {{formInput systemFields.traits enriched=traitshtml value=system.traits}}
+        {{formInput systemFields.traits enriched=traitshtml value=system.traits toggled=true}}
       </div>
     {{/if}}
   {{else}}
-    {{#if (isNotEmptyString actorSystem.description)}}
+    {{#if actorSystem.description}}
     <div class="description-block">
       <div class="bioelement-title">{{localize "CLEENMAIN.label.description"}}</div>
       {{{descriptionhtml}}}
     </div>
     {{/if}}
     {{#if isNpc}}
-      {{#if (isNotEmptyString actorSystem.equipment)}}
+      {{#if actorSystem.equipment}}
       <div class="description-block">
         <div class="bioelement-title">{{localize "CLEENMAIN.label.equipment"}}</div>
         {{{equipmenthtml}}}
       </div>
       {{/if}}
-      {{#if (isNotEmptyString actorSystem.tactic)}}
+      {{#if actorSystem.tactic}}
       <div class="description-block">
         <div class="bioelement-title">{{localize "CLEENMAIN.label.tactic"}}</div>
-        {{{actorSystem.tactic}}}
+        {{{tactichtml}}}
       </div>  
       {{/if}}
-      {{#if (isNotEmptyString actorSystem.traits)}}
+      {{#if actorSystem.traits}}
       <div class="traits-block">
         <div class="bioelement-title">{{localize "CLEENMAIN.label.traits"}}</div>
-        {{{actorSystem.traits}}}
+        {{{traitshtml}}}
       </div>
       {{/if}}
     {{/if}}

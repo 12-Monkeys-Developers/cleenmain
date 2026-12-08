@@ -1,67 +1,40 @@
+/** Order of the combatants by actor type : players, then npcs, then vehicles */
+const TYPE_ORDER = { player: 0, npc: 1, vehicle: 2 }
+
 export default class CemCombat extends Combat {
+  /**
+   * @description Sort the combatants
+   * First : combatant which have not acted
+   * Second : combat which have already acted
+   * In each group, it's player, then npc, then vehicle
+   * For the same type it's ordered by name
+   * @param {*} a Combatant
+   * @param {*} b Combatabt
+   * @returns -1 if a is before b, elsewhere 1
+   * @override
+   */
+  _sortCombatants(a, b) {
+    const hasActedA = a.getFlag("world", "hasActed") ?? false
+    const hasActedB = b.getFlag("world", "hasActed") ?? false
+    if (hasActedA !== hasActedB) return hasActedA ? 1 : -1
 
-    /**
-     * @description Sort the combatants
-     * First : combatant which have not acted
-     * Second : combat which have already acted
-     * In each group, it's player then npc
-     * For the same type it's ordered by name
-     * @param {*} a Combatant
-     * @param {*} b Combatabt
-     * @returns -1 if a is before b, elsewhere 1
-     * @override
-     */
-    _sortCombatants(a, b) {
+    // A combatant whose actor was deleted has no type
+    const rankA = TYPE_ORDER[a.actor?.type] ?? 3
+    const rankB = TYPE_ORDER[b.actor?.type] ?? 3
+    if (rankA !== rankB) return rankA - rankB
 
-        const typeA = a.actor.type;
-        const typeB = b.actor.type;
+    return (a.name ?? "").localeCompare(b.name ?? "")
+  }
 
-        const hasActedA = a.getFlag("world", "hasActed");
-        const hasActedB = b.getFlag("world", "hasActed");
-
-        if (!hasActedA && hasActedB ) {
-            return -1;
-        }
-
-        if (hasActedA && !hasActedB ) {
-            return 1;
-        }
-      
-        if (typeA != typeB) {
-            if (typeA == "player") {
-                return -1;
-            }
-            if (typeB == "player") {
-                return 1;
-            }
-        }
-        else {
-            return a.name < b.name ? -1 : 1;
-        }
-
-    }  
-
-    /**
-     * @description Reset the hasActed flag to false to all combattants
-     * @override
-     */
-    async nextRound() {     
-
-        let turn = this.turn === null ? null : 0; // Preserve the fact that it's no-one's turn currently.
-        if ( this.settings.skipDefeated && (turn !== null) ) {
-          turn = this.turns.findIndex(t => !t.isDefeated);
-          if (turn === -1) {
-            ui.notifications.warn("COMBAT.NoneRemaining", {localize: true});
-            turn = 0;
-          }
-        }
-
-        this.combatants.forEach(c => c.setFlag("world", "hasActed", false));
-
-        let advanceTime = Math.max(this.turns.length - (this.turn || 0), 0) * CONFIG.time.turnTime;
-        advanceTime += CONFIG.time.roundTime;
-        return this.update({round: this.round + 1, turn}, {advanceTime});
-
-      }
-    
+  /**
+   * @description Reset the hasActed flag to false to all combattants, then start the next round
+   * @override
+   */
+  async nextRound() {
+    await this.updateEmbeddedDocuments(
+      "Combatant",
+      this.combatants.map((c) => ({ _id: c.id, "flags.world.hasActed": false })),
+    )
+    return super.nextRound()
+  }
 }

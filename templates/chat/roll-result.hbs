@@ -1,8 +1,8 @@
-<div class="chatroll" data-actor-id="{{actorId}}">
+<div class="chatroll" data-actor-id="{{actorId}}" data-actor-uuid="{{actorUuid}}">
     <div class="intro">
         {{#if (ne actingCharImg "icons/svg/mystery-man.svg")}}
         <div class="introImg">
-            <img src="{{actingCharImg}}" title="{{actingCharName}}" />
+            <img src="{{actingCharImg}}" data-tooltip="{{actingCharName}}" />
         </div>
         {{/if}}
         <div class="introText">{{introText}}</div>
@@ -17,6 +17,11 @@
         <div class="tooltip" data-tooltip="{{result.tooltip.string}}">
             <p>{{localize "CLEENMAIN.chatmessage.rollresult"}} {{result.total}}</p>
         </div>
+        {{#if result.autoSuccess}}
+        <p class="automatic success"><i class="fas fa-star"></i> {{localize "CLEENMAIN.chatmessage.autosuccess"}}</p>
+        {{else if result.autoFailure}}
+        <p class="automatic failure"><i class="fas fa-skull"></i> {{localize "CLEENMAIN.chatmessage.autofailure"}}</p>
+        {{/if}}
     </div>
     {{#if (gt reRollNb 0)}}
         <div class="finalText">{{localize "CLEENMAIN.chatmessage.reRollNumber"}}    

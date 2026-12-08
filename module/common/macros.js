@@ -1,111 +1,53 @@
+import { ROLL_TYPE } from "./constants.js"
 
 /**
- * @description Create a macro when dropping an entity on the hotbar
- * Item : open roll dialog for item
- *  Weapon
- *      player : click to atack roll, SHIFT + Click for damage roll, CTRL + Click for open Item Sheet
- *      npc : click to atack roll, CTRL + Click for open Item Sheet
- * Actor : open actor sheet
- * Journal :open journal sheet
- * @param {*} bar 
- * @param {*} data 
- * @param {*} slot 
+ * @description Hook hotbarDrop : dropping a weapon of an actor on the hotbar creates a macro to use it
+ *  Click : attack roll ; SHIFT + Click : damage roll (player) ; CTRL + Click : open the weapon sheet
+ * Other documents (actor, journal...) are left to the core, which creates a macro toggling their sheet
+ * @param {Hotbar} bar
+ * @param {object} data The drag data
+ * @param {number} slot The hotbar slot
+ * @returns {false|undefined} false when the system handles the drop
  */
-export default async function onHotbarDrop(bar, data, slot) {
-
-    // Manage macro for Item
-    if (data.type == "Item") {
-        const item = await fromUuid(data.uuid);
-        const actor = item.actor;
-
-        if (item !== undefined) {
-            let command = null;
-            let macroName = null;
-
-            // Create macro for weapon
-            if (['weapon'].includes(item.type)) {                
-                // From token
-                if (item.parent.isToken) {
-                    const tokenId = actor.token.id;
-                    command = `
-                        let action = "weapon-attack";
-                        if (event) {
-                            if (event.shiftKey) { 
-                                action = "weapon-damage"; 
-                            }
-                            else if (event.ctrlKey) { 
-                                action = "sheet"; 
-                            }
-                        }
-                        if (action == "sheet") {
-                            game.actors.tokens["${tokenId}"].items.get("${item.id}").sheet.render(true); 
-                        }
-                        else {
-                            game.actors.tokens["${tokenId}"].check("${item.id}", action); 
-                        }                      
-                        `;
-                    macroName = item.name + " (" + game.actors.tokens[tokenId].name + ")";
-                }
-                // From actor
-                else {
-                    command = `
-                        let action = "weapon-attack";
-                        if (event) {
-                            if (event.shiftKey) { 
-                                action = "weapon-damage"; 
-                            }
-                            else if (event.ctrlKey) { 
-                                action = "sheet"; 
-                            }
-                        }
-                        if (action == "sheet") {
-                            game.actors.get("${actor.id}").items.get("${item.id}").sheet.render(true); 
-                        }
-                        else {
-                            game.actors.get("${actor.id}").check("${item.id}", action); 
-                        }                      
-                        `;
-                    macroName = item.name + " (" + game.actors.get(actor.id).name + ")";
-                }                   
-        }
-        if (command !== null) { createMacro(slot, macroName, command, item.img); } 
-        }
-    }
-
-    // Create a macro to open the actor sheet of the actor dropped on the hotbar
-    else if (data.type == "Actor") {
-        const actor = await fromUuid(data.uuid);
-        const command = `game.actors.get("${actor.id}").sheet.render(true)`;
-        createMacro(slot, actor.name, command, actor.img);
-        
-    }
-
-    // Create a macro to open the journal sheet of the journal dropped on the hotbar
-    else if (data.type == "JournalEntry") {
-        const journal = await fromUuid(data.uuid);
-        const command = `game.journal.get("${journal.id}").sheet.render(true)`;
-        createMacro(slot, journal.name, command, (journal.img) ? journal.img : "icons/svg/book.svg");     
-    }
+export default function onHotbarDrop(bar, data, slot) {
+  if (data.type !== "Item") return
+  // A weapon of a compendium actor is not loaded : left to the core
+  const item = fromUuidSync(data.uuid, { strict: false })
+  if (item?.type !== "weapon" || !item.actor) return
+  createWeaponMacro(item, slot)
+  return false
 }
 
 /**
- * @description Create a macro
- *  All macros are flaged with a cleenmain.macro flag at true
- * @param {*} slot 
- * @param {*} name 
- * @param {*} command 
- * @param {*} img 
+ * @description Uses a weapon from a hotbar macro, according to the modifier key held down
+ * @param {string} uuid The weapon uuid
  */
-async function createMacro(slot, name, command, img){
-    let macro = game.macros.contents.find(m => (m.name === name) && (m.command === command));
-    if (!macro) {
-        macro = await Macro.create({
-            name: name,
-            type: "script",
-            img: img,
-            command: command,
-            flags: {"cleenmain.macro": true}
-        }, {displaySheet: false});
-        game.user.assignHotbarMacro(macro, slot);
-    } 
+export async function useWeapon(uuid) {
+  const item = await fromUuid(uuid)
+  if (!item?.actor?.isOwner) return ui.notifications.warn("CLEENMAIN.notification.macroWeaponUnavailable", { localize: true })
+  if (game.keyboard.isModifierActive("CONTROL")) return item.sheet.render(true)
+  if (game.keyboard.isModifierActive("SHIFT") && item.actor.isPlayer()) return item.actor.check(item.id, ROLL_TYPE.DAMAGE)
+  return item.actor.check(item.id, ROLL_TYPE.ATTACK)
+}
+
+/**
+ * @description Creates the macro of a weapon, or reuses the existing one, and assigns it to the slot
+ *  All macros are flaged with a cleenmain.macro flag at true
+ * @param {Item} item The weapon
+ * @param {number} slot
+ */
+async function createWeaponMacro(item, slot) {
+  const command = `await game.cleenmain.macros.useWeapon("${item.uuid}");`
+  let macro = game.macros.find((m) => m.command === command)
+  macro ??= await Macro.implementation.create(
+    {
+      name: `${item.name} (${item.actor.name})`,
+      type: CONST.MACRO_TYPES.SCRIPT,
+      img: item.img,
+      command,
+      flags: { cleenmain: { macro: true } },
+    },
+    { renderSheet: false },
+  )
+  return game.user.assignHotbarMacro(macro, slot)
 }

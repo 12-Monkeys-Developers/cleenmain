@@ -1,0 +1,74 @@
+// Guide du système : pages de journal du compendium « Guide utilisateur du système »
+.systemguide {
+  h2 {
+    border-bottom: 2px solid var(--color-border-highlight, #ff6400);
+    margin-top: 1.5rem;
+  }
+
+  h3 {
+    margin-top: 1rem;
+  }
+
+  img {
+    border: none;
+    max-width: 100%;
+    height: auto;
+  }
+
+  .guide-image {
+    text-align: center;
+    margin: 0.75rem auto;
+
+    img {
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.5);
+    }
+  }
+
+  // Captures étroites (barre latérale, carte du tchat) ou de taille moyenne, posées à côté du texte
+  .guide-image-narrow {
+    flex: 0 0 220px;
+  }
+
+  .guide-image-card {
+    flex: 0 1 300px;
+    max-width: 300px;
+  }
+
+  .guide-image-half {
+    flex: 1 1 45%;
+  }
+
+  .guide-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+    align-items: flex-start;
+    justify-content: center;
+
+    > div:not(.guide-image) {
+      flex: 1 1 300px;
+    }
+
+    .guide-image {
+      margin: 0;
+    }
+  }
+
+  .guide-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 0.5rem 0;
+
+    th,
+    td {
+      border: 1px solid var(--color-border, #999);
+      padding: 0.25rem 0.5rem;
+      text-align: left;
+      vertical-align: top;
+    }
+  }
+
+  kbd {
+    white-space: nowrap;
+  }
+}
